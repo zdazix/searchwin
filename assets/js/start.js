@@ -1,6 +1,7 @@
 /* /start/: the quote form behind the "Get a fixed quote" buttons. The solution and the currency come
-   from the link (?plan=sprint-local&cur=gbp); the summary card is drawn from the data the page carries
-   (rendered from data/solutions.js). Sends to /api/start; nothing is charged there. */
+   from the link (?plan=sprint-local&cur=gbp); the page itself draws the summary card from the data it
+   carries (rendered from data/solutions.js). This file checks the fields and sends them to /api/start;
+   nothing is charged there. */
 (function () {
   'use strict';
 
@@ -9,58 +10,18 @@
   var form = $('[data-start-form]');
   if (!form) return;
   var track = window.acTrack || { attribution: function () { return {}; }, config: Promise.resolve({}), event: function () {} };
-  var PLANS = {};
-  try { PLANS = JSON.parse($('#plans-data').textContent) || {}; } catch (e) { PLANS = {}; }
-  var SYMBOL = { usd: '$', eur: '€', gbp: '£' };
   var el = {
     plan: form.elements.namedItem('plan'), cur: form.elements.namedItem('currency'), pay: $('[data-start-pay]'),
-    msg: form.elements.namedItem('message'), summary: $('[data-start-summary]'), alert: $('[data-start-alert]'),
+    msg: form.elements.namedItem('message'), alert: $('[data-start-alert]'),
     submit: $('[data-start-submit]'), done: $('[data-start-done]'), doneText: $('[data-done-text]')
   };
 
-  /* ---------- Solution and currency from the link (or the visitor's earlier choice) ---------- */
-  var q = new URLSearchParams(location.search);
-  var plan = q.get('plan');
-  if (plan && PLANS[plan]) el.plan.value = plan;
-  var cur = (q.get('cur') || '').toLowerCase();
-  if (!SYMBOL[cur]) { try { cur = sessionStorage.getItem('sw_cur'); } catch (e) { cur = null; } }
-  if (SYMBOL[cur]) el.cur.value = cur;
-
-  function fmt(n) { return Number(n).toLocaleString('en-US'); }
-  function text(node, value) { node.textContent = value; }
-  function from(p, c) { return SYMBOL[c] + fmt(p.from[c]); }
-
-  function render() {
-    var p = PLANS[el.plan.value];
-    if (!p) return;
-    var c = SYMBOL[el.cur.value] ? el.cur.value : 'usd';
-    // The list quotes the starting prices in the chosen currency
-    $$('option', el.plan).forEach(function (o) {
-      var d = PLANS[o.value];
-      if (d) o.textContent = d.label + ' (from ' + from(d, c) + (d.unit.charAt(0) === '/' ? '' : ' ') + d.unit + ')';
-    });
-    el.summary.hidden = false;
-    text($('[data-s-kind]', el.summary), p.kind);
-    text($('[data-s-name]', el.summary), p.audience ? p.solution + ' · ' + p.audience : p.solution);
-    text($('[data-s-price]', el.summary), from(p, c));
-    text($('[data-s-unit]', el.summary), p.unit);
-    text($('[data-s-billing]', el.summary), p.billing + ' Exact scope and price in writing before you pay.');
-    text($('[data-s-label]', el.summary), p.scopeLabel);
-    var list = $('[data-s-items]', el.summary);
-    list.textContent = '';
-    p.items.forEach(function (item) {
-      var li = document.createElement('li');
-      li.innerHTML = '<svg aria-hidden="true"><use href="#i-check"></use></svg>';
-      li.appendChild(document.createTextNode(item));
-      list.appendChild(li);
-    });
-    $('[data-s-link]', el.summary).setAttribute('href', p.url);
-    // Only the sprint is paid once: upfront or 50/50
-    el.pay.hidden = !p.sprint;
-  }
-  el.plan.addEventListener('change', render);
-  el.cur.addEventListener('change', function () { try { sessionStorage.setItem('sw_cur', el.cur.value); } catch (e) { /* fine */ } render(); });
-  render();
+  /* ---------- Summary card ---------- */
+  // The page draws it itself, before the first paint (the inline script in start/index.html), and
+  // hands us the same function for when the visitor changes the solution or the currency.
+  var draw = window.swStartDraw || function () {};
+  el.plan.addEventListener('change', draw);
+  el.cur.addEventListener('change', function () { try { sessionStorage.setItem('sw_cur', el.cur.value); } catch (e) { /* fine */ } draw(); });
 
   /* ---------- Turnstile (invisible), one token per send ---------- */
   var ts = { loading: null, widget: null, pending: null };

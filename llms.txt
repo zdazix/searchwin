@@ -22,23 +22,23 @@ Each solution has a starting price. The exact scope and a fixed price are sent i
 
 ### AI Search Sprint
 45 days · one-off. Works on: your website and the outside sources AI reads. Page: https://searchwin.ai/sprint/
-Fix what stops AI and Google from understanding and recommending you, build the selling pages and listings that are missing, and set up lead tracking. Re-checked on day 45 on the same questions.
-- Local business: from $900, €850 or £750 one-off. Starting scope: 1 location, up to 3 services; Website fixes: AI crawler access, schema, name, address and phone consistency, indexing; Google Business Profile fix-up: categories, services, hours, photos, Q&A; 3 new or rebuilt service pages, each with a clear next step; FAQ page refresh written for AI answers; 5 directory and review-site listings set up or fixed; Review routine: request templates, QR card, reply templates; Lead capture check (click-to-call, form, booking link) with call and form tracking; Re-check: 10 questions × 3 AI engines, on day 0 and day 45; Day-45 report and a 30-minute review call.
-- National & international: from $1,500, €1,400 or £1,200 one-off. Starting scope: One product or service line, one market; Website fixes: AI crawler access, schema, indexing; Brand facts fixes: facts page, schema, public profiles; 2 new answer pages: “X vs Y”, alternatives or “best for”; 3 existing pages rewritten for AI answers and for conversion; 2 review platforms set up or fixed (for example G2, Capterra or Trustpilot); Citation map: the top 20 sites AI cites in your category; Lead path check (demo, quote, trial or checkout) with AI-referral tracking; Re-check: 20 questions × 4 AI engines, on day 0 and day 45; Day-45 report and a 45-minute review call.
+Fix what stops AI from recommending you, build the missing pages and listings, track the leads. Re-checked on day 45.
+- Local business: from $900, €850 or £750 one-off. Starting scope: 1 location, up to 3 services; Website fixes: AI crawler access, schema, consistent facts; Google Business Profile fix-up; 3 new or rebuilt service pages; FAQ refresh for AI answers; 5 directory and review-site listings; Review routine and lead tracking; Re-check: 10 questions × 3 AI engines; Day-45 report and review call.
+- National & international: from $1,500, €1,400 or £1,200 one-off. Starting scope: One product or service line, one market; Website fixes: AI crawler access, schema, indexing; Brand facts: facts page, schema, public profiles; 2 new answer pages: “X vs Y”, alternatives, “best for”; 3 existing pages rewritten; 2 review platforms set up or fixed; Citation map: top 20 sites AI cites; Lead path check and AI-referral tracking; Re-check: 20 questions × 4 AI engines; Day-45 report and review call.
 One-off. Pay upfront or 50/50.
 
 ### AI Search Monthly
 Month to month. Works on: your website and the outside sources AI reads. Page: https://searchwin.ai/monthly/
-Keep your site and your outside profiles winning new questions: a re-check every month, new and refreshed pages, review and listing upkeep, outreach for mentions and a leads report.
-- Local business: from $450, €400 or £350 a month. Starting scope: Re-check: 10 questions × 3 AI engines, every month; 1 page refreshed or added a month; 4 Google posts a month; Review monitoring and reply drafts; Listings kept consistent across directories; Leads report: calls, forms and bookings; A 1-page monthly report.
-- National & international: from $850, €750 or £650 a month. Starting scope: Re-check: 20 questions × 4 AI engines, every month; Share of AI mentions against named competitors; 1 new answer page a month; 1 page refresh a month; Review platform upkeep and review requests; Leads report: enquiries from AI and Google, by page; A 1-page monthly report.
+A re-check every month, new and refreshed pages, reviews and listings kept current, and a leads report.
+- Local business: from $450, €400 or £350 a month. Starting scope: Re-check: 10 questions × 3 AI engines; 1 page refreshed or added a month; 4 Google posts a month; Review monitoring and reply drafts; Listings kept consistent; Leads report: calls, forms, bookings.
+- National & international: from $850, €750 or £650 a month. Starting scope: Re-check: 20 questions × 4 AI engines; Share of AI mentions vs competitors; 1 new answer page a month; 1 page refresh a month; Review platform upkeep; Leads report by page.
 Billed monthly. Cancel any month.
-Monthly work starts after a sprint, or after our free audit confirms your basics are already in place.
+Monthly work starts after a sprint, or after our free audit confirms your basics are in place.
 
 ### Pages (organic conversion pages)
 Month to month. Works on: a hub of organic conversion pages on your domain. Page: https://searchwin.ai/pages/
-A separate hub on your domain with a page for each high-intent search your main site does not cover: services, locations, comparisons, costs. Written to be quoted by AI, to rank in Google and to bring the enquiry.
-- From $800, €700 or £600 a month. Included: Done-for-you setup, from onboarding to launch; A content hub on your domain: 100+ pages published in the first 6 months; First pages live in days, not months; Every agent and every feature on this page; A person edits every page; you approve what is published.
+A hub on your domain with a page for each high-intent search: services, locations, comparisons, costs. Built to be quoted, to rank and to convert.
+- From $800, €700 or £600 a month. Included: Done-for-you setup and launch; 100+ pages in the first 6 months; First pages live in days; Every agent and feature included; A person edits every page.
 Billed monthly. Cancel any month.
 <!-- /build:solutions -->
 

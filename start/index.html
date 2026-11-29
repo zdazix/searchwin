@@ -8,53 +8,49 @@
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#F6F4EF">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="start-page">
+<body class="top-light" data-page="start">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav start-nav">
   <div class="nav__bar">
-    <a class="logo" href="/" aria-label="SearchWin.ai home"><span class="logo__word">searchwin.ai</span></a>
-    <a class="textlink start-nav__back" href="/#solutions">Back to solutions</a>
+    <a class="logo" href="/" aria-label="SearchWin.ai home">searchwin.ai</a>
+    <a class="textlink" href="/#solutions">Back to solutions</a>
   </div>
 </header>
 
 <main id="main" class="start">
-  <div class="container start__grid">
+  <div class="wrap start__grid">
     <div class="start__intro">
-      <p class="eyebrow">Quote request</p>
-      <h1 class="h2 start__title" data-start-title>Get a fixed quote</h1>
-      <p class="lead">Send this form and we email you the exact scope and a fixed price to approve. Nothing is charged until you approve it.</p>
+      <h1 class="t-h1" data-start-title>Get a fixed quote</h1>
+      <p class="t-b1">You get the exact scope and a fixed price by email. Nothing is charged until you approve it.</p>
 
-      <aside class="plan start__summary" data-start-summary hidden aria-live="polite">
-        <p class="plan__badge" data-s-kind></p>
-        <p class="plan__name" data-s-name></p>
-        <p class="plan__price"><span class="plan__from">from</span> <span data-s-price></span> <span class="plan__unit" data-s-unit></span></p>
-        <p class="plan__billing" data-s-billing></p>
-        <p class="scope__label" data-s-label></p>
-        <ul class="plan__list" data-s-items></ul>
+      <aside class="start__summary" data-start-summary hidden aria-live="polite">
+        <p><span class="tagchip" data-s-kind></span></p>
+        <p class="t-h5" data-s-name></p>
+        <p class="plan__price"><span class="plan__from">from</span><span data-s-price></span><span class="plan__unit" data-s-unit></span></p>
+        <p class="plan__note" data-s-billing></p>
+        <p class="plan__label" data-s-label></p>
+        <ul class="checks" data-s-items></ul>
         <p><a class="textlink" href="/" data-s-link>See what this solution covers</a></p>
       </aside>
 
       <ol class="start__next">
-        <li><b>We look at your site</b> and confirm the scope. If a smaller one does the job, we say so.</li>
+        <li><b>We look at your site</b> and confirm the scope.</li>
         <li><b>You get the scope and the price</b> in writing.</li>
-        <li><b>Work starts when you approve</b> and pay: upfront or 50/50 for the sprint, monthly for monthly work and Pages.</li>
+        <li><b>Work starts when you approve</b> and pay.</li>
       </ol>
     </div>
 
-    <form class="form card start__form" data-start-form novalidate>
+    <form class="form" data-start-form novalidate>
       <div class="field">
         <label for="s-plan">Solution</label>
         <select id="s-plan" name="plan" required>
@@ -81,10 +77,12 @@
           <option value="gbp">British pounds (£)</option>
         </select>
       </div>
-      <fieldset class="field start__pay" data-start-pay>
+      <fieldset class="field" data-start-pay>
         <legend>How would you like to pay for the sprint?</legend>
-        <label class="start__radio"><input type="radio" name="payment" value="upfront" checked> Upfront</label>
-        <label class="start__radio"><input type="radio" name="payment" value="split"> 50/50</label>
+        <div>
+          <label class="start__radio"><input type="radio" name="payment" value="upfront" checked> Upfront</label>
+          <label class="start__radio"><input type="radio" name="payment" value="split"> 50/50</label>
+        </div>
       </fieldset>
       <div class="field">
         <label for="s-name">Your name</label>
@@ -104,33 +102,87 @@
       <div class="field">
         <label for="s-msg">Anything we should know? <span class="field__opt">Optional</span></label>
         <textarea id="s-msg" name="message" rows="4" placeholder="Locations, services, markets, languages, deadlines"></textarea>
-              </div>
+      </div>
       <p class="start__alert" data-start-alert role="alert" hidden></p>
-      <button class="btn btn--primary btn--lg btn--block" type="submit" data-start-submit>
+      <button class="btn btn--primary btn--block" type="submit" data-start-submit>
         <span data-submit-label>Send my request</span>
-        <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </button>
       <p class="form__micro">Nothing is charged now. <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
       <div class="start__turnstile" data-start-turnstile></div>
       <div class="form__done" data-start-done hidden tabindex="-1">
         <span class="form__done-icon"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
-        <p class="form__done-title">Request received.</p>
-        <p class="form__done-text" data-done-text>We’ll email you the scope and the fixed price to approve. Nothing is charged until you approve it.</p>
-        <p class="start__done-links"><a class="textlink" href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="start">Prefer to talk? Book a 15-minute call</a></p>
+        <p class="t-h5">Request received.</p>
+        <p data-done-text>We’ll email you the scope and the fixed price to approve. Nothing is charged until you approve it.</p>
+        <p><a class="textlink" href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="start">Prefer to talk? Book a 15-minute call</a></p>
       </div>
     </form>
   </div>
 </main>
 
-<footer class="ac-footer start-footer">
-  <div class="container">
+<!-- build:plans-data -->
+<script type="application/json" id="plans-data">{"sprint-local":{"solution":"AI Search Sprint","kind":"45 days · one-off","audience":"Local business","label":"Sprint: local business","sprint":true,"from":{"usd":900,"eur":850,"gbp":750},"unit":"one-off","billing":"One-off. Pay upfront or 50/50.","scopeLabel":"The starting price covers","items":["1 location, up to 3 services","Website fixes: AI crawler access, schema, consistent facts","Google Business Profile fix-up","3 new or rebuilt service pages","FAQ refresh for AI answers","5 directory and review-site listings","Review routine and lead tracking","Re-check: 10 questions × 3 AI engines","Day-45 report and review call"],"url":"/sprint/"},"sprint-national":{"solution":"AI Search Sprint","kind":"45 days · one-off","audience":"National & international","label":"Sprint: national & international","sprint":true,"from":{"usd":1500,"eur":1400,"gbp":1200},"unit":"one-off","billing":"One-off. Pay upfront or 50/50.","scopeLabel":"The starting price covers","items":["One product or service line, one market","Website fixes: AI crawler access, schema, indexing","Brand facts: facts page, schema, public profiles","2 new answer pages: “X vs Y”, alternatives, “best for”","3 existing pages rewritten","2 review platforms set up or fixed","Citation map: top 20 sites AI cites","Lead path check and AI-referral tracking","Re-check: 20 questions × 4 AI engines","Day-45 report and review call"],"url":"/sprint/"},"monthly-local":{"solution":"AI Search Monthly","kind":"Month to month","audience":"Local business","label":"Monthly: local business","sprint":false,"from":{"usd":450,"eur":400,"gbp":350},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"The starting price covers","items":["Re-check: 10 questions × 3 AI engines","1 page refreshed or added a month","4 Google posts a month","Review monitoring and reply drafts","Listings kept consistent","Leads report: calls, forms, bookings"],"url":"/monthly/"},"monthly-national":{"solution":"AI Search Monthly","kind":"Month to month","audience":"National & international","label":"Monthly: national & international","sprint":false,"from":{"usd":850,"eur":750,"gbp":650},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"The starting price covers","items":["Re-check: 20 questions × 4 AI engines","Share of AI mentions vs competitors","1 new answer page a month","1 page refresh a month","Review platform upkeep","Leads report by page"],"url":"/monthly/"},"pages":{"solution":"Pages","kind":"Month to month","audience":null,"label":"Pages","sprint":false,"from":{"usd":800,"eur":700,"gbp":600},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"Included from the start","items":["Done-for-you setup and launch","100+ pages in the first 6 months","First pages live in days","Every agent and feature included","A person edits every page"],"url":"/pages/"}}</script>
+<!-- /build:plans-data -->
+<script>
+/* Draws the summary card and the plan list while the page is still being read, before anything is
+   shown, so the form does not jump down when the card appears. start.js calls the same function
+   again when the solution or the currency changes. */
+(function () {
+  var form = document.querySelector('[data-start-form]');
+  var box = document.querySelector('[data-start-summary]');
+  var PLANS = {};
+  try { PLANS = JSON.parse(document.getElementById('plans-data').textContent) || {}; } catch (e) { PLANS = {}; }
+  var SYMBOL = { usd: '$', eur: '€', gbp: '£' };
+  var plan = form.elements.namedItem('plan');
+  var cur = form.elements.namedItem('currency');
+
+  // The solution and the currency from the link (?plan=sprint-local&cur=gbp), or the visitor's earlier choice
+  var q = new URLSearchParams(location.search);
+  if (PLANS[q.get('plan')]) plan.value = q.get('plan');
+  var c = (q.get('cur') || '').toLowerCase();
+  if (!SYMBOL[c]) { try { c = sessionStorage.getItem('sw_cur'); } catch (e) { c = null; } }
+  if (SYMBOL[c]) cur.value = c;
+
+  function from(p, c) { return SYMBOL[c] + Number(p.from[c]).toLocaleString('en-US'); }
+  function set(sel, value) { box.querySelector(sel).textContent = value; }
+
+  window.swStartDraw = function () {
+    var p = PLANS[plan.value];
+    if (!p) return;
+    var c = SYMBOL[cur.value] ? cur.value : 'usd';
+    // The list quotes the starting prices in the chosen currency
+    Array.prototype.forEach.call(plan.options, function (o) {
+      var d = PLANS[o.value];
+      if (d) o.textContent = d.label + ' (from ' + from(d, c) + (d.unit.charAt(0) === '/' ? '' : ' ') + d.unit + ')';
+    });
+    set('[data-s-kind]', p.kind);
+    set('[data-s-name]', p.audience ? p.solution + ' · ' + p.audience : p.solution);
+    set('[data-s-price]', from(p, c));
+    set('[data-s-unit]', p.unit);
+    set('[data-s-billing]', p.billing + ' Exact scope and price in writing before you pay.');
+    set('[data-s-label]', p.scopeLabel);
+    var list = box.querySelector('[data-s-items]');
+    list.textContent = '';
+    p.items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.innerHTML = '<svg aria-hidden="true"><use href="#i-check"></use></svg>';
+      li.appendChild(document.createTextNode(item));
+      list.appendChild(li);
+    });
+    box.querySelector('[data-s-link]').setAttribute('href', p.url);
+    box.hidden = false;
+    // Only the sprint is paid once: upfront or 50/50
+    document.querySelector('[data-start-pay]').hidden = !p.sprint;
+  };
+  window.swStartDraw();
+})();
+</script>
+
+<footer class="start-footer">
+  <div class="wrap">
     <p>© 2026 SearchWin.ai · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:hi@searchwin.ai">hi@searchwin.ai</a></p>
   </div>
 </footer>
 
-<!-- build:plans-data -->
-<script type="application/json" id="plans-data">{"sprint-local":{"solution":"AI Search Sprint","kind":"45 days · one-off","audience":"Local business","label":"Sprint: local business","sprint":true,"from":{"usd":900,"eur":850,"gbp":750},"unit":"one-off","billing":"One-off. Pay upfront or 50/50.","scopeLabel":"Starting scope","items":["1 location, up to 3 services","Website fixes: AI crawler access, schema, name, address and phone consistency, indexing","Google Business Profile fix-up: categories, services, hours, photos, Q&A","3 new or rebuilt service pages, each with a clear next step","FAQ page refresh written for AI answers","5 directory and review-site listings set up or fixed","Review routine: request templates, QR card, reply templates","Lead capture check (click-to-call, form, booking link) with call and form tracking","Re-check: 10 questions × 3 AI engines, on day 0 and day 45","Day-45 report and a 30-minute review call"],"url":"/sprint/"},"sprint-national":{"solution":"AI Search Sprint","kind":"45 days · one-off","audience":"National & international","label":"Sprint: national & international","sprint":true,"from":{"usd":1500,"eur":1400,"gbp":1200},"unit":"one-off","billing":"One-off. Pay upfront or 50/50.","scopeLabel":"Starting scope","items":["One product or service line, one market","Website fixes: AI crawler access, schema, indexing","Brand facts fixes: facts page, schema, public profiles","2 new answer pages: “X vs Y”, alternatives or “best for”","3 existing pages rewritten for AI answers and for conversion","2 review platforms set up or fixed (for example G2, Capterra or Trustpilot)","Citation map: the top 20 sites AI cites in your category","Lead path check (demo, quote, trial or checkout) with AI-referral tracking","Re-check: 20 questions × 4 AI engines, on day 0 and day 45","Day-45 report and a 45-minute review call"],"url":"/sprint/"},"monthly-local":{"solution":"AI Search Monthly","kind":"Month to month","audience":"Local business","label":"Monthly: local business","sprint":false,"from":{"usd":450,"eur":400,"gbp":350},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"Starting scope","items":["Re-check: 10 questions × 3 AI engines, every month","1 page refreshed or added a month","4 Google posts a month","Review monitoring and reply drafts","Listings kept consistent across directories","Leads report: calls, forms and bookings","A 1-page monthly report"],"url":"/monthly/"},"monthly-national":{"solution":"AI Search Monthly","kind":"Month to month","audience":"National & international","label":"Monthly: national & international","sprint":false,"from":{"usd":850,"eur":750,"gbp":650},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"Starting scope","items":["Re-check: 20 questions × 4 AI engines, every month","Share of AI mentions against named competitors","1 new answer page a month","1 page refresh a month","Review platform upkeep and review requests","Leads report: enquiries from AI and Google, by page","A 1-page monthly report"],"url":"/monthly/"},"pages":{"solution":"Pages","kind":"Month to month","audience":null,"label":"Pages","sprint":false,"from":{"usd":800,"eur":700,"gbp":600},"unit":"/month","billing":"Billed monthly. Cancel any month.","scopeLabel":"Included from the start","items":["Done-for-you setup, from onboarding to launch","A content hub on your domain: 100+ pages published in the first 6 months","First pages live in days, not months","Every agent and every feature on this page","A person edits every page; you approve what is published"],"url":"/pages/"}}</script>
-<!-- /build:plans-data -->
 <script src="/assets/js/ai-check-tracking.js" defer></script>
 <script src="/assets/js/start.js" defer></script>
 </body>

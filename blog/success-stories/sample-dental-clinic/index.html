@@ -27,10 +27,8 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 
-  <link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="/assets/css/home.css">
-  <link rel="stylesheet" href="/assets/css/blog.css">
+  <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
 
   <script>
     (function (d) {
@@ -138,7 +136,7 @@
   </script>
 </head>
 
-<body data-page="story">
+<body class="top-light" data-page="story">
 <!-- Icon sprite: platform marks from @lobehub/icons (MIT), UI icons drawn for this site -->
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient><radialGradient cx="85.44%" cy="100.653%" fx="85.44%" fy="100.653%" gradientTransform="scale(-.8553 -1) rotate(50.927 2.041 -1.946)" id="lobe-icons-copilot-0" r="105.116%"><stop offset="9.6%" stop-color="#00AEFF"></stop><stop offset="77.3%" stop-color="#2253CE"></stop><stop offset="100%" stop-color="#0736C4"></stop></radialGradient><radialGradient cx="18.143%" cy="32.928%" fx="18.143%" fy="32.928%" gradientTransform="scale(.8897 1) rotate(52.069 .193 .352)" id="lobe-icons-copilot-1" r="95.612%"><stop offset="0%" stop-color="#FFB657"></stop><stop offset="63.4%" stop-color="#FF5F3D"></stop><stop offset="92.3%" stop-color="#C02B3C"></stop></radialGradient><radialGradient cx="82.987%" cy="-9.792%" fx="82.987%" fy="-9.792%" gradientTransform="scale(-1 -.9441) rotate(-70.872 .142 1.17)" id="lobe-icons-copilot-4" r="140.622%"><stop offset="6.6%" stop-color="#8C48FF"></stop><stop offset="50%" stop-color="#F2598A"></stop><stop offset="89.6%" stop-color="#FFB152"></stop></radialGradient><linearGradient id="lobe-icons-copilot-2" x1="39.465%" x2="46.884%" y1="12.117%" y2="103.774%"><stop offset="15.6%" stop-color="#0D91E1"></stop><stop offset="48.7%" stop-color="#52B471"></stop><stop offset="65.2%" stop-color="#98BD42"></stop><stop offset="93.7%" stop-color="#FFC800"></stop></linearGradient><linearGradient id="lobe-icons-copilot-3" x1="45.949%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#3DCBFF"></stop><stop offset="24.7%" stop-color="#0588F7" stop-opacity="0"></stop></linearGradient><linearGradient id="lobe-icons-copilot-5" x1="83.507%" x2="83.453%" y1="-6.106%" y2="21.131%"><stop offset="5.8%" stop-color="#F8ADFA"></stop><stop offset="70.8%" stop-color="#A86EDD" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-0" x1="9.789" x2="13" y1="0" y2="7.5"><stop stop-color="#C65EFF"></stop><stop offset=".5" stop-color="#EA4FFF"></stop><stop offset="1" stop-color="#9553FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-1" x1="19" x2="17" y1="3" y2="10.5"><stop stop-color="#CF72FF"></stop><stop offset=".5" stop-color="#E541FF"></stop><stop offset="1" stop-color="#944DFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-2" x1="9" x2="2.5" y1="6.5" y2="8"><stop stop-color="#A555FF"></stop><stop offset=".5" stop-color="#DE67FF"></stop><stop offset="1" stop-color="#E581FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-3" x1="1" x2="6" y1="12" y2="16"><stop stop-color="#6C48FF"></stop><stop offset=".309" stop-color="#AA5AFF"></stop><stop offset="1" stop-color="#5145FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-4" x1="19" x2="21" y1="11.5" y2="16.5"><stop stop-color="#CA3EFF"></stop><stop offset=".5" stop-color="#AB5CFF"></stop><stop offset="1" stop-color="#5042FF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-5" x1="6" x2="11" y1="20.5" y2="19"><stop stop-color="#5041FF"></stop><stop offset=".26" stop-color="#734FFF"></stop><stop offset=".75" stop-color="#6A4CFF"></stop><stop offset="1" stop-color="#483FFF"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-meta-ai-6" x1="12" x2="18.5" y1="17.5" y2="21.5"><stop stop-color="#7B51FF"></stop><stop offset=".475" stop-color="#6049FF"></stop><stop offset="1" stop-color="#8466FF"></stop></linearGradient></defs><symbol id="i-openai" viewBox="0 0 24 24"><g fill="currentColor" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></g></symbol>
 <symbol id="i-google" viewBox="0 0 24 24"><path d="M23 12.245c0-.905-.075-1.565-.236-2.25h-10.54v4.083h6.186c-.124 1.014-.797 2.542-2.294 3.569l-.021.136 3.332 2.53.23.022C21.779 18.417 23 15.593 23 12.245z" fill="#4285F4"/><path d="M12.225 23c3.03 0 5.574-.978 7.433-2.665l-3.542-2.688c-.948.648-2.22 1.1-3.891 1.1a6.745 6.745 0 01-6.386-4.572l-.132.011-3.465 2.628-.045.124C4.043 20.531 7.835 23 12.225 23z" fill="#34A853"/><path d="M5.84 14.175A6.65 6.65 0 015.463 12c0-.758.138-1.491.361-2.175l-.006-.147-3.508-2.67-.115.054A10.831 10.831 0 001 12c0 1.772.436 3.447 1.197 4.938l3.642-2.763z" fill="#FBBC05"/><path d="M12.225 5.253c2.108 0 3.529.892 4.34 1.638l3.167-3.031C17.787 2.088 15.255 1 12.225 1 7.834 1 4.043 3.469 2.197 7.062l3.63 2.763a6.77 6.77 0 016.398-4.572z" fill="#EB4335"/></symbol>
@@ -168,19 +166,17 @@
 
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="logo" href="/" aria-label="SearchWin.ai home">
-      <span class="logo__word">searchwin.ai</span>
-    </a>
-    <nav class="nav__links" aria-label="Main">
+    <a class="logo" href="/" aria-label="SearchWin.ai home">searchwin.ai</a>
+    <nav class="nav__links" aria-label="Solutions">
       <a href="/sprint/">Sprint</a>
       <a href="/monthly/">Monthly</a>
       <a href="/pages/">Pages</a>
+    </nav>
+    <div class="nav__side">
       <a href="/#platform">Platform</a>
       <a href="/blog/insights/">Insights</a>
-    </nav>
-    <a class="btn btn--primary btn--sm nav__cta" href="/ai-check/" data-ai-check="nav">
-      <span class="nav__cta-long">Free AI check</span><span class="nav__cta-short">Free AI check</span>
-    </a>
+      <a class="btn btn--primary btn--sm" href="/ai-check/" data-ai-check="nav">Free AI check</a>
+    </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span></span><span></span>
     </button>
@@ -198,8 +194,8 @@
 <main id="main">
 
 <article class="story" data-story="sample-dental-clinic">
-<header class="hero story-hero" id="top">
-  <div class="container story-hero__inner">
+<header class="story-hero" id="top">
+  <div class="wrap story-hero__inner">
     <p class="draftnote"><b>Sample story.</b> The business and every number on this page are illustrative. It shows the layout of a client story and is not a real client.</p>
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol><li><a href="/blog/">Blog</a></li><li><a href="/blog/success-stories/">Success stories</a></li></ol>
@@ -207,23 +203,23 @@
     <ul class="story-hero__chips">
       <li>Dental clinic</li><li>Austin, TX</li><li>AI Search Sprint + AI Search Monthly</li>
     </ul>
-    <h1 class="h1 story-hero__title" id="hero-title">From “not mentioned” to 14 enquiries a month: a dental clinic in Austin</h1>
-    <p class="lead story-hero__lead">A two-dentist clinic was missing from every AI answer about implants in its city. After a 45-day sprint and three months of monthly work, AI names it on 7 of 10 buyer questions and the pages built for those questions bring 14 enquiries a month.</p>
+    <h1 class="t-h1" id="hero-title">From “not mentioned” to 14 enquiries a month: a dental clinic in Austin</h1>
+    <p class="t-b1">A two-dentist clinic was missing from every AI answer about implants in its city. After a 45-day sprint and three months of monthly work, AI names it on 7 of 10 buyer questions and the pages built for those questions bring 14 enquiries a month.</p>
     <ul class="story-metrics" aria-label="Results">
       <li><p class="story-metrics__value">2 → 7<span>of 10</span></p><p class="story-metrics__label">buyer questions where AI names the clinic</p></li>
       <li><p class="story-metrics__value">#4 → #1</p><p class="story-metrics__label">best position in an AI answer</p></li>
       <li><p class="story-metrics__value">14<span>a month</span></p><p class="story-metrics__label">enquiries from AI search and Google by month 3</p></li>
     </ul>
     <div class="story-hero__ctas">
-      <a class="btn btn--primary btn--lg" href="/ai-check/" data-ai-check="story-hero">Run a free AI check<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a class="btn btn--outline btn--lg" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
+      <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-hero">Run a free AI check</a>
+      <a class="btn btn--dark" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
     </div>
     <p class="story-hero__note">The check is free, takes 2 minutes and needs no email.</p>
   </div>
 </header>
 
-<div class="section story__body">
-  <div class="container story__grid">
+<div class="sec story__body">
+  <div class="wrap story__grid">
     <div class="story__main">
       <figure class="story-quote">
         <blockquote><p>“We used to hear “I found you on Google”. Now new patients tell us ChatGPT sent them, and they already know what implants cost with us before they call.”</p></blockquote>
@@ -244,7 +240,7 @@
       <section class="prose" aria-labelledby="work">
         <h2 id="work">What we did</h2>
         <p>Everything below was on the deliverables list the clinic signed off before day 1.</p>
-        <ul class="plan__list story__work">
+        <ul class="checks story__work">
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Website fixes: AI crawler access, schema for the clinic and its treatments, the same name, address and phone everywhere</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Google Business Profile fix-up: categories, services, hours, photos, Q&amp;A</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>3 new service pages: implants, crowns and emergency visits, each with a short answer up top, prices as ranges and a booking button</li>
@@ -258,10 +254,10 @@
 
       <aside class="ctabox" aria-label="Free AI check">
         <div>
-          <p class="ctabox__title">Where does AI put your business today?</p>
-          <p class="ctabox__text">The first thing we did here was ask AI the questions buyers ask. You can run the same check on your business in 2 minutes.</p>
+          <p class="ctabox__title t-h6">Where does AI put your business today?</p>
+          <p class="ctabox__text">We started here by asking AI the buyers’ questions. Run the same check in 2 minutes.</p>
         </div>
-        <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-mid">Run a free AI check<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-mid">Run a free AI check</a>
       </aside>
 
       <section class="prose" aria-labelledby="results">
@@ -298,16 +294,16 @@
       </section>
 
       <section class="story-fit" aria-labelledby="fit">
-        <h2 id="fit">Is this close to your business?</h2>
+        <h2 class="t-h5" id="fit">Is this close to your business?</h2>
         <p>The same approach is likely to fit if:</p>
-        <ul class="plan__list">
+        <ul class="checks">
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>You are a clinic, practice or service business with one or two locations</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>People search and ask AI for what you do, but your name rarely comes up</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Your services share one page, or your pages have no clear way to book or call</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>You want to count enquiries, not visits</li>
         </ul>
         <div class="story-fit__actions">
-          <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-fit">Run a free AI check<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--dark" href="/ai-check/" data-ai-check="story-fit">Run a free AI check</a>
           <a class="textlink" href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="story-fit">Or book a 15-minute call</a>
         </div>
       </section>
@@ -327,9 +323,9 @@
         </dl>
       </div>
       <div class="sidecta">
-        <p class="sidecta__title">Want a result like this?</p>
-        <p class="sidecta__text">Start by seeing what AI says about your business today.</p>
-        <a class="btn btn--primary btn--block" href="/ai-check/" data-ai-check="story-aside">Run a free AI check<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <p class="sidecta__title t-h6">Want a result like this?</p>
+        <p>Start by seeing what AI says about your business today.</p>
+        <a class="btn btn--dark btn--block" href="/ai-check/" data-ai-check="story-aside">Run a free AI check</a>
         <a class="btn btn--outline btn--block" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
         <p class="sidecta__note">Free, 2 minutes, no email needed.</p>
       </div>
@@ -338,55 +334,52 @@
 </div>
 </article>
 
-<section class="band band--beige solref" aria-labelledby="solref-title">
-  <div class="container">
-    <div class="solref__card" data-reveal>
+<section class="sec sec--dark" aria-labelledby="solref-title">
+  <div class="wrap">
+    <div class="solref" data-reveal>
       <div class="solref__main">
-        <p class="eyebrow">The solution behind this story</p>
-        <h2 class="h2" id="solref-title">AI Search Sprint</h2>
-        <p class="solref__kind">45 days · one-off · your website and the outside sources AI reads</p>
-        <p class="solref__text">Fix what stops AI and Google from understanding and recommending you, build the selling pages and listings that are missing, and set up lead tracking. Re-checked on day 45 on the same questions.</p>
-        <ul class="solcard__list">
-          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Site fixes: AI crawler access, schema, facts</li>
+        <p class="t-label muted">The solution behind this story</p>
+        <h2 class="t-h3" id="solref-title">AI Search Sprint</h2>
+        <p>Fix what stops AI from recommending you, build the missing pages and listings, track the leads. Re-checked on day 45.</p>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Site, profile and listing fixes</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Selling pages built or rebuilt</li>
-          <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Profiles, listings and review platforms</li>
           <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Day 0 and day 45, side by side</li>
         </ul>
       </div>
       <div class="solref__side">
-        <p class="pricebox__title">Starting price</p>
-        <p class="pricebox__who">Local business</p>
-        <p class="pricebox__price"><span class="pricebox__from">from</span> <span class="price"><span data-c="usd">$900</span><i class="price__sep"> · </i><span data-c="eur">€850</span><i class="price__sep"> · </i><span data-c="gbp">£750</span></span> <span class="pricebox__unit">one-off</span></p>
-        <a class="btn btn--primary btn--block" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <p class="t-b3">Local business</p>
+        <p class="plan__price"><span class="plan__from">from</span><span class="price"><span data-c="usd">$900</span><i class="price__sep"> · </i><span data-c="eur">€850</span><i class="price__sep"> · </i><span data-c="gbp">£750</span></span><span class="plan__unit">one-off</span></p>
+        <a class="btn btn--dark btn--block" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
         <a class="btn btn--outline btn--block" href="/sprint/" data-solution="sprint">See AI Search Sprint</a>
-        <p class="pricebox__note">One-off. Pay upfront or 50/50. Exact scope and price in writing before you pay.</p>
+        <p class="plan__note">One-off. Pay upfront or 50/50.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section bloglist" aria-labelledby="more-title">
-  <div class="container">
-    <header class="bloglist__head">
-      <h2 class="h2" id="more-title" data-reveal>How the work is done</h2>
+<section class="sec sec--tight sec--dark" aria-labelledby="more-title">
+  <div class="wrap">
+    <header class="listhead">
+      <h2 class="t-h2" id="more-title" data-reveal>How the work is done</h2>
       <a class="textlink" href="/blog/insights/" data-reveal>All insights</a>
     </header>
     <div class="postgrid">
       <article class="postcard" data-reveal>
         <p class="postcard__meta"><span class="tagchip">AI search</span><span><time datetime="2026-11-14">14 November 2026</time> · 3 min read</span></p>
-        <h3 class="postcard__title"><a href="/blog/insights/ai-search-optimization-vs-seo/">AI search optimization vs SEO: what actually changes</a></h3>
+        <h3 class="postcard__title t-h6"><a href="/blog/insights/ai-search-optimization-vs-seo/">AI search optimization vs SEO: what actually changes</a></h3>
         <p class="postcard__text">AI answers name a few businesses instead of listing ten links. What stays the same as SEO, the four things that change, and where to start if you want leads from both.</p>
         <p class="postcard__more" aria-hidden="true">Read the article<svg aria-hidden="true"><use href="#i-arrow"></use></svg></p>
       </article>
       <article class="postcard" data-reveal>
         <p class="postcard__meta"><span class="tagchip">High-intent search</span><span><time datetime="2026-11-14">14 November 2026</time> · 3 min read</span></p>
-        <h3 class="postcard__title"><a href="/blog/insights/high-intent-questions/">High-intent questions: what buyers ask AI right before they choose</a></h3>
+        <h3 class="postcard__title t-h6"><a href="/blog/insights/high-intent-questions/">High-intent questions: what buyers ask AI right before they choose</a></h3>
         <p class="postcard__text">What a high-intent question is, the five shapes buyers use when they ask ChatGPT and Google who to choose, and how to find the ones that matter for your business.</p>
         <p class="postcard__more" aria-hidden="true">Read the article<svg aria-hidden="true"><use href="#i-arrow"></use></svg></p>
       </article>
       <article class="postcard" data-reveal>
         <p class="postcard__meta"><span class="tagchip">Conversion pages</span><span><time datetime="2026-11-14">14 November 2026</time> · 3 min read</span></p>
-        <h3 class="postcard__title"><a href="/blog/insights/organic-conversion-page-anatomy/">Anatomy of an organic conversion page</a></h3>
+        <h3 class="postcard__title t-h6"><a href="/blog/insights/organic-conversion-page-anatomy/">Anatomy of an organic conversion page</a></h3>
         <p class="postcard__text">The six parts of a page that AI can quote, Google can rank and a buyer can act on, with a checklist you can run against your own pages today.</p>
         <p class="postcard__more" aria-hidden="true">Read the article<svg aria-hidden="true"><use href="#i-arrow"></use></svg></p>
       </article>
@@ -394,16 +387,17 @@
   </div>
 </section>
 
-<section class="cta band band--image home-cta" id="start" aria-labelledby="cta-title">
-  <img class="band__bg" src="/assets/img/bg/bg-sunset.webp" alt="" width="1280" height="854" loading="lazy">
-  <div class="container home-cta__inner">
-    <p class="eyebrow" data-reveal>Free first step</p>
-    <h2 class="h2" id="cta-title" data-reveal>Want a result like this for your business?</h2>
-    <p class="lead" data-reveal>Start with the free AI check: 2 minutes, no call needed. Or ask for a fixed quote.</p>
-    <div class="home-cta__actions" data-reveal>
-      <a class="btn btn--primary btn--lg" href="/ai-check/" data-ai-check="story-final">Run a free AI check<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-      <a class="textlink home-cta__link" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
-      <a class="textlink home-cta__link" href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="story-final">Book a 15-minute call</a>
+<section class="cta" id="start" aria-labelledby="cta-title">
+  <img class="cta__bg" src="/assets/img/bg/bg-sunset.webp" alt="" width="1280" height="854" loading="lazy">
+  <div class="wrap">
+    <div class="cta__card" data-reveal>
+      <h2 class="t-h2" id="cta-title">Want a result like this for your business?</h2>
+      <p class="t-b1">Free, 2 minutes, no email needed.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-final">Run a free AI check</a>
+        <a class="textlink" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a fixed quote</a>
+        <a class="textlink" href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="story-final">Book a call</a>
+      </div>
     </div>
   </div>
 </section>
@@ -415,25 +409,17 @@
   <a class="btn btn--primary btn--sm" href="/start/?plan=sprint-local&amp;cur=usd" data-plan-cta="sprint-local">Get a quote</a>
 </div>
 
-<footer class="footer home-footer">
-  <div class="container">
-    <ul class="promises promises--footer" aria-label="Our promises">
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>High-intent questions first</li>
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Pages that sell</li>
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>Leads tracked to the page</li>
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>A person edits every page</li>
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>No lock-in</li>
-      <li><svg aria-hidden="true"><use href="#i-check"></use></svg>You own it</li>
-    </ul>
+<footer class="footer">
+  <div class="wrap">
     <div class="footer__top">
-      <p class="footer__claim">Organic leads from AI search and Google.</p>
+      <p class="footer__word" aria-hidden="true">searchwin.ai</p>
       <div class="footer__cols">
         <div>
           <p class="footer__label">Solutions</p>
           <ul>
-            <li><a href="/sprint/" data-solution="sprint">AI Search Sprint<span class="footer__meta"> · 45 days · one-off</span></a></li>
-            <li><a href="/monthly/" data-solution="monthly">AI Search Monthly<span class="footer__meta"> · month to month</span></a></li>
-            <li><a href="/pages/" data-solution="pages">Pages<span class="footer__meta"> · month to month</span></a></li>
+            <li><a href="/sprint/" data-solution="sprint">AI Search Sprint</a></li>
+            <li><a href="/monthly/" data-solution="monthly">AI Search Monthly</a></li>
+            <li><a href="/pages/" data-solution="pages">Pages</a></li>
           </ul>
         </div>
         <div>
@@ -457,34 +443,20 @@
           <p class="footer__label">Start</p>
           <ul>
             <li><a href="/ai-check/" data-ai-check="footer">Free AI check</a></li>
-            <li><a href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="footer">Book a 15-minute call</a></li>
+            <li><a href="https://calendar.app.google/hFXU93aX327CiGPj9" target="_blank" rel="noopener" data-booking="footer">Book a call</a></li>
             <li><a href="mailto:hi@searchwin.ai">hi@searchwin.ai</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="footer__word" aria-hidden="true">searchwin.ai</p>
     <div class="footer__bottom">
-      <p>© 2026 SearchWin.ai. All rights reserved.</p>
+      <p>© 2026 SearchWin.ai</p>
       <p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/llms.txt">llms.txt</a></p>
     </div>
   </div>
 </footer>
 
 <script src="/assets/js/ai-check-tracking.js" defer></script>
-<script src="/assets/js/home.js" defer></script>
-<script>
-  // Motion and smooth scrolling load after the page has painted, so they never hold up the first screen.
-  window.addEventListener('load', function () {
-    var list = ['/assets/vendor/gsap.min.js', '/assets/vendor/ScrollTrigger.min.js', '/assets/vendor/lenis.min.js', '/assets/js/main.js'];
-    (function next(i) {
-      if (i >= list.length) return;
-      var el = document.createElement('script');
-      el.src = list[i];
-      el.onload = el.onerror = function () { next(i + 1); };
-      document.body.appendChild(el);
-    })(0);
-  });
-</script>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

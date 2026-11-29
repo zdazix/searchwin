@@ -38,8 +38,11 @@ test('three solutions, five plans, and the starting prices from the brief in dol
 test('every solution has its page copy: hero, starting scope, sections and FAQ', () => {
   for (const s of SOLUTIONS) {
     assert.ok(s.name && s.kind && s.scope && s.billing && s.priceNote, s.id);
-    assert.ok(s.card.text && s.card.points.length === 4 && s.card.cta, s.id);
-    assert.ok(s.hero.eyebrow && s.hero.title && s.hero.lead, s.id);
+    assert.ok(s.card.text && s.card.points.length === 3 && s.card.cta, s.id);
+    // Short copy: a card is one or two sentences, a point is a few words
+    assert.ok(s.card.text.length <= 160 && s.card.points.every((p) => p.length <= 60), `${s.id} card is short`);
+    assert.ok(s.hero.kicker && s.hero.title && s.hero.lead, s.id);
+    assert.ok(s.hero.title.length <= 60 && s.hero.lead.length <= 140, `${s.id} hero is short`);
     assert.ok(s.meta.title.endsWith('| searchwin.ai') && s.meta.description.length > 80 && s.meta.description.length < 240, s.id);
     assert.ok(s.faq.length >= 5, s.id);
     for (const o of s.offers) {
@@ -62,11 +65,10 @@ test('homepage: the concept, three solutions that link to their pages, the team 
   assert.ok(html.includes(`<meta name="description" content="${HOME_DESCRIPTION}">`));
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.ok(visible.includes('Organic lead generation for the AI search era'));
-  for (const piece of ['High-intent questions first', 'Content that sells', 'Conversion on every page']) assert.ok(visible.includes(piece), piece);
+  for (const piece of ['High-intent questions', 'Content that sells', 'Conversion on every page']) assert.ok(visible.includes(piece), piece);
   for (const s of SOLUTIONS) {
     assert.ok(visible.includes(s.name), s.name);
     assert.ok(visible.includes(s.card.text), `${s.id} card text`);
-    for (const point of s.card.points) assert.ok(visible.includes(point), `${s.id}: ${point}`);
     assert.ok(html.includes(`href="${s.url}" data-solution="${s.id}"`), `${s.id} link`);
   }
   // Pages has its own section, apart from the two solutions for the website and outside sources
@@ -74,10 +76,12 @@ test('homepage: the concept, three solutions that link to their pages, the team 
   assert.ok(solutions.includes('AI Search Sprint') && solutions.includes('AI Search Monthly') && !solutions.includes('data-solution="pages"'));
   const pages = html.slice(html.indexOf('id="pages"'), html.indexOf('</section>', html.indexOf('id="pages"')));
   assert.ok(pages.includes('data-solution="pages"') && pages.includes('Illustrative example'));
+  // The two tiles stay short (a picture, a name, two lines); Pages has room for its three points
+  for (const point of SOLUTIONS[2].card.points) assert.ok(text(pages).includes(point), `pages: ${point}`);
   // People + AI agents
   for (const a of AGENTS) assert.ok(visible.includes(a.name) && visible.includes(a.text), a.name);
   for (const p of PEOPLE) assert.ok(visible.includes(p.name) && visible.includes(p.text), p.name);
-  assert.equal((html.match(/<details class="qa" data-faq=/g) || []).length, FAQ.length);
+  assert.equal((html.match(/<details class="acc" data-faq=/g) || []).length, FAQ.length);
   for (const f of FAQ) assert.ok(visible.includes(f.q), f.q);
 });
 
@@ -138,13 +142,15 @@ test('every statistic carries a linked source; made-up numbers say "Illustrative
   const stats = html.match(/<div class="stat"[\s\S]*?<\/div>/g) || [];
   assert.ok(stats.length >= 1 && stats.length <= 2, 'at most two statistics');
   for (const s of stats) assert.match(s, /<p class="source">Source: <a href="https:\/\/[^"]+"/);
-  for (const id of ['top', 'problem', 'approach', 'pages']) {
+  // Every mock-up with invented names or numbers: the hero answer, the solution tiles, the hub of pages
+  for (const id of ['top', 'solutions', 'pages']) {
     const section = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
     assert.ok(section.includes('Illustrative example'), id);
   }
   const sprint = pageOf(SOLUTIONS[0]);
   const sample = sprint.slice(sprint.indexOf('id="sample-report"'), sprint.indexOf('</section>', sprint.indexOf('id="sample-report"')));
-  assert.ok((sample.match(/Illustrative example/g) || []).length >= 4, 'each sample panel is labelled');
+  assert.equal((sample.match(/Illustrative example/g) || []).length, (sample.match(/class="report__card"/g) || []).length, 'each sample panel is labelled');
+  assert.ok((sample.match(/class="report__card"/g) || []).length >= 2);
   const anatomy = pageOf(SOLUTIONS[2]);
   assert.ok(anatomy.slice(anatomy.indexOf('id="anatomy"')).includes('Illustrative example'));
   for (const file of ['index.html', 'sprint/index.html', 'monthly/index.html', 'pages/index.html']) {
@@ -169,7 +175,9 @@ test('first steps go to the free AI check; the nav and footer are the same on ev
   for (const file of ['index.html', 'sprint/index.html', 'monthly/index.html', 'pages/index.html']) {
     const page = read(file);
     for (const s of SOLUTIONS) assert.ok(page.includes(`<a href="${s.url}"`), `${file} links to ${s.url}`);
-    assert.ok(page.includes('class="footer home-footer"') && page.includes('href="/llms.txt"'), file);
+    assert.ok(page.includes('<footer class="footer">') && page.includes('href="/llms.txt"'), file);
+    assert.ok(/href="\/?assets\/css\/site\.css"/.test(page) && /src="\/?assets\/js\/site\.js"/.test(page), `${file} uses the shared design system`);
+    assert.ok(!/(styles|home|blog)\.css|(home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
     assert.ok(page.includes('id="i-check"') && page.includes('id="i-user"'), `${file} has the icon sprite`);
   }
   // Solution pages link back to the homepage sections with a root-relative address

@@ -84,7 +84,7 @@ test('article page: header, takeaways, contents, the check box in the text, rela
     for (const h of p.toc) assert.ok(page.includes(`<a href="#${h.id}">`) && page.includes(`id="${h.id}"`), `${p.slug} #${h.id}`);
     assert.ok(!page.includes('[[cta]]'), `${p.slug}: the marker became the box`);
     for (const where of ['insight-inline', 'insight-end', 'insight-aside', 'insight-final']) assert.ok(page.includes(`data-ai-check="${where}"`), `${p.slug} ${where}`);
-    if (p.solution) assert.ok(page.includes(`data-solution="${p.solution}"`) && page.includes('class="solref__card"'), `${p.slug} solution`);
+    if (p.solution) assert.ok(page.includes(`data-solution="${p.solution}"`) && page.includes('class="solref"'), `${p.slug} solution`);
     const graph = ldOf(page);
     const post = graph.find((g) => g['@type'] === 'BlogPosting');
     assert.deepEqual([post.headline, post.datePublished, post.mainEntityOfPage], [p.title, p.date, `https://searchwin.ai${p.url}`], p.slug);
@@ -101,12 +101,12 @@ test('story page is built to convert: results first, a next step at every stage,
     const offer = allOffers().find((o) => o.solution.id === solution.id && (o.audience === s.audience || o.audience === null));
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, s.slug);
     // Top of the page: the outcome, three numbers and both buttons, before any story text
-    const hero = page.slice(page.indexOf('class="hero story-hero"'), page.indexOf('</header>', page.indexOf('class="hero story-hero"')));
+    const hero = page.slice(page.indexOf('<header class="story-hero"'), page.indexOf('</header>', page.indexOf('<header class="story-hero"')));
     assert.ok(hero.includes(s.title.replace(/&/g, '&amp;')), s.slug);
     assert.equal((hero.match(/class="story-metrics__value"/g) || []).length, 3, s.slug);
     assert.ok(hero.includes('data-ai-check="story-hero"') && hero.includes(`data-plan-cta="${offer.id}"`), `${s.slug} hero buttons`);
     // The order a reader needs: the client's words, the challenge, the work, the results, why it worked, the fit
-    const order = ['class="story-quote"', 'id="challenge"', 'id="work"', 'data-ai-check="story-mid"', 'id="results"', 'id="why"', 'id="fit"', 'class="solref__card"', 'id="start"'].map((x) => page.indexOf(x));
+    const order = ['class="story-quote"', 'id="challenge"', 'id="work"', 'data-ai-check="story-mid"', 'id="results"', 'id="why"', 'id="fit"', 'class="solref"', 'id="start"'].map((x) => page.indexOf(x));
     assert.ok(order.every((i) => i > 0), `${s.slug}: a part is missing`);
     assert.deepEqual(order, [...order].sort((a, b) => a - b), `${s.slug}: the parts are in order`);
     assert.ok(t.includes(s.quote.text) && t.includes(s.quote.name), s.slug);
@@ -203,7 +203,8 @@ test('blog pages: one H1, the shared nav and footer, working inner links, no age
   for (const file of pages) {
     const page = out[file];
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, file);
-    assert.ok(page.includes('class="nav__links"') && page.includes('class="footer home-footer"') && page.includes('href="/assets/css/blog.css"'), file);
+    assert.ok(page.includes('class="nav__links"') && page.includes('<footer class="footer">') && page.includes('href="/assets/css/site.css"'), file);
+    assert.ok(!/(styles|home|blog)\.css|(home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
     assert.ok(page.includes('<p class="footer__label">Blog</p>'), `${file} footer`);
     for (const m of page.matchAll(/href="(\/[^"]*)"/g)) assert.ok(exists(m[1]), `${file}: ${m[1]} leads nowhere`);
     const t = text(page);

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   The current look for the pages still built on styles.css: the free AI check, its thank-you page,
+   Privacy and Terms. Loaded after their own stylesheets. It swaps the typeface for the one in
+   site.css (Onest), tightens the tracking, rounds the buttons into pills and drops the uppercase
+   labels and dashed rules, so these pages read as part of the same site. Layout is untouched.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Onest";
+  src: url("../fonts/onest-latin-wght-normal.woff2") format("woff2-variations"), url("../fonts/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 105%;
+}
+
+:root {
+  --font-sans: "Onest", "Onest Fallback", Arial, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-code: var(--font-sans);
+}
+
+body { letter-spacing: -.02em; }
+
+/* Headlines: the sans at medium weight, pulled tight */
+.h1, .h2, .ac-hero__title, .ac-dialog__title, .ac-fields__title, .ac-score, .ac-state__title, .ac-thanks__h, .legal h2 {
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+.h1, .ac-hero__title { line-height: 1.04; }
+.legal h2 { letter-spacing: -.03em; }
+
+.logo__word { font-size: 1.75rem; font-weight: 600; letter-spacing: -.05em; }
+
+/* Pill buttons */
+.btn { border-radius: 999px; padding-inline: 26px; letter-spacing: -.02em; }
+.btn--sm { padding-inline: 18px; }
+
+/* Plain labels in place of spaced capitals */
+.eyebrow, .ac-hero__badge, .ac-example__tag, .ac-preview__label, .ui__src, .ui__pill {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+.eyebrow { font-size: .875rem; }
+.ac-hero__badge { font-size: .8125rem; }
+
+/* Solid hairlines in place of dashed rules */
+.ac-example, .ac-footer { border-top: 1px solid var(--line); }
+
+/* Softer corners on fields and cards */
+.ac-form { border-radius: 20px; }
+.ac-form .field input { border-radius: 14px; }
+
+/* A lone link in the top bar sits on the right, as on the order form */
+.ac-nav .nav__bar > .textlink { margin-left: auto; }
