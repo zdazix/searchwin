@@ -28,6 +28,7 @@ import {
   navBlock, footerBlock, headScriptBlock, spriteBlock, faqItems, faqSchema, ld, ORG, WEBSITE, pageShell, ctaBlock
 } from './lib/shared.mjs';
 import { renderBlog, sitemapBlock, llmsBlogBlock } from './lib/blog.mjs';
+import { homeNextPage, PREVIEW_FILE } from './lib/home-next.mjs';
 
 /* ---------------------------------------------------------------- homepage blocks */
 
@@ -492,6 +493,8 @@ export function render() {
   }
   for (const s of SOLUTIONS) out[`${s.url.replace(/^\/|\/$/g, '')}/index.html`] = solutionPage(s);
   Object.assign(out, renderBlog());
+  // The new homepage, shown at /preview/ until it is approved
+  out[PREVIEW_FILE] = homeNextPage();
   return out;
 }
 
