@@ -103,8 +103,8 @@ function hero(s) {
 const engineRow = (cells) => `<span class="art art--eng"><i>${icon('openai')}${icon('gemini')}${icon('google')}</i><b>${cells.split('').map((c) => `<em${c === 'n' ? ' class="on"' : ''}></em>`).join('')}</b></span>`;
 const MODEL_ART = {
   sprint: [
-    `<span class="art art--code"><i><b>robots.txt</b>${tag('AI crawlers in', 'ok')}</i><i><b>schema</b>${tag('Dentist', 'sky')}</i><i><b>name · address · phone</b>${tag('Same everywhere', 'ok')}</i></span>`,
-    `<span class="art art--src"><i>${icon('check')}Business profile</i><i>${icon('check')}Review site</i><i>${icon('check')}Local directory</i><i class="off">${icon('plus')}Industry mention</i></span>`,
+    `<span class="art art--code"><i><b>robots.txt</b>${tag('AI crawlers in', 'ok')}</i><i><b>schema</b>${tag('Dentist', 'sky')}</i><i><b>name · phone</b>${tag('Matched', 'ok')}</i></span>`,
+    `<span class="art art--src"><i>${icon('check')}Business profile</i><i>${icon('check')}Review site</i><i>${icon('check')}Local directory</i><i class="off">${icon('plus')}Trade press</i></span>`,
     `<span class="art art--rank"><i><b>1</b>Northwind Dental</i><i class="you"><b>2</b>Your business</i><i><b>3</b>Globex Dental Studio</i></span>`,
     `<span class="art art--act"><i>${icon('phone')}Call</i><i class="on">${icon('calendar')}Book</i><i>${icon('form')}Form</i><em>Tracked</em></span>`
   ],
