@@ -1,21 +1,25 @@
-// The blog: /blog/ (hub), Insights (articles from content/insights/*.md) and Success stories (data/stories.js).
+// The blog: /blog/ (hub), Insights, Case studies, Web stories (content/) and Success stories (data/stories.js).
 //
-//   /blog/                              the hub: latest articles and stories
+//   /blog/                              the hub: latest articles, case studies and web stories
 //   /blog/insights/                     every article
 //   /blog/insights/{slug}/              an article
+//   /blog/case-studies/                 every case study
+//   /blog/case-studies/{slug}/          a case study (the same page as an article)
+//   /blog/web-stories/                  every web story
+//   /blog/web-stories/{slug}/           a web story: its slides in a player, with a link to its article
 //   /blog/success-stories/              every published story (an honest empty state until there is one)
 //   /blog/success-stories/{slug}/       a story, on a template built to move the reader to the next step
-//   /blog/feed.xml                      RSS of the articles
+//   /blog/feed.xml                      RSS of the articles and case studies
 //
 // Drafts are written as pages, so they can be read at their address, but they are not listed, not in the
 // sitemap or the feed, and they carry noindex. The look is the one of the whole site (next-shell.mjs).
 
 import { SITE, AUDIENCES, BOOKING_URL, findSolution } from '../../data/solutions.js';
-import { allInsights, publishedInsights, allStories, publishedStories, formatDate, prose } from './content.mjs';
+import { allInsights, publishedInsights, allCases, publishedCases, allWebStories, publishedWebStories, allStories, publishedStories, formatDate, prose } from './content.mjs';
 import { esc, icon, ind, pad2, price, lower, offersOf, startUrl, ld, ORG, WEBSITE, BLOG } from './shared.mjs';
 import { arrow, dots, sq, tag, shell, finalCta, crumbs } from './next-shell.mjs';
 
-const FEED_LINK = `<link rel="alternate" type="application/rss+xml" href="${BLOG.feed}" title="searchwin.ai Insights">`;
+const FEED_LINK = `<link rel="alternate" type="application/rss+xml" href="${BLOG.feed}" title="searchwin.ai Insights and case studies">`;
 const DISCLAIMER = 'These are this client’s results. Yours depend on your market, your competition and where you start. We don’t promise a number.';
 
 /* ---------------------------------------------------------------- pieces */
@@ -30,17 +34,37 @@ const TONES = ['sky', 'dusk', 'mint', 'peach'];
 const TAG_ICON = { 'AI search': 'eye', 'High-intent search': 'search', 'Conversion pages': 'doc' };
 
 function postCard(p, level = 3, k = 0) {
+  const cover = p.image
+    ? [`  <div class="post__cover post__cover--img" aria-hidden="true">`,
+       `    <img src="${p.image.src}" alt="" width="${p.image.w}" height="${p.image.h}" loading="lazy" decoding="async">`,
+       `    <span class="post__chip">${esc(p.tag)}</span>`,
+       `  </div>`]
+    : [`  <div class="post__cover" aria-hidden="true">`,
+       `    <div class="post__win">${dots}<span class="post__tag">${sq(TAG_ICON[p.tag] || 'doc', 'ink')}${esc(p.tag)}</span><i></i><i></i><i></i></div>`,
+       `  </div>`];
   return [
-    `<article class="post post--${TONES[k % TONES.length]}" data-reveal>`,
-    `  <div class="post__cover" aria-hidden="true">`,
-    `    <div class="post__win">${dots}<span class="post__tag">${sq(TAG_ICON[p.tag] || 'doc', 'ink')}${esc(p.tag)}</span><i></i><i></i><i></i></div>`,
-    `  </div>`,
+    `<article class="post post--${TONES[k % TONES.length]}${p.section === 'case-studies' ? ' post--case' : ''}" data-reveal>`,
+    ...cover,
     `  <div class="post__body">`,
     `    <p class="post__meta"><time datetime="${p.date}">${formatDate(p.date)}</time><span>${p.minutes} min read</span></p>`,
     `    <h${level} class="post__title"><a href="${p.url}">${esc(p.title)}</a></h${level}>`,
     `    <p class="post__text">${esc(p.description)}</p>`,
-    `    <p class="more" aria-hidden="true">Read the article${arrow}</p>`,
+    `    <p class="more" aria-hidden="true">${p.section === 'case-studies' ? 'Read the case study' : 'Read the article'}${arrow}</p>`,
     `  </div>`,
+    `</article>`
+  ].join('\n');
+}
+
+/** A web story in a list: its poster, upright like a phone screen. */
+function webStoryCard(w, level = 3) {
+  return [
+    `<article class="wscard" data-reveal>`,
+    `  <div class="wscard__poster">`,
+    `    <img src="${w.poster.src}" alt="" width="${w.poster.w}" height="${w.poster.h}" loading="lazy" decoding="async">`,
+    `    <span class="wscard__count" aria-hidden="true">${w.slides.length} slides</span>`,
+    `  </div>`,
+    `  <h${level} class="wscard__title"><a href="${w.url}">${esc(w.title)}</a></h${level}>`,
+    `  <p class="wscard__meta"><time datetime="${w.date}">${formatDate(w.date)}</time></p>`,
     `</article>`
   ].join('\n');
 }
@@ -173,26 +197,43 @@ const articleSchema = (type, p, url, section) => ({
   articleSection: section,
   inLanguage: 'en',
   mainEntityOfPage: url,
-  image: `${SITE}/assets/img/og.png`,
-  author: { '@id': `${SITE}/#org` },
+  image: `${SITE}${p.image ? p.image.src : p.poster ? p.poster.src : '/assets/img/og.png'}`,
+  ...(p.tags && p.tags.length > 1 ? { keywords: p.tags.join(', ') } : {}),
+  author: p.author ? { '@type': 'Person', name: p.author } : { '@id': `${SITE}/#org` },
   publisher: { '@id': `${SITE}/#org` }
+});
+
+const faqPageSchema = (p, url) => ({
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  mainEntity: p.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))
 });
 
 /* ---------------------------------------------------------------- hub and lists */
 
 const HUB = { label: 'Blog', href: BLOG.hub };
 const INSIGHTS = { label: 'Insights', href: BLOG.insights };
+const CASES = { label: 'Case studies', href: BLOG.cases };
+const WEB_STORIES = { label: 'Web stories', href: BLOG.webStories };
 const STORIES = { label: 'Success stories', href: BLOG.stories };
+const SECTION = {
+  insights: { crumb: INSIGHTS, nav: 'insights', page: 'insight', all: 'All insights', more: 'Keep reading', schema: 'BlogPosting', name: 'Insights', list: () => publishedInsights() },
+  'case-studies': { crumb: CASES, nav: 'cases', page: 'case', all: 'All case studies', more: 'More case studies', schema: 'Article', name: 'Case studies', list: () => publishedCases() }
+};
 
 function hubPage() {
   const posts = publishedInsights();
+  const cases = publishedCases();
+  const webStories = publishedWebStories();
   const stories = publishedStories();
-  const title = 'Blog: Insights and Success Stories | searchwin.ai';
-  const description = 'Insights on getting leads from AI search and Google: high-intent questions, pages that convert and how to measure it. Success stories from clients, with their numbers.';
+  const title = 'Blog: Insights, Case Studies and Web Stories | searchwin.ai';
+  const description = 'Insights on getting leads from AI search and Google, case studies with the numbers behind them, and short web stories.';
   const main = [
-    listHero(stories.length ? 'Insights and success stories.' : 'Leads from AI search and Google.', 'How buyers ask AI who to choose, and how to be the answer.', []),
+    listHero('Leads from AI search and Google.', 'How buyers ask AI who to choose, and how to be the answer.', []),
     ``,
     listSection('insights', 'Insights', { href: BLOG.insights, label: 'All insights' }, posts.slice(0, 6).map((p, k) => postCard(p, 3, k)).join('\n')),
+    ...(cases.length ? [``, listSection('cases', 'Case studies', { href: BLOG.cases, label: 'All case studies' }, cases.slice(0, 3).map((p, k) => postCard(p, 3, k)).join('\n'))] : []),
+    ...(webStories.length ? [``, storyRow('webstories', 'Web stories', { href: BLOG.webStories, label: 'All web stories' }, webStories.slice(0, 6))] : []),
     ...(stories.length ? [``, listSection('stories', 'Success stories', { href: BLOG.stories, label: 'All success stories' }, stories.slice(0, 3).map((s, k) => storyCard(s, 3, k)).join('\n'))] : []),
     ``,
     closing('blog-final')
@@ -229,6 +270,79 @@ function insightsIndex() {
       { '@type': 'CollectionPage', '@id': `${SITE}${BLOG.insights}#page`, url: `${SITE}${BLOG.insights}`, name: title, description, isPartOf: { '@id': `${SITE}/#website` } },
       { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${p.url}`, name: p.title })) },
       crumbSchema([HUB, INSIGHTS])]),
+    main
+  });
+}
+
+function casesIndex() {
+  const posts = publishedCases();
+  const title = 'Case Studies: Leads from AI Search and Google | searchwin.ai';
+  const description = 'Case studies from B2B, SaaS, manufacturing and ecommerce: how each business got found in AI search and Google, and the leads that followed.';
+  const main = [
+    listHero('Case studies', 'How businesses got found in AI search and Google, and the leads that followed.', [HUB]),
+    ``,
+    `<section class="sec sec--list" aria-label="Case studies">`,
+    `  <div class="wrap">`,
+    `    <div class="postgrid">`,
+    ind(posts.map((p, k) => postCard(p, 2, k)).join('\n'), 6),
+    `    </div>`,
+    `  </div>`,
+    `</section>`,
+    ``,
+    closing('cases-final')
+  ].join('\n');
+  return shell({
+    title, description, url: BLOG.cases, og: 'Case studies', page: 'cases', nav: 'cases', head: FEED_LINK,
+    source: 'content/case-studies/',
+    schema: ld([ORG, WEBSITE,
+      { '@type': 'CollectionPage', '@id': `${SITE}${BLOG.cases}#page`, url: `${SITE}${BLOG.cases}`, name: title, description, isPartOf: { '@id': `${SITE}/#website` } },
+      { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${p.url}`, name: p.title })) },
+      crumbSchema([HUB, CASES])]),
+    main
+  });
+}
+
+/** A row of web story posters with a link to all of them. */
+function storyRow(id, title, more, list) {
+  return [
+    `<section class="sec sec--list" aria-labelledby="${id}-title">`,
+    `  <div class="wrap">`,
+    `    <header class="listhead" data-reveal>`,
+    `      <h2 class="h-lg" id="${id}-title">${esc(title)}</h2>`,
+    ...(more ? [`      <a class="more" href="${more.href}">${esc(more.label)}${arrow}</a>`] : []),
+    `    </header>`,
+    `    <div class="wsgrid">`,
+    ind(list.map((w) => webStoryCard(w, 3)).join('\n'), 6),
+    `    </div>`,
+    `  </div>`,
+    `</section>`
+  ].join('\n');
+}
+
+function webStoriesIndex() {
+  const list = publishedWebStories();
+  const title = 'Web Stories: AI Search in a Few Slides | searchwin.ai';
+  const description = 'Short web stories on AI search, GEO and organic lead generation. A few slides each, with a link to the full article.';
+  const main = [
+    listHero('Web stories', 'AI search and organic leads in a few slides. Each one links to the full article.', [HUB]),
+    ``,
+    `<section class="sec sec--list" aria-label="Web stories">`,
+    `  <div class="wrap">`,
+    `    <div class="wsgrid">`,
+    ind(list.map((w) => webStoryCard(w, 2)).join('\n'), 6),
+    `    </div>`,
+    `  </div>`,
+    `</section>`,
+    ``,
+    closing('webstories-final')
+  ].join('\n');
+  return shell({
+    title, description, url: BLOG.webStories, og: 'Web stories', page: 'webstories', nav: 'webstories',
+    source: 'content/web-stories/',
+    schema: ld([ORG, WEBSITE,
+      { '@type': 'CollectionPage', '@id': `${SITE}${BLOG.webStories}#page`, url: `${SITE}${BLOG.webStories}`, name: title, description, isPartOf: { '@id': `${SITE}/#website` } },
+      { '@type': 'ItemList', itemListElement: list.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${w.url}`, name: w.title })) },
+      crumbSchema([HUB, WEB_STORIES])]),
     main
   });
 }
@@ -297,23 +411,28 @@ function storiesIndex() {
 /* ---------------------------------------------------------------- an article */
 
 function insightPage(p) {
+  const sec = SECTION[p.section];
   const url = `${SITE}${p.url}`;
   const solution = p.solution ? findSolution(p.solution) : null;
   const offer = solution ? offersOf(solution)[0] : null;
-  const box = ctaBox('Does AI name your business?', 'Ask ChatGPT three real questions about your business. Free, 2 minutes, no email.', 'insight-inline');
+  const box = ctaBox('Does AI name your business?', 'Ask ChatGPT three real questions about your business. Free, 2 minutes, no email.', `${sec.page}-inline`);
   const body = p.html.includes('<p>[[cta]]</p>') ? p.html.replace('<p>[[cta]]</p>', box) : p.html;
-  const related = publishedInsights().filter((x) => x.slug !== p.slug).slice(0, 3);
+  // A post that ends on its own call to action does not get a second box under it
+  const endBox = body.includes('class="art-cta"') ? [] : [ind(ctaBox('See where you stand today.', 'The free AI check shows who ChatGPT names when buyers ask about you.', `${sec.page}-end`), 6)];
+  const related = sec.list().filter((x) => x.slug !== p.slug).slice(0, 3);
+  const by = p.author ? esc(p.author) : 'the searchwin.ai team';
   const main = [
     `<article class="article" data-post="${p.slug}">`,
     `<header class="article-hero" id="top">`,
     `  <div class="wrap article-hero__inner">`,
     ...(p.draft ? [`    <p class="draftnote">Draft. This article is not listed on the site and search engines are asked not to index it.</p>`] : []),
-    ind(crumbs([HUB, INSIGHTS]), 4),
+    ind(crumbs([HUB, sec.crumb]), 4),
     `    <p class="article-hero__meta">${tag(esc(p.tag), 'sky')}<time datetime="${p.date}">${formatDate(p.date)}</time><span>${p.minutes} min read</span></p>`,
     `    <h1 class="article-hero__title" id="hero-title">${esc(p.title)}</h1>`,
     `    <p class="lead">${esc(p.description)}</p>`,
-    `    <p class="article-hero__by"><span class="msg__ava">s</span>By the searchwin.ai team${p.updated ? ` · Updated <time datetime="${p.updated}">${formatDate(p.updated)}</time>` : ''}</p>`,
+    `    <p class="article-hero__by"><span class="msg__ava">${esc(by.charAt(0).toLowerCase())}</span>By ${by}${p.updated ? ` · Updated <time datetime="${p.updated}">${formatDate(p.updated)}</time>` : ''}</p>`,
     `  </div>`,
+    ...(p.image ? [`  <figure class="wrap article-hero__cover"><img src="${p.image.src}" alt="${esc(p.imageAlt)}" width="${p.image.w}" height="${p.image.h}" fetchpriority="high" decoding="async"></figure>`] : []),
     `</header>`,
     ``,
     `<div class="article__body">`,
@@ -327,10 +446,10 @@ function insightPage(p) {
       `        </ul>`,
       `      </aside>`
     ] : []),
-    `      <div class="prose">`,
+    `      <div class="prose${p.format === 'html' ? ' prose--html' : ''}">`,
     ind(body, 8),
     `      </div>`,
-    ind(ctaBox('See where you stand today.', 'The free AI check shows who ChatGPT names when buyers ask about you.', 'insight-end'), 6),
+    ...endBox,
     `    </div>`,
     `    <aside class="article__aside">`,
     ...(p.toc.length > 1 ? [
@@ -341,22 +460,80 @@ function insightPage(p) {
       `        </ol>`,
       `      </nav>`
     ] : []),
-    ind(sideCta('Does AI name your business?', 'See what ChatGPT says when customers ask who to choose.', 'insight-aside'), 6),
+    ind(sideCta('Does AI name your business?', 'See what ChatGPT says when customers ask who to choose.', `${sec.page}-aside`), 6),
     `    </aside>`,
     `  </div>`,
     `</div>`,
     `</article>`,
     ...(solution ? [``, solutionRef(solution, offer, 'The solution for this')] : []),
-    ...(related.length ? [``, listSection('related', 'Keep reading', { href: BLOG.insights, label: 'All insights' }, related.map((x, k) => postCard(x, 3, k)).join('\n'))] : []),
+    ...(related.length ? [``, listSection('related', sec.more, { href: sec.crumb.href, label: sec.all }, related.map((x, k) => postCard(x, 3, k)).join('\n'))] : []),
     ``,
-    closing('insight-final')
+    closing(`${sec.page}-final`)
   ].join('\n');
   return shell({
     title: `${p.title} | searchwin.ai`, description: p.description, url: p.url, og: p.title, ogType: 'article',
-    page: 'insight', nav: 'insights', head: FEED_LINK,
+    page: sec.page, nav: sec.nav, head: FEED_LINK,
     robots: p.draft ? 'noindex, follow' : undefined,
-    source: `content/insights/${p.slug}.md`,
-    schema: ld([ORG, WEBSITE, articleSchema('BlogPosting', p, url, 'Insights'), crumbSchema([HUB, INSIGHTS, { label: p.title, href: p.url }])]),
+    source: `content/${p.section}/${p.slug}.${p.format}`,
+    image: p.image || undefined,
+    schema: ld([ORG, WEBSITE, articleSchema(sec.schema, p, url, sec.name), ...(p.faq.length ? [faqPageSchema(p, url)] : []), crumbSchema([HUB, sec.crumb, { label: p.title, href: p.url }])]),
+    main
+  });
+}
+
+/* ---------------------------------------------------------------- a web story */
+
+function webStoryPage(w) {
+  const url = `${SITE}${w.url}`;
+  const n = w.slides.length;
+  const others = publishedWebStories().filter((x) => x.slug !== w.slug).slice(0, 6);
+  const article = w.article ? [...allInsights(), ...allCases()].find((p) => p.url === w.article.replace(/#.*$/, '')) : null;
+  const main = [
+    `<article class="wstory" data-webstory="${w.slug}">`,
+    `  <div class="wrap wstory__grid">`,
+    `    <div class="wstory__stage">`,
+    `      <div class="wsplayer" data-wsplayer style="--ratio:${w.slides[0].w}/${w.slides[0].h}">`,
+    `        <div class="wsplayer__bars" aria-hidden="true">${w.slides.map(() => '<span><i></i></span>').join('')}</div>`,
+    `        <ol class="wsplayer__track" tabindex="0" aria-label="${esc(w.title)}: ${n} slides. Use the arrow keys to move between them.">`,
+    ...w.slides.map((x, i) => `          <li class="wsplayer__slide" aria-roledescription="slide" aria-label="${i + 1} of ${n}"><img src="${x.src}" alt="Slide ${i + 1} of ${n}: ${esc(w.title)}" width="${x.w}" height="${x.h}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></li>`),
+    `        </ol>`,
+    `        <button class="wsplayer__btn wsplayer__btn--prev" type="button" data-ws-prev aria-label="Previous slide">${icon('arrow', 'ico')}</button>`,
+    `        <button class="wsplayer__btn wsplayer__btn--next" type="button" data-ws-next aria-label="Next slide">${icon('arrow', 'ico')}</button>`,
+    `        <button class="wsplayer__pause" type="button" data-ws-pause aria-pressed="false" hidden><span class="wsplayer__pause-on">Pause</span><span class="wsplayer__pause-off">Play</span></button>`,
+    `        <p class="wsplayer__count" aria-live="polite"><span data-ws-n>1</span> / ${n}</p>`,
+    `      </div>`,
+    ...(w.article ? [`      <a class="btn btn--block wstory__more" href="${w.article}" data-webstory-more="${w.slug}">${esc(w.articleLabel)}${arrow}</a>`] : []),
+    `    </div>`,
+    `    <div class="wstory__head">`,
+    ind(crumbs([HUB, WEB_STORIES]), 6),
+    `      <p class="article-hero__meta"><time datetime="${w.date}">${formatDate(w.date)}</time><span>${n} slides</span></p>`,
+    `      <h1 class="article-hero__title" id="hero-title">${esc(w.title)}</h1>`,
+    `    </div>`,
+    `    <div class="wstory__text">`,
+    `      <p class="lead">${esc(w.description)}</p>`,
+    ...(w.author ? [`      <p class="article-hero__by"><span class="msg__ava">${esc(w.author.charAt(0).toLowerCase())}</span>By ${esc(w.author)}</p>`] : []),
+    ...(article ? [
+      `      <div class="wstory__article">`,
+      `        <p class="lbl">The full article</p>`,
+      `        <a href="${article.url}">${esc(article.title)}</a>`,
+      `        <p>${esc(article.description)}</p>`,
+      `      </div>`
+    ] : []),
+    ind(sideCta('Does AI name your business?', 'See what ChatGPT says when customers ask who to choose.', 'webstory-aside'), 6),
+    `    </div>`,
+    `  </div>`,
+    `</article>`,
+    ...(others.length ? [``, storyRow('more', 'More web stories', { href: BLOG.webStories, label: 'All web stories' }, others)] : []),
+    ``,
+    closing('webstory-final')
+  ].join('\n');
+  return shell({
+    title: `${w.title} | searchwin.ai`, description: w.description, url: w.url, og: w.title, ogType: 'article',
+    page: 'webstory', nav: 'webstories',
+    robots: w.draft ? 'noindex, follow' : undefined,
+    source: `content/web-stories/${w.slug}.md`,
+    image: w.poster,
+    schema: ld([ORG, WEBSITE, articleSchema('Article', { ...w, image: w.poster }, url, 'Web stories'), crumbSchema([HUB, WEB_STORIES, { label: w.title, href: w.url }])]),
     main
   });
 }
@@ -507,14 +684,14 @@ function storyPage(s) {
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function feed() {
-  const posts = publishedInsights();
+  const posts = [...publishedInsights(), ...publishedCases()].sort((a, b) => b.date.localeCompare(a.date));
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">`,
     `  <channel>`,
-    `    <title>searchwin.ai Insights</title>`,
-    `    <link>${SITE}${BLOG.insights}</link>`,
-    `    <description>Practical articles on getting leads from AI search and Google.</description>`,
+    `    <title>searchwin.ai Insights and case studies</title>`,
+    `    <link>${SITE}${BLOG.hub}</link>`,
+    `    <description>Practical articles and case studies on getting leads from AI search and Google.</description>`,
     `    <language>en</language>`,
     `    <atom:link href="${SITE}${BLOG.feed}" rel="self" type="application/rss+xml"/>`,
     ...posts.map((p) => [
@@ -535,13 +712,19 @@ function feed() {
 /** <url> entries for sitemap.xml: the hub, the lists and every published article and story. */
 export function sitemapBlock() {
   const posts = publishedInsights();
+  const cases = publishedCases();
+  const webStories = publishedWebStories();
   const stories = publishedStories();
   const latest = (list) => list.map((x) => x.updated || x.date).sort().pop();
   const entry = (loc, lastmod, priority) => [`<url>`, `  <loc>${SITE}${loc}</loc>`, ...(lastmod ? [`  <lastmod>${lastmod}</lastmod>`] : []), `  <changefreq>monthly</changefreq>`, `  <priority>${priority}</priority>`, `</url>`].join('\n');
   return [
-    entry(BLOG.hub, latest([...posts, ...stories]), '0.7'),
+    entry(BLOG.hub, latest([...posts, ...cases, ...webStories, ...stories]), '0.7'),
     entry(BLOG.insights, latest(posts), '0.7'),
     ...posts.map((p) => entry(p.url, p.updated || p.date, '0.6')),
+    ...(cases.length ? [entry(BLOG.cases, latest(cases), '0.8')] : []),
+    ...cases.map((p) => entry(p.url, p.updated || p.date, '0.7')),
+    ...(webStories.length ? [entry(BLOG.webStories, latest(webStories), '0.5')] : []),
+    ...webStories.map((w) => entry(w.url, w.date, '0.4')),
     ...(stories.length ? [entry(BLOG.stories, latest(stories), '0.8')] : []),
     ...stories.map((s) => entry(s.url, s.updated || s.date, '0.8'))
   ].join('\n');
@@ -549,12 +732,17 @@ export function sitemapBlock() {
 
 export function llmsBlogBlock() {
   const posts = publishedInsights();
+  const cases = publishedCases();
+  const webStories = publishedWebStories();
   const stories = publishedStories();
   return [
     `## Blog`,
     ``,
     `- [Insights](${SITE}${BLOG.insights}): practical articles on getting leads from AI search and Google.`,
     ...posts.map((p) => `- [${p.title}](${SITE}${p.url}): ${p.description}`),
+    ...(cases.length ? [`- [Case studies](${SITE}${BLOG.cases}): how businesses got found in AI search and Google, with their numbers.`] : []),
+    ...cases.map((p) => `- [${p.title}](${SITE}${p.url}): ${p.description}`),
+    ...(webStories.length ? [`- [Web stories](${SITE}${BLOG.webStories}): short slide stories, each linking to its full article.`] : []),
     ...(stories.length ? [`- [Success stories](${SITE}${BLOG.stories}): client stories with the same AI questions before and after and the enquiries that followed.`] : []),
     ...stories.map((s) => `- [${s.title}](${SITE}${s.url}): ${s.description}`)
   ].join('\n');
@@ -565,10 +753,14 @@ export function renderBlog() {
   const out = {
     'blog/index.html': hubPage(),
     'blog/insights/index.html': insightsIndex(),
+    'blog/case-studies/index.html': casesIndex(),
+    'blog/web-stories/index.html': webStoriesIndex(),
     'blog/success-stories/index.html': storiesIndex(),
     'blog/feed.xml': feed()
   };
   for (const p of allInsights()) out[`blog/insights/${p.slug}/index.html`] = insightPage(p);
+  for (const p of allCases()) out[`blog/case-studies/${p.slug}/index.html`] = insightPage(p);
+  for (const w of allWebStories()) out[`blog/web-stories/${w.slug}/index.html`] = webStoryPage(w);
   for (const s of allStories()) out[`blog/success-stories/${s.slug}/index.html`] = storyPage(s);
   return out;
 }

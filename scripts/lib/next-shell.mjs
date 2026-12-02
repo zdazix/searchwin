@@ -56,6 +56,7 @@ export function nav(current) {
     ...SOLUTIONS.map((s) => `<a href="${s.url}" data-solution="${s.id}"${cur(s.id)}>${esc(s.short)}</a>`),
     `<a href="${p}#platform">Platform</a>`,
     `<a href="${p}#how">How it works</a>`,
+    `<a href="${BLOG.cases}"${cur('cases')}>Case studies</a>`,
     `<a href="${BLOG.insights}"${cur('insights')}>Insights</a>`,
     ...(hasStories() ? [`<a href="${BLOG.stories}"${cur('stories')}>Success stories</a>`] : [])
   ];
@@ -107,6 +108,8 @@ export function footer(current) {
     ]),
     ...col('Blog', [
       `<a href="${BLOG.insights}">Insights</a>`,
+      `<a href="${BLOG.cases}">Case studies</a>`,
+      `<a href="${BLOG.webStories}">Web stories</a>`,
       ...(hasStories() ? [`<a href="${BLOG.stories}">Success stories</a>`] : []),
       `<a href="${BLOG.hub}">All posts</a>`
     ]),
@@ -141,10 +144,12 @@ const FONTS = ['outfit', 'geist', 'geist-mono'];
  *   main       the HTML inside <main>
  *   after      HTML between </main> and the footer
  *   source     where the content comes from, for the comment at the top
+ *   image      the social card picture: { src: '/assets/img/…', w, h }; defaults to /assets/img/og.png
  */
 export function shell(o) {
   const url = `${SITE}${o.url}`;
   const og = `${o.og || o.title.replace(/ \| searchwin\.ai$/, '')} | searchwin.ai`;
+  const image = o.image || { src: '/assets/img/og.png', w: 1200, h: 630 };
   return [
     `<!doctype html>`,
     `<html lang="en">`,
@@ -163,13 +168,13 @@ export function shell(o) {
     `  <meta property="og:title" content="${esc(og)}">`,
     `  <meta property="og:description" content="${esc(o.description)}">`,
     `  <meta property="og:url" content="${url}">`,
-    `  <meta property="og:image" content="${SITE}/assets/img/og.png">`,
-    `  <meta property="og:image:width" content="1200">`,
-    `  <meta property="og:image:height" content="630">`,
+    `  <meta property="og:image" content="${SITE}${image.src}">`,
+    `  <meta property="og:image:width" content="${image.w}">`,
+    `  <meta property="og:image:height" content="${image.h}">`,
     `  <meta name="twitter:card" content="summary_large_image">`,
     `  <meta name="twitter:title" content="${esc(og)}">`,
     `  <meta name="twitter:description" content="${esc(o.description)}">`,
-    `  <meta name="twitter:image" content="${SITE}/assets/img/og.png">`,
+    `  <meta name="twitter:image" content="${SITE}${image.src}">`,
     ``,
     `  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">`,
     `  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">`,

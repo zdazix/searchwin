@@ -321,6 +321,91 @@
     set();
   })();
 
+  /* ---------- Web story player ----------
+     The slides are a row that scrolls sideways and snaps, so swiping works without this script.
+     The script adds the bars, autoplay (not with reduced motion), taps on the left or right of a slide,
+     the arrow keys and a pause button. Autoplay stops while the player is off screen or the tab is hidden. */
+  $$('[data-wsplayer]').forEach(function (el) {
+    var reel = $('.wsplayer__track', el);
+    var slides = $$('.wsplayer__slide', el);
+    var bars = $$('.wsplayer__bars span', el);
+    var prev = $('[data-ws-prev]', el), next = $('[data-ws-next]', el);
+    var pause = $('[data-ws-pause]', el), count = $('[data-ws-n]', el);
+    var story = (el.closest('[data-webstory]') || el).getAttribute('data-webstory');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var DURATION = 6500;
+    var n = slides.length;
+    var idx = 0, elapsed = 0, last = 0, held = false, seen = false, hidden = false, stopped = reduce, finished = false, done = false;
+    function at() { return Math.max(0, Math.min(n - 1, Math.round(reel.scrollLeft / Math.max(1, reel.clientWidth)))); }
+    function complete() { if (!done) { done = true; track('webstory_complete', { story: story, page: page }); } }
+    function paint() {
+      bars.forEach(function (b, k) { b.classList.toggle('is-done', k < idx); b.classList.toggle('is-now', k === idx); });
+      if (bars[idx]) bars[idx].style.setProperty('--p', Math.min(100, elapsed / DURATION * 100) + '%');
+      prev.disabled = idx === 0;
+      next.disabled = idx === n - 1;
+      count.textContent = idx + 1;
+      if (idx === n - 1) complete();
+    }
+    function go(k) {
+      k = Math.max(0, Math.min(n - 1, k));
+      reel.scrollTo({ left: k * reel.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      if (k !== idx) { idx = k; elapsed = 0; finished = false; paint(); }
+    }
+    function running() { return !stopped && !held && seen && !hidden && !finished; }
+    function tick(t) {
+      var dt = last ? Math.min(t - last, 100) : 0;
+      last = t;
+      if (running()) {
+        elapsed += dt;
+        if (elapsed >= DURATION) {
+          if (idx < n - 1) go(idx + 1);
+          else { elapsed = DURATION; finished = true; }
+        }
+        paint();
+      }
+      requestAnimationFrame(tick);
+    }
+    var settle;
+    reel.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var k = at();
+        if (k !== idx) { idx = k; elapsed = 0; finished = false; paint(); }
+      }, 90);
+    }, { passive: true });
+    reel.addEventListener('click', function (e) {
+      var r = reel.getBoundingClientRect();
+      if (e.clientX - r.left < r.width * 0.3) go(idx - 1); else go(idx + 1);
+    });
+    reel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(n - 1); }
+    });
+    prev.addEventListener('click', function () { go(idx - 1); });
+    next.addEventListener('click', function () { go(idx + 1); });
+    function setStopped(v) {
+      stopped = v;
+      pause.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (!v && finished) go(0);
+    }
+    pause.hidden = false;
+    setStopped(stopped);
+    pause.addEventListener('click', function () { setStopped(!stopped); });
+    // holding a finger or the mouse on a slide holds it, as in other story players
+    reel.addEventListener('pointerdown', function () { held = true; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { reel.addEventListener(ev, function () { held = false; }); });
+    document.addEventListener('visibilitychange', function () { hidden = document.hidden; });
+    new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.5 }).observe(el);
+    window.addEventListener('resize', function () { reel.scrollLeft = idx * reel.clientWidth; });
+    el.classList.add('is-player');
+    paint();
+    requestAnimationFrame(tick);
+    var more = $('[data-webstory-more]');
+    if (more) more.addEventListener('click', function () { track('webstory_more', { story: story, page: page }); });
+  });
+
   /* ---------- Analytics on links ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null;

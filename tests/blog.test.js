@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFrontMatter, renderMarkdown, slugify, formatDate, allInsights, publishedInsights, allStories, publishedStories } from '../scripts/lib/content.mjs';
+import { parseFrontMatter, renderMarkdown, slugify, formatDate, allInsights, publishedInsights, allCases, publishedCases, allWebStories, publishedWebStories, allStories, publishedStories } from '../scripts/lib/content.mjs';
 import { render } from '../scripts/build-site.mjs';
 import { STORIES } from '../data/stories.js';
 import { CURRENCIES, findSolution, allOffers, money } from '../data/solutions.js';
@@ -13,7 +13,13 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const ldOf = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">\n([\s\S]*?)\n\s*<\/script>/)[1])['@graph'];
 const storyFile = (s) => `blog/success-stories/${s.slug}/index.html`;
-const postFile = (p) => `blog/insights/${p.slug}/index.html`;
+const postFile = (p) => `blog/${p.section}/${p.slug}/index.html`;
+// Posts moved word for word from fastgrow.ing/resource-hub carry `source`; ours are written in Markdown
+const moved = () => [...allInsights(), ...allCases()].filter((p) => p.source);
+const own = () => allInsights().filter((p) => !p.source);
+// The words of the moved posts are the author's, as they were; the checks on our own copy skip them
+const movedText = () => [...moved(), ...allWebStories()].flatMap((p) => [p.title, p.description, ...(p.tags || [])]);
+const withoutMoved = (t) => movedText().reduce((x, s) => x.split(s.replace(/&/g, '&')).join(' '), t);
 
 test('front matter: text, booleans, lists and a colon inside a value', () => {
   const { data, body } = parseFrontMatter('---\ntitle: One: two\ndescription: "Quoted text"\ndate: 2026-11-14\ndraft: true\ntakeaways:\n  - First point\n  - Second: with a colon\ntag: Later key\n---\n\n## Body\n\nText.\n');
@@ -39,7 +45,7 @@ test('every article has what its page needs', () => {
   const posts = allInsights();
   assert.ok(posts.length >= 3);
   assert.equal(new Set(posts.map((p) => p.slug)).size, posts.length);
-  for (const p of posts) {
+  for (const p of own()) {
     assert.ok(p.title.length > 10 && p.title.length < 90, p.slug);
     assert.ok(p.description.length > 60 && p.description.length < 220, `${p.slug} description`);
     assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/, p.slug);
@@ -50,6 +56,61 @@ test('every article has what its page needs', () => {
   }
   // Newest first
   assert.deepEqual(posts.map((p) => p.date), [...posts.map((p) => p.date)].sort().reverse());
+  const cases = allCases();
+  assert.deepEqual(cases.map((p) => p.date), [...cases.map((p) => p.date)].sort().reverse());
+});
+
+test('posts moved from fastgrow.ing: the full text, cleaned of the old site, dated over the last six months', () => {
+  const list = moved();
+  assert.equal(list.filter((p) => p.section === 'insights').length, 36, 'every Insights post');
+  assert.equal(list.filter((p) => p.section === 'case-studies').length, 18, 'every case study');
+  for (const p of list) {
+    assert.match(p.source, new RegExp(`^https://fastgrow\\.ing/resource-hub/${p.section}/${p.slug}/$`), p.slug);
+    assert.match(p.sourceDate, /^2026-\d{2}-\d{2}$/, p.slug);
+    assert.ok(p.date >= '2026-06-02' && p.date <= '2026-12-02', `${p.slug}: ${p.date} is in the last six months`);
+    assert.ok(p.title.length > 10 && p.description.length > 60, p.slug);
+    assert.equal(p.format, 'html', p.slug);
+    assert.ok(p.html.length > 1500 && p.toc.length >= 2, `${p.slug} body`);
+    assert.ok(p.author, p.slug);
+    if (p.image) assert.ok(fs.existsSync(path.join(root, p.image.src)) && p.image.w > 0, `${p.slug} cover`);
+    // nothing of the old page's wrapping is left
+    assert.ok(!/\sstyle="|<script|<!--|class="wp-/.test(p.html), `${p.slug}: inline styles, scripts or WordPress classes`);
+    assert.ok(!/href="https?:\/\/(www\.)?fastgrow(ing\.ai|\.ing)/.test(p.html), `${p.slug}: a link to the old site`);
+    assert.ok(!/Published by Fastgrow/i.test(p.html), `${p.slug}: the old publisher stamp`);
+    assert.ok(!/<h2[^>]*>\s*\?\s/.test(p.html), `${p.slug}: a lost emoji left as "?"`);
+    for (const m of p.html.matchAll(/<img [^>]*src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), `${p.slug}: ${m[1]}`);
+    for (const f of p.faq) assert.ok(f.q && f.a, p.slug);
+  }
+  // Same order as on the old site
+  const byOld = [...list].sort((a, b) => a.sourceDate.localeCompare(b.sourceDate));
+  const byNew = [...list].sort((a, b) => a.date.localeCompare(b.date));
+  for (let i = 1; i < byOld.length; i++) assert.ok(byOld[i].date >= byOld[i - 1].date, `${byOld[i].slug} keeps its place`);
+  assert.equal(byNew.at(-1).date, '2026-12-02');
+});
+
+test('web stories: every slide on disk, a poster, the article it sums up, and a player that works without a script', () => {
+  const out = render();
+  const list = allWebStories();
+  assert.equal(list.length, 27);
+  for (const w of list) {
+    assert.ok(fs.existsSync(path.join(root, w.poster.src)), `${w.slug} poster`);
+    assert.ok(w.slides.length >= 5, w.slug);
+    for (const x of w.slides) assert.ok(fs.existsSync(path.join(root, x.src)) && x.w > 0 && x.h > 0, `${w.slug}: ${x.src}`);
+    assert.ok(w.date >= '2026-06-02' && w.date <= '2026-12-02', w.slug);
+    const page = out[`blog/web-stories/${w.slug}/index.html`];
+    assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, w.slug);
+    assert.equal((page.match(/class="wsplayer__slide"/g) || []).length, w.slides.length, w.slug);
+    assert.equal((page.match(/<span><i><\/i><\/span>/g) || []).length, w.slides.length, `${w.slug} bars`);
+    // the slides are a plain list of pictures that scrolls sideways: swiping works without JavaScript
+    assert.match(page, /<ol class="wsplayer__track" tabindex="0" aria-label="[^"]+">/);
+    for (const [i, x] of w.slides.entries()) assert.ok(page.includes(`src="${x.src}" alt="Slide ${i + 1} of ${w.slides.length}: `), `${w.slug} slide ${i + 1}`);
+    assert.ok(page.includes('data-ws-pause') && page.includes('hidden>'), 'the pause button appears only with the script');
+    assert.ok(w.article && page.includes(`href="${w.article}" data-webstory-more`), `${w.slug} links to its article`);
+    assert.ok(`${w.article.replace(/^\//, '')}index.html` in out, `${w.slug}: ${w.article} exists`);
+    assert.ok(page.includes(`<meta property="og:image" content="https://searchwin.ai${w.poster.src}">`), w.slug);
+  }
+  const js = read('assets/js/next.js');
+  assert.ok(js.includes("$$('[data-wsplayer]')") && js.includes("matchMedia('(prefers-reduced-motion: reduce)')") && js.includes('visibilitychange'), 'autoplay holds for reduced motion, hidden tabs and off-screen players');
 });
 
 test('every story has the fields the template is built on', () => {
@@ -72,7 +133,7 @@ test('every story has the fields the template is built on', () => {
 
 test('article page: header, takeaways, contents, the check box in the text, related solution and JSON-LD', () => {
   const out = render();
-  for (const p of allInsights()) {
+  for (const p of own()) {
     const page = out[postFile(p)];
     const t = text(page);
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, p.slug);
@@ -89,6 +150,28 @@ test('article page: header, takeaways, contents, the check box in the text, rela
     const post = graph.find((g) => g['@type'] === 'BlogPosting');
     assert.deepEqual([post.headline, post.datePublished, post.mainEntityOfPage], [p.title, p.date, `https://searchwin.ai${p.url}`], p.slug);
     assert.equal(graph.find((g) => g['@type'] === 'BreadcrumbList').itemListElement.length, 4, p.slug);
+  }
+});
+
+test('moved post page: the cover, the author, contents, the check, the right section and its JSON-LD', () => {
+  const out = render();
+  for (const p of moved()) {
+    const page = out[postFile(p)];
+    const t = text(page);
+    const isCase = p.section === 'case-studies';
+    assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, p.slug);
+    assert.ok(page.includes(`<link rel="canonical" href="https://searchwin.ai${p.url}">`), p.slug);
+    assert.ok(page.includes(isCase ? '<a href="/blog/case-studies/" aria-current="page">Case studies</a>' : '<a href="/blog/insights/" aria-current="page">Insights</a>'), `${p.slug} nav`);
+    assert.ok(t.includes(`By ${p.author}`) && t.includes(p.description), p.slug);
+    if (p.image) assert.ok(page.includes(`<meta property="og:image" content="https://searchwin.ai${p.image.src}">`) && page.includes('class="wrap article-hero__cover"'), `${p.slug} cover`);
+    if (p.toc.length > 1) for (const h of p.toc) assert.ok(page.includes(`<a href="#${h.id}">`), `${p.slug} #${h.id}`);
+    const where = isCase ? 'case' : 'insight';
+    for (const x of ['aside', 'final']) assert.ok(page.includes(`data-ai-check="${where}-${x}"`), `${p.slug} ${x}`);
+    assert.ok(page.includes(`data-ai-check="${where}-end"`) !== p.html.includes('class="art-cta"'), `${p.slug}: one closing box, not two`);
+    const graph = ldOf(page);
+    const post = graph.find((g) => g['@type'] === (isCase ? 'Article' : 'BlogPosting'));
+    assert.deepEqual([post.headline, post.datePublished, post.author.name], [p.title, p.date, p.author], p.slug);
+    if (p.faq.length) assert.equal(graph.find((g) => g['@type'] === 'FAQPage').mainEntity.length, p.faq.length, `${p.slug} FAQ schema`);
   }
 });
 
@@ -148,8 +231,15 @@ test('drafts are built but hidden: not listed, not in the sitemap, the feed or l
 
 test('published articles are listed, in the sitemap, the feed and llms.txt', () => {
   const out = render();
-  for (const p of publishedInsights()) {
-    for (const file of ['blog/index.html', 'blog/insights/index.html']) assert.ok(out[file].includes(`href="${p.url}"`), `${file}: ${p.slug}`);
+  for (const p of publishedInsights().slice(0, 6)) assert.ok(out['blog/index.html'].includes(`href="${p.url}"`), `hub: ${p.slug}`);
+  for (const p of publishedCases().slice(0, 3)) assert.ok(out['blog/index.html'].includes(`href="${p.url}"`), `hub: ${p.slug}`);
+  for (const w of publishedWebStories().slice(0, 6)) assert.ok(out['blog/index.html'].includes(`href="${w.url}"`), `hub: ${w.slug}`);
+  for (const w of publishedWebStories()) {
+    assert.ok(out['blog/web-stories/index.html'].includes(`href="${w.url}"`), w.slug);
+    assert.ok(out['sitemap.xml'].includes(`<loc>https://searchwin.ai${w.url}</loc>`), `sitemap: ${w.slug}`);
+  }
+  for (const p of [...publishedInsights(), ...publishedCases()]) {
+    assert.ok(out[`blog/${p.section}/index.html`].includes(`href="${p.url}"`), `${p.section}: ${p.slug}`);
     assert.ok(out['sitemap.xml'].includes(`<loc>https://searchwin.ai${p.url}</loc>`), `sitemap: ${p.slug}`);
     assert.ok(out['blog/feed.xml'].includes(`<link>https://searchwin.ai${p.url}</link>`), `feed: ${p.slug}`);
     assert.ok(out['llms.txt'].includes(`(https://searchwin.ai${p.url})`), `llms: ${p.slug}`);
@@ -157,7 +247,7 @@ test('published articles are listed, in the sitemap, the feed and llms.txt', () 
   }
   assert.ok(out['sitemap.xml'].includes('<loc>https://searchwin.ai/blog/</loc>') && out['sitemap.xml'].includes('<loc>https://searchwin.ai/blog/insights/</loc>'));
   assert.match(out['blog/feed.xml'], /^<\?xml version="1\.0"/);
-  assert.equal((out['blog/feed.xml'].match(/<item>/g) || []).length, publishedInsights().length);
+  assert.equal((out['blog/feed.xml'].match(/<item>/g) || []).length, publishedInsights().length + publishedCases().length);
 });
 
 test('Success stories is linked only once a story is published; until then its page says so honestly', () => {
@@ -202,12 +292,14 @@ test('blog pages: one H1, the shared nav and footer, working inner links, no age
   };
   for (const file of pages) {
     const page = out[file];
+    // the body of a moved post is checked by its own test above
+    const shellOnly = page.replace(/<div class="prose prose--html">[\s\S]*?<aside class="article__aside">/, '');
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, file);
     assert.ok(page.includes('class="nav__links"') && page.includes('<footer class="footer">') && page.includes('href="/assets/css/next.css"'), file);
     assert.ok(!/(styles|site|home|blog|retheme)\.css|(site|home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
     assert.ok(page.includes('<p class="footer__label">Blog</p>'), `${file} footer`);
     for (const m of page.matchAll(/href="(\/[^"]*)"/g)) assert.ok(exists(m[1]), `${file}: ${m[1]} leads nowhere`);
-    const t = text(page);
+    const t = withoutMoved(text(shellOnly));
     for (const w of ['bespoke', 'holistic', 'partner with us', 'unlock', 'skyrocket', 'game-chang', 'cutting-edge', 'supercharge']) assert.ok(!new RegExp(w, 'i').test(t), `${file}: ${w}`);
     for (const w of ['Gushwork', 'Nutshell', 'WebFX']) assert.ok(!new RegExp(w, 'i').test(page), `${file}: ${w}`);
     assert.ok(!/guarantee/i.test(t), `${file}: no promises of results`);

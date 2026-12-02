@@ -158,7 +158,9 @@ test('every outside statistic carries a linked source; our own results and clien
 
 test('no agency words, no promises of results, no competitor names', () => {
   for (const file of ['index.html', 'sprint/index.html', 'monthly/index.html', 'pages/index.html', 'start/index.html', 'llms.txt']) {
-    const t = text(read(file));
+    // llms.txt also lists the posts moved word for word from the old resource hub; their titles are the author's
+    const own = file === 'llms.txt' ? read(file).split('\n').filter((l) => !/\/blog\/(insights|case-studies|web-stories)\/[a-z0-9-]+\//.test(l)).join('\n') : read(file);
+    const t = text(own);
     for (const w of ['bespoke', 'holistic', 'partner with us', 'unlock', 'skyrocket', 'game-chang', 'cutting-edge', 'supercharge']) assert.ok(!new RegExp(w, 'i').test(t), `${file}: ${w}`);
     for (const w of ['Gushwork', 'Nutshell', 'WebFX']) assert.ok(!new RegExp(w, 'i').test(read(file)), `${file}: ${w}`);
     // "guarantee" only where we say we don't, or what the work guarantees

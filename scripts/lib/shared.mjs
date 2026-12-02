@@ -23,7 +23,7 @@ export const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // All three currencies are in the HTML; CSS shows the one in <html data-cur> (dollars without JS).
 export const price = (from) => `<span class="price">${CURRENCIES.map((c) => `<span data-c="${c.id}">${money(c.id, from[c.id])}</span>`).join('<i class="price__sep"> · </i>')}</span>`;
 
-export const BLOG = { hub: '/blog/', insights: '/blog/insights/', stories: '/blog/success-stories/', feed: '/blog/feed.xml' };
+export const BLOG = { hub: '/blog/', insights: '/blog/insights/', cases: '/blog/case-studies/', webStories: '/blog/web-stories/', stories: '/blog/success-stories/', feed: '/blog/feed.xml' };
 
 export const headScriptBlock = () => `<script>\n${ind(partial('head.js'), 2)}\n</script>`;
 export const spriteBlock = () => partial('sprite.html');

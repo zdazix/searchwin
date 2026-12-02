@@ -1,11 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>searchwin.ai Insights</title>
-    <link>https://searchwin.ai/blog/insights/</link>
-    <description>Practical articles on getting leads from AI search and Google.</description>
+    <title>searchwin.ai Insights and case studies</title>
+    <link>https://searchwin.ai/blog/</link>
+    <description>Practical articles and case studies on getting leads from AI search and Google.</description>
     <language>en</language>
     <atom:link href="https://searchwin.ai/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>B2B Marketing: 3 Proven Steps to Fix the “Book a Demo” Delusion</title>
+      <link>https://searchwin.ai/blog/insights/b2b-marketing-3-proven-steps-book-a-demo-delusion/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/b2b-marketing-3-proven-steps-book-a-demo-delusion/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Stop burning your B2B marketing budget on cold audiences. Learn why shouting "book a demo" is killing your pipeline and how to build entity trust first.</description>
+    </item>
+    <item>
+      <title>The Demand Trap: Why Performance Marketing Will Bankrupt You</title>
+      <link>https://searchwin.ai/blog/insights/demand-trap-performance-marketing/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/demand-trap-performance-marketing/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Discover why relying solely on performance marketing can starve your sales pipeline. Learn how to balance brand marketing and fund your future growth.</description>
+    </item>
+    <item>
+      <title>Google’s Wake-Up Call: Why SEO Is No Longer Enough for B2B Visibility</title>
+      <link>https://searchwin.ai/blog/insights/ai-search-traffic-b2b-seo/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-search-traffic-b2b-seo/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Google confirms SEO is no longer enough. Learn how AI search traffic and Generative Engine Optimization (GEO) are changing B2B visibility and lead gen.</description>
+    </item>
+    <item>
+      <title>The 75% Opportunity: Why We Stopped Worrying About Reddit and Wikipedia AI Citations</title>
+      <link>https://searchwin.ai/blog/insights/ai-citations-reddit-wikipedia-75-percent-opportunity/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-citations-reddit-wikipedia-75-percent-opportunity/</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Securing AI citations is critical for B2B growth. While Reddit and Wikipedia account for 25%, learn how to capture the remaining 75% and dominate AI search.</description>
+    </item>
+    <item>
+      <title>The Brutal Truth: Why Building an Owned Audience is Your Only Real Asset</title>
+      <link>https://searchwin.ai/blog/insights/owned-audience-b2b-asset/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/owned-audience-b2b-asset/</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Stop relying on borrowed social media platforms. Fastgrowing.ai shares the brutal agency truth on why building an owned audience is the only way to protect your B2B pipeline.</description>
+    </item>
+    <item>
+      <title>Microsoft Just Handed Us the AI Search Playbook: Inside the New AI Performance Report</title>
+      <link>https://searchwin.ai/blog/insights/microsoft-ai-performance-report-intents-topics/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/microsoft-ai-performance-report-intents-topics/</guid>
+      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
+      <description>The Microsoft AI Performance Report reveals exactly how to get traffic from AI search. Learn how to track Intents, Topics, and Citation Share for B2B growth.</description>
+    </item>
+    <item>
+      <title>Digital PR for AI Search: Why We Stopped Building Links and Started Building Entities</title>
+      <link>https://searchwin.ai/blog/insights/digital-pr-ai-search-entity-building/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/digital-pr-ai-search-entity-building/</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Stop buying PR for legacy backlinks. Discover how Fastgrowing.ai uses Digital PR to build canonical entity consensus and dominate AI search citations.</description>
+    </item>
+    <item>
+      <title>The Future of Search: Why We Scrapped Traditional SEO for the “Modern SEO Cluster”</title>
+      <link>https://searchwin.ai/blog/insights/modern-seo-cluster/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/modern-seo-cluster/</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Traditional SEO is no longer enough. Discover how the Modern SEO Cluster (SEO, AEO, GEO, AIO, and SXO) helps B2B brands dominate AI search and organic rankings.</description>
+    </item>
     <item>
       <title>AI search optimization vs SEO: what actually changes</title>
       <link>https://searchwin.ai/blog/insights/ai-search-optimization-vs-seo/</link>
@@ -26,6 +82,328 @@
       <guid isPermaLink="true">https://searchwin.ai/blog/insights/organic-conversion-page-anatomy/</guid>
       <pubDate>Sat, 14 Nov 2026 09:00:00 GMT</pubDate>
       <description>The six parts of a page that AI can quote, Google can rank and a buyer can act on, with a checklist you can run against your own pages today.</description>
+    </item>
+    <item>
+      <title>Forget SEO. The New Word You Need to Know Is “Search Everywhere Optimization”</title>
+      <link>https://searchwin.ai/blog/insights/search-everywhere-optimization/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/search-everywhere-optimization/</guid>
+      <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Traditional SEO is dying. Learn the 3 pillars of Search Everywhere Optimization to dominate AI engines, visual search, and zero-click social feeds.</description>
+    </item>
+    <item>
+      <title>How to Get Cited in ChatGPT Search: Why Parasite SEO Died and What Works Now</title>
+      <link>https://searchwin.ai/blog/insights/how-to-get-cited-in-chatgpt-search-why-parasite-seo-died/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/how-to-get-cited-in-chatgpt-search-why-parasite-seo-died/</guid>
+      <pubDate>Fri, 30 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Learn how to get cited in ChatGPT search after the collapse of parasite SEO. Discover how owned documentation hubs and GEO secure direct AI citations.</description>
+    </item>
+    <item>
+      <title>AI-Driven BOFU Marketing: How to Capture Buyers at the Moment of Decision</title>
+      <link>https://searchwin.ai/blog/insights/ai-driven-bofu-marketing-capture-buyers-moment-of-decision/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-driven-bofu-marketing-capture-buyers-moment-of-decision/</guid>
+      <pubDate>Thu, 22 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Discover how AI-Driven BOFU Marketing helps your brand capture high-intent buyers inside ChatGPT, Perplexity, and conversational engines at the moment of decision.</description>
+    </item>
+    <item>
+      <title>How to Fix AI Slop and Train LLMs to Write Like You: A Guide to AI Search Recommendations</title>
+      <link>https://searchwin.ai/blog/insights/how-to-fix-ai-slop-and-train-llms-to-write-like-you/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/how-to-fix-ai-slop-and-train-llms-to-write-like-you/</guid>
+      <pubDate>Tue, 20 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Learn how to fix AI slop and train LLMs to write like you. Purge robotic text, train ChatGPT on your true brand voice, and win recommendations in AI search.</description>
+    </item>
+    <item>
+      <title>How to Rank on Google, TikTok, and AI Chatbots Using Multi-Surface SEO</title>
+      <link>https://searchwin.ai/blog/insights/multi-surface-seo-guide/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/multi-surface-seo-guide/</guid>
+      <pubDate>Mon, 19 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Learn how to rank on Google, TikTok, and AI Chatbots using a Multi-Surface SEO strategy. Dominate Search 2.0 and turn AI recommendations into leads.</description>
+    </item>
+    <item>
+      <title>Digital PR for AI Recommendations: Turning High-Authority Mentions Into Direct Inbound Sales</title>
+      <link>https://searchwin.ai/blog/insights/digital-pr-for-ai-recommendations/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/digital-pr-for-ai-recommendations/</guid>
+      <pubDate>Thu, 15 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Learn how Digital PR for AI recommendations builds machine trust inside ChatGPT, Gemini, and Perplexity to turn third-party mentions into inbound sales.</description>
+    </item>
+    <item>
+      <title>Search 2.0 Lead Generation: The Guide to Capturing B2B Clients in the Zero-Click Era</title>
+      <link>https://searchwin.ai/blog/insights/search-2-0-lead-generation/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/search-2-0-lead-generation/</guid>
+      <pubDate>Wed, 14 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Discover how Search 2.0 Lead Generation turns AI answers into a direct revenue channel for B2B companies in the zero-click era.</description>
+    </item>
+    <item>
+      <title>AI Search Lead Generation: Why 3,000-Word Posts Fail in 2026</title>
+      <link>https://searchwin.ai/blog/insights/ai-search-lead-generation-information-density/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-search-lead-generation-information-density/</guid>
+      <pubDate>Wed, 07 Oct 2026 09:00:00 GMT</pubDate>
+      <description>Scale your AI search lead generation in 2026. Discover why LLMs skip word count padding and how information density converts conversational search traffic.</description>
+    </item>
+    <item>
+      <title>Entity SEO: Turning Your Brand Into the One AI Recommends First</title>
+      <link>https://searchwin.ai/blog/insights/semantic-seo-strategy-for-ai/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/semantic-seo-strategy-for-ai/</guid>
+      <pubDate>Sun, 30 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Discover how an advanced semantic SEO strategy transforms raw text strings into distinct entity concepts to maximize multi-model visibility across ChatGPT and Perplexity.</description>
+    </item>
+    <item>
+      <title>Case Study: 34% Revenue Growth After GEO for an Ecommerce Brand</title>
+      <link>https://searchwin.ai/blog/case-studies/ecommerce-geo-revenue-growth-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/ecommerce-geo-revenue-growth-case-study/</guid>
+      <pubDate>Sun, 30 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Ecommerce GEO revenue growth case study: How an online store used product schema, structured data, and AI optimization to drive 34% revenue growth.</description>
+    </item>
+    <item>
+      <title>How Online Stores Recover Sales Lost to AI Snippets</title>
+      <link>https://searchwin.ai/blog/insights/ai-search-for-ecommerce-recovery-guide/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-search-for-ecommerce-recovery-guide/</guid>
+      <pubDate>Fri, 28 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Discover how the integration of AI search for ecommerce impacts retail conversions and explore our 90-day framework to reclaim traffic via structured data loops.</description>
+    </item>
+    <item>
+      <title>Free Audit: Does AI See Your Brand (And How Many Leads Are You Losing)</title>
+      <link>https://searchwin.ai/blog/insights/ai-visibility-audit-free/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-visibility-audit-free/</guid>
+      <pubDate>Fri, 28 Aug 2026 09:00:00 GMT</pubDate>
+      <description>AI visibility audit: 15-minute check to see if AI knows your brand. Calculate how many leads you're losing to competitors in ChatGPT and Perplexity.</description>
+    </item>
+    <item>
+      <title>Digital PR That Works for AI Citation and Lead Generation</title>
+      <link>https://searchwin.ai/blog/insights/digital-pr-for-ai-citations/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/digital-pr-for-ai-citations/</guid>
+      <pubDate>Tue, 25 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Traditional media loops are stalling. Discover how digital PR for AI focuses on large language model retrieval layers to engineer authoritative live citations.</description>
+    </item>
+    <item>
+      <title>3 Things Fastgrowing.ai Does That Regular SEO Agencies Don’t</title>
+      <link>https://searchwin.ai/blog/insights/geo-vs-seo-agency-strategic-differences/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/geo-vs-seo-agency-strategic-differences/</guid>
+      <pubDate>Sun, 23 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Many groups market generative optimizations, but comparing a specialized GEO vs SEO agency reveals fundamental programmatic differences in data parsing.</description>
+    </item>
+    <item>
+      <title>ChatGPT Recommends Your Competitors, Not You — How Many Leads Are You Losing?</title>
+      <link>https://searchwin.ai/blog/insights/chatgpt-recommends-competitors/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/chatgpt-recommends-competitors/</guid>
+      <pubDate>Fri, 21 Aug 2026 09:00:00 GMT</pubDate>
+      <description>ChatGPT recommends competitors, not you. 51% of B2B buyers start in AI chatbots. Here is how to calculate lost leads and reclaim your visibility.</description>
+    </item>
+    <item>
+      <title>You’re #1 on Google, But Leads Are Down — AI Stole Your Traffic</title>
+      <link>https://searchwin.ai/blog/insights/zero-click-search-crisis-2026/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/zero-click-search-crisis-2026/</guid>
+      <pubDate>Mon, 17 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Zero click search crisis: 60% of searches end without a click. AI Overviews dropped CTR to 11%. Here is how to adapt to AI-first discovery.</description>
+    </item>
+    <item>
+      <title>Google Just Announced the Biggest Search Upgrade in 25 Years: What It Means for Your Brand</title>
+      <link>https://searchwin.ai/blog/insights/google-ai-search-upgrade-2026-io-announcement/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/google-ai-search-upgrade-2026-io-announcement/</guid>
+      <pubDate>Sat, 15 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Google AI search upgrade 2026: At I/O, Google announced AI Mode (1B+ users), Search agents, and Generative UI. Here is what it means for your brand's visibility.</description>
+    </item>
+    <item>
+      <title>GEO Express in 14 Days: Quick Start Without Long Contracts</title>
+      <link>https://searchwin.ai/blog/insights/geo-express-14-days/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/geo-express-14-days/</guid>
+      <pubDate>Tue, 11 Aug 2026 09:00:00 GMT</pubDate>
+      <description>GEO Express 14 days: Perplexity citations in 2-5 days, schema deployment, Answer Capsules, and Reddit seeding. No long-term contract required.</description>
+    </item>
+    <item>
+      <title>What Is Topical Authority and Why Did It Replace Backlinks? Do I Still Need Links?</title>
+      <link>https://searchwin.ai/blog/insights/topical-authority-guide/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/topical-authority-guide/</guid>
+      <pubDate>Fri, 07 Aug 2026 09:00:00 GMT</pubDate>
+      <description>What is topical authority and why did it replace backlinks? Do you still need links? Here is what changed and what still matters for SEO.</description>
+    </item>
+    <item>
+      <title>How Do Google and LLMs Decide Who Is an Expert? Do I Need Topical Authority for Both?</title>
+      <link>https://searchwin.ai/blog/insights/zero-click-search-funnel-strategy-2/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/zero-click-search-funnel-strategy-2/</guid>
+      <pubDate>Thu, 06 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Discover how the rise of zero-click search shifts B2B buyer journeys and explore our actionable framework to capture and scale enterprise inbound pipelines.</description>
+    </item>
+    <item>
+      <title>60% of Searches Without a Click: Your Funnel Is Destroyed</title>
+      <link>https://searchwin.ai/blog/insights/zero-click-search-funnel-strategy/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/zero-click-search-funnel-strategy/</guid>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Discover how the rise of zero-click search shifts B2B buyer journeys and explore our actionable framework to capture and scale enterprise inbound pipelines.</description>
+    </item>
+    <item>
+      <title>How a Tech Consultancy Broke Into the US Market Without a Decade of SEO</title>
+      <link>https://searchwin.ai/blog/case-studies/tech-consultancy-case-study-us-market/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/tech-consultancy-case-study-us-market/</guid>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 GMT</pubDate>
+      <description>Tech consultancy case study: How we helped a digital transformation firm go from 3,960 to 48,000+ high‑intent visitors and 45 qualified inbound leads.</description>
+    </item>
+    <item>
+      <title>How to Get Your Brand into ChatGPT, Gemini &amp; Perplexity (30-Day Framework)</title>
+      <link>https://searchwin.ai/blog/insights/how-to-get-your-brand-into-chatgpt-gemini-perplexity/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/how-to-get-your-brand-into-chatgpt-gemini-perplexity/</guid>
+      <pubDate>Sat, 01 Aug 2026 09:00:00 GMT</pubDate>
+      <description>How to get your brand into ChatGPT, Gemini, and Perplexity answers? Here is the 30-day framework to start seeing citations in weeks — not months.</description>
+    </item>
+    <item>
+      <title>How Do I Track GEO Performance? There’s No ‘Rank #1’ in AI Answers — What Metrics Matter?</title>
+      <link>https://searchwin.ai/blog/insights/how-to-track-geo-performance/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/how-to-track-geo-performance/</guid>
+      <pubDate>Fri, 31 Jul 2026 09:00:00 GMT</pubDate>
+      <description>How to track GEO performance? Here are 4 metrics that actually matter: citations, branded search lift, assisted conversions, and share of voice.</description>
+    </item>
+    <item>
+      <title>Do I Really Need to Learn GEO in 2026? Is SEO Dead or Just Different?</title>
+      <link>https://searchwin.ai/blog/insights/do-i-really-need-to-learn-geo-in-2026/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/do-i-really-need-to-learn-geo-in-2026/</guid>
+      <pubDate>Thu, 30 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Do I really need to learn GEO in 2026? Is SEO dead? Hard data shows 60% zero-click searches. Here is what you actually need to know.</description>
+    </item>
+    <item>
+      <title>What is GEO and How Is It Different From SEO? Do I Need to Learn Everything From Scratch?</title>
+      <link>https://searchwin.ai/blog/insights/what-is-geo-and-how-is-it-different-from-seo/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/what-is-geo-and-how-is-it-different-from-seo/</guid>
+      <pubDate>Thu, 30 Jul 2026 09:00:00 GMT</pubDate>
+      <description>What is GEO and how is it different from SEO? Do you need to learn everything from scratch? Here is the 2-minute explanation every SEO needs.</description>
+    </item>
+    <item>
+      <title>Crowd Marketing for LLMs: Your Reddit Answers Turn Into Leads</title>
+      <link>https://searchwin.ai/blog/insights/reddit-ai-citations-crowd-marketing/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/reddit-ai-citations-crowd-marketing/</guid>
+      <pubDate>Sat, 25 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Reddit AI citations now dominate 40-47% of LLM answers. Learn how to turn Reddit answers into leads with this crowd marketing framework.</description>
+    </item>
+    <item>
+      <title>From 3 Visits a Month to 15+ Qualified Leads: How We Helped a B2B Industrial Distributor Finally Get Found Online</title>
+      <link>https://searchwin.ai/blog/case-studies/industrial-distribution-case-study-15-leads/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/industrial-distribution-case-study-15-leads/</guid>
+      <pubDate>Fri, 24 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Industrial distribution case study: How we helped a B2B industrial distributor go from 3 website visits per month to 15+ qualified leads using AI visibility.</description>
+    </item>
+    <item>
+      <title>From Brochure to Lead Engine: How a Mid‑Sized Brand Consultancy Finally Got Its Website to Work</title>
+      <link>https://searchwin.ai/blog/case-studies/brand-consultancy-case-study-lead-engine/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/brand-consultancy-case-study-lead-engine/</guid>
+      <pubDate>Mon, 20 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Brand consultancy case study: How we helped a mid‑sized firm go from zero website leads to 18 qualified consultations in 120 days using AI visibility.</description>
+    </item>
+    <item>
+      <title>3 Signs That AI Has Already Made Your Brand Invisible to Customers</title>
+      <link>https://searchwin.ai/blog/insights/ai-brand-invisibility-signs/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/ai-brand-invisibility-signs/</guid>
+      <pubDate>Sun, 19 Jul 2026 09:00:00 GMT</pubDate>
+      <description>AI brand invisibility signs: traffic down but rankings holding, competitors cited in AI answers, branded search flat. Take the 15-minute self-diagnosis.</description>
+    </item>
+    <item>
+      <title>From Zero Web Leads to Fully Booked Fleet in 90 Days: How We Helped an Equipment Rental Company Dominate Local Search</title>
+      <link>https://searchwin.ai/blog/case-studies/equipment-rental-case-study-fully-booked-fleet/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/equipment-rental-case-study-fully-booked-fleet/</guid>
+      <pubDate>Fri, 17 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Equipment rental case study: How we helped a Midwest waste equipment company go from zero web leads to 15+ qualified rental inquiries per month and a fully booked fleet.</description>
+    </item>
+    <item>
+      <title>Case Study: +18 Leads Per Month from ChatGPT for a B2B Platform</title>
+      <link>https://searchwin.ai/blog/case-studies/chatgpt-leads-b2b-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/chatgpt-leads-b2b-case-study/</guid>
+      <pubDate>Mon, 13 Jul 2026 09:00:00 GMT</pubDate>
+      <description>ChatGPT leads B2B case study: How a compliance SaaS platform went from 0 to +18 qualified leads per month from ChatGPT without ad spend.</description>
+    </item>
+    <item>
+      <title>How a Mountain View SaaS Company Went from 400 to 11,000 Monthly Visitors (Without Ads)</title>
+      <link>https://searchwin.ai/blog/case-studies/b2b-saas-case-study-proposalflow/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/b2b-saas-case-study-proposalflow/</guid>
+      <pubDate>Thu, 09 Jul 2026 09:00:00 GMT</pubDate>
+      <description>B2B SaaS case study: How we helped a Mountain View proposal automation company go from zero inbound to 30+ qualified leads per month and 2.8M+ impressions.</description>
+    </item>
+    <item>
+      <title>How a Denver Contract Manufacturer Filled Their Production Pipeline Without a Single Cold Call</title>
+      <link>https://searchwin.ai/blog/case-studies/contract-manufacturing-case-study-denver/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/contract-manufacturing-case-study-denver/</guid>
+      <pubDate>Mon, 06 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Contract manufacturing case study: How we helped a Denver cosmetic manufacturer go from 12‑month sales cycles to 10+ qualified leads per month without cold calling.</description>
+    </item>
+    <item>
+      <title>How SaaS Gets Demo Requests from Perplexity Without Contextual Ads</title>
+      <link>https://searchwin.ai/blog/case-studies/perplexity-demo-requests-saas/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/perplexity-demo-requests-saas/</guid>
+      <pubDate>Sun, 05 Jul 2026 09:00:00 GMT</pubDate>
+      <description>Perplexity demo requests SaaS: 73% of B2B buyers use AI to research vendors. Learn how to capture demo requests without contextual ads.</description>
+    </item>
+    <item>
+      <title>SEO Agencies Don’t Know How to Work with AI. We Do.</title>
+      <link>https://searchwin.ai/blog/insights/geo-vs-seo-agency/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/geo-vs-seo-agency/</guid>
+      <pubDate>Thu, 02 Jul 2026 09:00:00 GMT</pubDate>
+      <description>GEO vs SEO agency: 83% of SEO agencies claiming GEO expertise can't explain RAG. Here is what actually works for AI visibility.</description>
+    </item>
+    <item>
+      <title>The Event Tech Company Nobody Was Searching For: 50 Leads in 6 Months</title>
+      <link>https://searchwin.ai/blog/case-studies/event-tech-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/event-tech-case-study/</guid>
+      <pubDate>Mon, 29 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Event tech case study: How we helped an Amsterdam-based facial recognition check‑in platform go from zero to 50+ qualified leads in 6 months.</description>
+    </item>
+    <item>
+      <title>From 1 Lead a Quarter to 6 Leads a Month: How a Manufacturing Company Finally Got Found Online</title>
+      <link>https://searchwin.ai/blog/case-studies/retail-display-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/retail-display-case-study/</guid>
+      <pubDate>Sat, 27 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Retail display case study: How we helped a Mumbai-based manufacturer go from 1 lead every 3 months to 6+ qualified leads per month.</description>
+    </item>
+    <item>
+      <title>From Outbound-Heavy to 8 Enterprise Leads a Month: How a Compliance Platform Got Found by Buyers</title>
+      <link>https://searchwin.ai/blog/case-studies/grc-platform-case-study-8-leads/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/grc-platform-case-study-8-leads/</guid>
+      <pubDate>Wed, 24 Jun 2026 09:00:00 GMT</pubDate>
+      <description>GRC platform case study: How we helped an Austin-based compliance platform go from outbound-heavy to 8+ qualified enterprise leads per month.</description>
+    </item>
+    <item>
+      <title>From 200K Products to 14 Qualified Leads in 45 Days: How We Solved an Industrial Catalog Nightmare</title>
+      <link>https://searchwin.ai/blog/case-studies/industrial-manufacturing-case-study-14-leads-45-days/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/industrial-manufacturing-case-study-14-leads-45-days/</guid>
+      <pubDate>Tue, 23 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Industrial manufacturing case study: How we helped a power transmission company organize 200K+ products and generate 14 qualified engineering inquiries in 45 days</description>
+    </item>
+    <item>
+      <title>From Referral‑Only to 20+ Qualified Leads a Month: How We Helped a B2B Service Company Unlock AI Discovery</title>
+      <link>https://searchwin.ai/blog/case-studies/b2b-service-case-study-20-leads/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/b2b-service-case-study-20-leads/</guid>
+      <pubDate>Sun, 21 Jun 2026 09:00:00 GMT</pubDate>
+      <description>B2B service case study: How we helped a fractional sales placement firm go from zero inbound to 20+ qualified leads per month using AI visibility.</description>
+    </item>
+    <item>
+      <title>From Cold Calls to 85 Qualified Leads in 12 Months: How a Supply Chain Platform Got Found by Global Exporters</title>
+      <link>https://searchwin.ai/blog/case-studies/supply-chain-platform-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/supply-chain-platform-case-study/</guid>
+      <pubDate>Sat, 20 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Supply chain platform case study: How we helped a Mumbai-based export platform go from cold outbound to 85+ qualified leads in 12 months.</description>
+    </item>
+    <item>
+      <title>GEO in 30 Days: How to Restore Your Visibility in ChatGPT &amp; Perplexity</title>
+      <link>https://searchwin.ai/blog/insights/geo-30-day-roadmap-2/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/insights/geo-30-day-roadmap-2/</guid>
+      <pubDate>Sat, 13 Jun 2026 09:00:00 GMT</pubDate>
+      <description>GEO 30 day roadmap to restore your AI visibility. Week-by-week plan to fix positioning, add schema, and build citation-worthy content for LLMs.</description>
+    </item>
+    <item>
+      <title>From 16 Visitors to $450K in Revenue: How a Compliance Consultancy Got Found by AI Search</title>
+      <link>https://searchwin.ai/blog/case-studies/compliance-consultancy-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/compliance-consultancy-case-study/</guid>
+      <pubDate>Fri, 12 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Compliance consultancy case study: How we helped a Chicago-based fractional compliance firm go from 16 visitors to $450K+ in revenue.</description>
+    </item>
+    <item>
+      <title>The Midwest Manufacturer That Quietly Built a 30‑Lead‑Per‑Month Pipeline</title>
+      <link>https://searchwin.ai/blog/case-studies/packaging-equipment-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/packaging-equipment-case-study/</guid>
+      <pubDate>Mon, 08 Jun 2026 09:00:00 GMT</pubDate>
+      <description>Packaging equipment case study: How we helped a Milwaukee-based manufacturer go from zero online leads to 30+ qualified leads per month.</description>
+    </item>
+    <item>
+      <title>The B2B SaaS That Was Invisible to 10,000 Monthly Searchers. Then Came 10 Leads a Month.</title>
+      <link>https://searchwin.ai/blog/case-studies/b2b-saas-collections-case-study/</link>
+      <guid isPermaLink="true">https://searchwin.ai/blog/case-studies/b2b-saas-collections-case-study/</guid>
+      <pubDate>Tue, 02 Jun 2026 09:00:00 GMT</pubDate>
+      <description>B2B SaaS case study: How we helped a Minneapolis-based collections platform go from zero inbound to 10+ qualified leads per month with $0 ad spend.</description>
     </item>
   </channel>
 </rss>
