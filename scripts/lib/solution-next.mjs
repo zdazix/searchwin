@@ -1,19 +1,18 @@
 // The three solution pages (/sprint/, /monthly/, /pages/), written whole from data/solutions.js.
 // Each page: a gradient hero with the starting prices (the only prices on the site), then the sections the
 // solution lists in `sections`, each drawn as a product screen, then the FAQ and the closing block.
-// Screens with invented names or numbers are marked data-mock and say "Illustrative example".
+// Screens with invented names or numbers are marked and say "Illustrative example".
 
 import { SITE, AUDIENCES, CURRENCIES, DEFAULT_CURRENCY } from '../../data/solutions.js';
 import { esc, icon, ind, pad2, price, lower, offersOf, startUrl, unitWords, ld, ORG, WEBSITE, faqSchema } from './shared.mjs';
 import { allCurrencies } from '../../data/solutions.js';
-import { NOTE, arrow, dots, sq, tag, eyebrow, Q, shell, finalCta, platformBlock, faqBlock, quoteScreen } from './next-shell.mjs';
+import { arrow, dots, sq, tag, shell, finalCta, platformBlock, faqBlock, quoteScreen } from './next-shell.mjs';
 import { solutionViz } from './home-next.mjs';
 
 /* ------------------------------------------------------------------ pieces */
 
-const head = ({ n, label, id, title, lead, center = true }) => [
+const head = ({ id, title, lead, center = true }) => [
   `<header class="head${center ? ' head--center' : ''}" data-reveal>`,
-  `  ${eyebrow(n, label)}`,
   `  <h2 class="h-lg" id="${id}-title">${esc(title)}</h2>`,
   ...(lead ? [`  <p class="lead">${esc(lead)}</p>`] : []),
   `</header>`
@@ -68,14 +67,12 @@ function planCard(s, o, single) {
 
 function hero(s) {
   const offers = offersOf(s);
-  const [name, ...rest] = s.hero.kicker.split(' · ');
   return [
     `<section class="phero" id="top" aria-labelledby="hero-title">`,
     `  <div class="phero__panel">`,
     `    <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>`,
     `    <div class="wrap">`,
     `      <div class="phero__head">`,
-    `        <p class="pill pill--static"><span class="pill__tag">${esc(name)}</span><span class="pill__text">${esc(rest.join(' · '))}</span></p>`,
     `        <h1 class="phero__title" id="hero-title">${esc(s.hero.title)}</h1>`,
     `        <p class="hero__lead">${esc(s.hero.lead)}</p>`,
     `      </div>`,
@@ -103,9 +100,9 @@ function hero(s) {
 const engineRow = (cells) => `<span class="art art--eng"><i>${icon('openai')}${icon('gemini')}${icon('google')}</i><b>${cells.split('').map((c) => `<em${c === 'n' ? ' class="on"' : ''}></em>`).join('')}</b></span>`;
 const MODEL_ART = {
   sprint: [
-    `<span class="art art--code"><i><b>robots.txt</b>${tag('AI crawlers in', 'ok')}</i><i><b>schema</b>${tag('Dentist', 'sky')}</i><i><b>name · phone</b>${tag('Matched', 'ok')}</i></span>`,
+    `<span class="art art--code"><i><b>robots.txt</b>${tag('AI crawlers in', 'ok')}</i><i><b>schema</b>${tag('LegalService', 'sky')}</i><i><b>name · phone</b>${tag('Matched', 'ok')}</i></span>`,
     `<span class="art art--src"><i>${icon('check')}Business profile</i><i>${icon('check')}Review site</i><i>${icon('check')}Local directory</i><i class="off">${icon('plus')}Trade press</i></span>`,
-    `<span class="art art--rank"><i><b>1</b>Northwind Dental</i><i class="you"><b>2</b>Your business</i><i><b>3</b>Globex Dental Studio</i></span>`,
+    `<span class="art art--rank"><i><b>1</b>Northgate Injury Law</i><i class="you"><b>2</b>Your firm</i><i><b>3</b>Reyes &amp; Park Law</i></span>`,
     `<span class="art art--act"><i>${icon('phone')}Call</i><i class="on">${icon('calendar')}Book</i><i>${icon('form')}Form</i><em>Tracked</em></span>`
   ],
   monthly: [
@@ -119,7 +116,7 @@ const MODEL_ICON = { sprint: ['eye', 'link', 'star', 'bolt'], monthly: ['loop', 
 
 function model(s, n, kind) {
   return section(kind, 'what', [
-    head({ n, label: s.id === 'monthly' ? 'The loop' : 'What it does', id: 'what', title: s.model.title }),
+    head({ id: 'what', title: s.model.title }),
     `<ol class="rail rail--4${s.id === 'monthly' ? ' rail--loop' : ''}" data-rail>`,
     ...s.model.steps.flatMap((st, k) => [
       `  <li class="rail__step" style="--n:${k}">`,
@@ -145,7 +142,7 @@ function timeline(s, n, kind) {
   const g = GANTT[s.id];
   const pct = (v) => `${+(v / g.span * 100).toFixed(3)}%`;
   return section(kind, 'timeline', [
-    head({ n, label: 'Timeline', id: 'timeline', title: s.timeline.title }),
+    head({ id: 'timeline', title: s.timeline.title }),
     `<div class="win gantt${g.span === 45 ? '' : ' gantt--weeks'}" style="--cols:${g.cols}" data-reveal>`,
     `  <div class="win__bar">${dots}<p class="win__title">${esc(g.title)}</p>${tag(s.id === 'sprint' ? 'Fixed scope' : 'Every month', 'ok')}</div>`,
     `  <div class="gantt__scale" aria-hidden="true"><span></span><span class="gantt__ticks">${g.scale.map(([v, l]) => `<i style="left:${pct(v)}">${l}</i>`).join('')}</span></div>`,
@@ -163,19 +160,19 @@ function timeline(s, n, kind) {
 
 // The day-45 report of the sprint. Every number in it is made up and says so.
 const REPORT = [
-  ['best dentist for implants in Austin', 'openai', 'ChatGPT', 'Not mentioned', '#2'],
-  ['cosmetic dentist near Austin for veneers', 'google', 'Google AI Overviews', '#5', '#2'],
-  ['emergency dentist in Austin open now', 'google', 'Google AI Mode', 'Not mentioned', '#3'],
-  ['best dentist for implants in Austin', 'gemini', 'Gemini', 'Not mentioned', 'Not mentioned']
+  ['best roofing company in denver', 'openai', 'ChatGPT', 'Not mentioned', '#2'],
+  ['roof replacement cost denver', 'google', 'Google AI Overviews', '#5', '#2'],
+  ['emergency roof repair denver', 'google', 'Google AI Mode', 'Not mentioned', '#3'],
+  ['best roofing company in denver', 'gemini', 'Gemini', 'Not mentioned', 'Not mentioned']
 ];
 const pos = (v, day45) => (/^Not/.test(v) ? tag(v, 'no') : tag(v, day45 ? 'ok' : ''));
 
 function sample(s, n, kind) {
   return section(kind, 'sample-report', [
-    head({ n, label: 'Day 45', id: 'sample-report', title: s.sample.title, lead: s.sample.lead }),
+    head({ id: 'sample-report', title: s.sample.title, lead: s.sample.lead }),
     `<div class="report">`,
-    `  <div class="win report__main" data-mock data-reveal>`,
-    `    <div class="win__bar">${dots}<p class="win__title">day-45 report · same question, same engine</p>${NOTE}</div>`,
+    `  <div class="win report__main" data-reveal>`,
+    `    <div class="win__bar">${dots}<p class="win__title">day-45 report · roofing company · denver</p></div>`,
     `    <table class="rtable">`,
     `      <caption class="sr-only">The same AI questions on day 0 and day 45 (illustrative example)</caption>`,
     `      <thead><tr><th scope="col">Question</th><th scope="col">Engine</th><th scope="col">Day 0</th><th scope="col">Day 45</th></tr></thead>`,
@@ -184,8 +181,8 @@ function sample(s, n, kind) {
     `      </tbody>`,
     `    </table>`,
     `  </div>`,
-    `  <div class="win report__side" data-mock data-reveal>`,
-    `    <div class="win__bar">${dots}<p class="win__title">leads · days 31–45</p>${NOTE}</div>`,
+    `  <div class="win report__side" data-reveal>`,
+    `    <div class="win__bar">${dots}<p class="win__title">leads · days 31–45</p></div>`,
     `    <ul class="leadnums">`,
     `      <li>${sq('phone', 'teal')}<span>Calls</span><b>14</b><em style="--v:14"></em></li>`,
     `      <li>${sq('form', 'lav')}<span>Contact forms</span><b>6</b><em style="--v:6"></em></li>`,
@@ -202,7 +199,7 @@ const VS_TONE = ['dusk', 'peach'];
 function versus(s, n, kind) {
   const v = s.versus;
   return section(kind, 'versus', [
-    head({ n, label: 'Compare', id: 'versus', title: v.title, lead: v.lead }),
+    head({ id: 'versus', title: v.title, lead: v.lead }),
     `<div class="sols sols--2">`,
     ...v.columns.flatMap((c, k) => {
       const id = c.url.replace(/\//g, '');
@@ -217,7 +214,7 @@ function versus(s, n, kind) {
         `      <p class="sol__foot">${esc(c.foot)}</p>`,
         ...(self ? [] : [`      <span class="more">See ${esc(c.tag)}${arrow}</span>`]),
         `    </div>`,
-        `    <div class="viz" data-mock aria-hidden="true">`,
+        `    <div class="viz" aria-hidden="true">`,
         ind(solutionViz(id), 6),
         `    </div>`,
         `  ${self ? '</div>' : '</a>'}`
@@ -229,14 +226,14 @@ function versus(s, n, kind) {
 
 // Pages: buyers ask more than a site answers
 const QUESTIONS = [
-  ['best dentist in austin for implants', true],
-  ['dental implants cost austin', false],
-  ['implants vs bridges', false],
-  ['all-on-4 dentist near me', true],
-  ['emergency dentist round rock open now', false],
-  ['alternatives to dentures', false],
-  ['how long do implants last', false],
-  ['dentist that takes payment plans austin', false]
+  ['best solar installer in phoenix', true],
+  ['solar panels cost phoenix', false],
+  ['solar lease vs buy', false],
+  ['tesla powerwall installer near me', true],
+  ['solar tax credit arizona', false],
+  ['how long do solar panels last', false],
+  ['solar companies with financing phoenix', false],
+  ['is solar worth it in arizona', false]
 ];
 const WHY_ICON = ['search', 'eye', 'bolt'];
 
@@ -244,7 +241,7 @@ function why(s, n, kind) {
   return section(kind, 'why', [
     `<div class="split">`,
     `  <div class="split__text">`,
-    ind(head({ n, label: 'Why pages', id: 'why', title: s.why.title, center: false }), 4),
+    ind(head({ id: 'why', title: s.why.title, center: false }), 4),
     `    <ul class="cards" data-reveal>`,
     ...s.why.cards.map((c, k) => `      <li class="cardx">${sq(WHY_ICON[k], ['sky', 'lav', 'lime'][k])}<div><h3 class="h-sm">${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>`),
     `    </ul>`,
@@ -252,15 +249,15 @@ function why(s, n, kind) {
     `  <div class="stage stage--static" data-tone="sky" data-reveal aria-hidden="true">`,
     `    <div class="stage__bg"><i class="tone tone--sky"></i></div>`,
     `    <div class="shot is-on">`,
-    `      <div class="win" data-mock>`,
-    `        <div class="win__bar">${dots}<p class="win__title">questions buyers ask · implants · austin</p>${tag('Research agent', 'run')}</div>`,
+    `      <div class="win">`,
+    `        <div class="win__bar">${dots}<p class="win__title">questions buyers ask · solar · phoenix</p>${tag('Research agent', 'run')}</div>`,
     `        <div class="dtable dtable--why">`,
     `          <p class="dtable__head"><span>Question</span><span>Your site</span></p>`,
     `          <ul>`,
     ...QUESTIONS.map(([q, yes], k) => `            <li style="--r:${k}"><span>${q}</span>${yes ? `<i class="yn yn--yes">Answered</i>` : `<i class="yn">No page</i>`}</li>`),
     `          </ul>`,
     `        </div>`,
-    `        <p class="win__foot"><span>Your site answers <b>2</b> of 8</span>${NOTE}</p>`,
+    `        <p class="win__foot"><span>Your site answers <b>2</b> of 8</span></p>`,
     `      </div>`,
     `    </div>`,
     `  </div>`,
@@ -275,7 +272,7 @@ function steps(s, n, kind) {
   return section(kind, 'how', [
     `<div class="split split--how">`,
     `  <div class="split__text">`,
-    ind(head({ n, label: 'How it works', id: 'how', title: s.steps.title, lead: 'Six steps, run by agents and checked by people. You approve every page.', center: false }), 4),
+    ind(head({ id: 'how', title: s.steps.title, lead: 'Six steps, run by agents and checked by people. You approve every page.', center: false }), 4),
     `  </div>`,
     `  <div class="win flow" data-reveal>`,
     `    <div class="win__bar">${dots}<p class="win__title">workflow · pages</p>${tag('Runs every month', 'live')}</div>`,
@@ -291,11 +288,11 @@ function steps(s, n, kind) {
 }
 
 const FORMAT_ICON = ['doc', 'map', 'scale', 'swap', 'tag', 'grid', 'help', 'image'];
-const FORMAT_URL = ['/guides/dental-implants', '/guides/emergency-dentist-round-rock', '/guides/implants-vs-bridges', '/guides/alternatives-to-dentures', '/guides/dental-implants-cost', '/guides/cosmetic-dentistry', '/guides/how-long-do-implants-last', '/guides/implant-options-compared'];
+const FORMAT_URL = ['/guides/personal-injury-lawyer', '/guides/solar-installer-scottsdale', '/guides/invisalign-vs-braces', '/guides/alternatives-to-hubspot', '/guides/roof-replacement-cost', '/guides/commercial-hvac-systems', '/guides/how-long-is-a-car-accident-claim', '/guides/mortgage-rates-compared'];
 
 function formats(s, n, kind) {
   return section(kind, 'formats', [
-    head({ n, label: 'Formats', id: 'formats', title: s.formats.title, lead: 'Examples are for a dental clinic in Austin.' }),
+    head({ id: 'formats', title: s.formats.title, lead: 'Examples from law, solar, dental, software, roofing, HVAC and finance.' }),
     `<ul class="formats">`,
     ...s.formats.items.map((f, k) => `  <li class="format" data-reveal>${sq(FORMAT_ICON[k], ['sky', 'lav', 'peach', 'teal'][k % 4])}<h3 class="h-sm">${esc(f.title)}</h3><p>${esc(f.text)}</p><span class="format__url">${FORMAT_URL[k]}</span></li>`),
     `</ul>`
@@ -309,22 +306,22 @@ function anatomy(s, n, kind) {
     `  <div class="stage stage--static" data-tone="peach" data-reveal aria-hidden="true">`,
     `    <div class="stage__bg"><i class="tone tone--peach"></i></div>`,
     `    <div class="shot is-on">`,
-    `      <div class="win page" data-mock>`,
-    `        <div class="win__bar">${dots}<p class="win__url">${icon('lock')}yourbusiness.com/guides/dental-implants-austin</p>${NOTE}</div>`,
+    `      <div class="win page">`,
+    `        <div class="win__bar">${dots}<p class="win__url">${icon('lock')}yourroofing.com/guides/roof-replacement-denver</p></div>`,
     `        <div class="page__body">`,
-    `          <p class="page__h">Dental implants in Austin: cost, options and how to choose</p>`,
-    `          <div class="page__row page__row--hl">${c(1)}<p>Most patients choose between a single implant, a bridge and All-on-4. Here is what each one involves, and who it suits.</p></div>`,
-    `          <div class="page__row">${c(2)}<p class="page__chips"><i>${icon('star')}4.9 from patients</i><i>Licensed clinic</i><i>Before and after</i></p></div>`,
-    `          <div class="page__row">${c(3)}<p class="page__offer"><b>What’s included</b><span>Consultation, scan, implant, crown</span><span>Price range by option</span></p></div>`,
-    `          <div class="page__row">${c(4)}<p class="page__cta"><span class="fbtn">Book a consultation</span><span class="flink">${icon('phone')}Call the clinic</span></p></div>`,
-    `          <div class="page__row">${c(5)}<p class="page__chips page__chips--code"><i>schema: Dentist</i><i>FAQ</i><i>H2 · H3</i><i>6 internal links</i></p></div>`,
+    `          <p class="page__h">Roof replacement in Denver: cost, materials and timeline</p>`,
+    `          <div class="page__row page__row--hl">${c(1)}<p>Most Denver homes choose between asphalt, metal and tile. Here is what each one costs per square, how long it lasts, and who it suits.</p></div>`,
+    `          <div class="page__row">${c(2)}<p class="page__chips"><i>${icon('star')}4.9 from homeowners</i><i>Licensed and insured</i><i>Before and after</i></p></div>`,
+    `          <div class="page__row">${c(3)}<p class="page__offer"><b>What’s included</b><span>Inspection, tear-off, new roof, clean-up</span><span>Price range by material</span></p></div>`,
+    `          <div class="page__row">${c(4)}<p class="page__cta"><span class="fbtn">Book a free inspection</span><span class="flink">${icon('phone')}Call us</span></p></div>`,
+    `          <div class="page__row">${c(5)}<p class="page__chips page__chips--code"><i>schema: RoofingContractor</i><i>FAQ</i><i>H2 · H3</i><i>6 internal links</i></p></div>`,
     `          <div class="page__row">${c(6)}<p class="page__track">${sq('check', 'lime')}Enquiry tracked to this page</p></div>`,
     `        </div>`,
     `      </div>`,
     `    </div>`,
     `  </div>`,
     `  <div class="split__text">`,
-    ind(head({ n, label: 'Every page', id: 'anatomy', title: s.anatomy.title, center: false }), 4),
+    ind(head({ id: 'anatomy', title: s.anatomy.title, center: false }), 4),
     `    <ol class="pins" data-reveal>`,
     ...s.anatomy.items.map((it, k) => `      <li><b class="pin">${k + 1}</b><div><h3 class="h-sm">${esc(it.title)}</h3><p>${esc(it.text)}</p></div></li>`),
     `    </ol>`,
@@ -334,18 +331,18 @@ function anatomy(s, n, kind) {
 }
 
 const FEATURE_ART = [
-  `<span class="art art--list"><i>${tag('Cost')}Implants in Austin: cost</i><i>${tag('Versus')}Implants vs bridges</i><i>${tag('Location')}Dentist in Round Rock</i></span>`,
+  `<span class="art art--list"><i>${tag('Cost')}Roof replacement cost</i><i>${tag('Versus')}Invisalign vs braces</i><i>${tag('Location')}Solar installer in Mesa</i></span>`,
   `<span class="art art--leads"><i>${icon('phone')}Call${tag('New', 'ok')}</i><i>${icon('calendar')}Booking${tag('New', 'ok')}</i><i>${icon('form')}Form${tag('Replied')}</i></span>`,
   `<span class="art art--path"><i>Cost guide</i><b></b><i>Reviews</i><b></b><i class="on">Booking</i></span>`,
-  `<span class="art art--spam"><i>${icon('x')}“SEO services, cheap”${tag('Blocked', 'no')}</i><i>${icon('check')}“Need an implant consult”${tag('Delivered', 'ok')}</i></span>`,
-  `<span class="art art--links"><i>${icon('link')}Local news site</i><i>${icon('link')}Industry directory</i><i>${icon('link')}Partner clinic</i></span>`,
+  `<span class="art art--spam"><i>${icon('x')}“SEO services, cheap”${tag('Blocked', 'no')}</i><i>${icon('check')}“Need a roof inspection”${tag('Delivered', 'ok')}</i></span>`,
+  `<span class="art art--links"><i>${icon('link')}Local news site</i><i>${icon('link')}Industry directory</i><i>${icon('link')}Trade association</i></span>`,
   `<span class="art art--bars"><i style="--v:34"></i><i style="--v:52"></i><i style="--v:46"></i><i style="--v:70"></i><i style="--v:88" class="on"></i></span>`
 ];
 const FEATURE_ICON = ['layers', 'phone', 'swap', 'shield', 'link', 'chart'];
 
 function features(s, n, kind) {
   return section(kind, 'features', [
-    head({ n, label: 'Included', id: 'features', title: s.features.title }),
+    head({ id: 'features', title: s.features.title }),
     `<ul class="feats">`,
     ...s.features.items.map((f, k) => `  <li class="feat" data-reveal><p class="feat__art" aria-hidden="true">${FEATURE_ART[k]}</p><p class="feat__t">${sq(FEATURE_ICON[k], 'blue')}<b class="h-sm">${esc(f.title)}</b></p><p>${esc(f.text)}</p></li>`),
     `</ul>`

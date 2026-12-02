@@ -99,7 +99,6 @@ function solutionRef(solution, offer, label) {
     `  <div class="wrap">`,
     `    <div class="solref" data-reveal>`,
     `      <div class="solref__main">`,
-    `        <p class="eyebrow">${esc(label)}</p>`,
     `        <h2 class="h-lg" id="solref-title">${esc(solution.name)}</h2>`,
     `        <p class="lead">${esc(solution.card.text)}</p>`,
     `        <ul class="sol__points">`,

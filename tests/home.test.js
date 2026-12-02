@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOLUTIONS, AUDIENCES, CURRENCIES, AGENTS, PEOPLE, allOffers, findOffer, fromPrice, allCurrencies, money } from '../data/solutions.js';
 import { FAQ } from '../data/faq.js';
+import { STATS, CLIENTS } from '../data/clients.js';
 import { render, HOME_TITLE, HOME_DESCRIPTION } from '../scripts/build-site.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,7 +78,6 @@ test('homepage: the concept, three solutions that link to their pages, the team 
     assert.ok(solutions.includes(`data-solution="${s.id}"`), `${s.id} card`);
     for (const point of s.card.points) assert.ok(text(solutions).includes(point), `${s.id}: ${point}`);
   }
-  assert.ok(solutions.includes('Illustrative example'));
   // People + AI agents
   for (const a of AGENTS) assert.ok(visible.includes(a.name) && visible.includes(a.text), a.name);
   for (const p of PEOPLE) assert.ok(visible.includes(p.name) && visible.includes(p.text), p.name);
@@ -86,8 +86,11 @@ test('homepage: the concept, three solutions that link to their pages, the team 
 });
 
 test('homepage shows no prices: not in the page, the JSON-LD or the FAQ', () => {
-  assert.ok(!MONEY.test(visible), `"${(visible.match(MONEY) || [])[0]}"`);
-  assert.ok(!MONEY.test(html.replace(/<svg[\s\S]*?<\/svg>/g, '')), 'no amount anywhere in the source');
+  // The one amount on the homepage is the clients' revenue from data/clients.js, a result and not a price
+  const revenue = STATS.find((s) => s.value.startsWith('$')).value;
+  const noRevenue = (t) => t.split(revenue).join('');
+  assert.ok(!MONEY.test(noRevenue(visible)), `"${(noRevenue(visible).match(MONEY) || [])[0]}"`);
+  assert.ok(!MONEY.test(noRevenue(html.replace(/<svg[\s\S]*?<\/svg>/g, ''))), 'no amount anywhere in the source');
   assert.ok(!/"(price|minPrice|priceCurrency|priceSpecification)":/.test(html), 'JSON-LD carries no price');
   assert.ok(!/class="(curswitch|pricebox|plan__price)/.test(html), 'no price box or currency switch');
   for (const f of FAQ) assert.ok(!MONEY.test(f.q + f.a), f.q);
@@ -135,26 +138,21 @@ test('solution pages: one H1, only the starting price, in all three currencies, 
   }
   const pages = text(pageOf(SOLUTIONS[2]));
   for (const piece of ['100+ pages published', 'Leads dashboard', 'Buyer journey tracking', 'Spam protection', 'Quality backlinks', 'Custom analytics views']) assert.ok(pages.includes(piece), piece);
-  assert.ok(text(pageOf(SOLUTIONS[0])).includes('Illustrative example'), 'the sample day-45 report is labelled');
 });
 
-test('every statistic carries a linked source; made-up numbers say "Illustrative example"', () => {
+test('every outside statistic carries a linked source; our own results and clients come from data/clients.js', () => {
   const stats = html.match(/<div class="cell cell--fact"[\s\S]*?<p class="source">[\s\S]*?<\/p>/g) || [];
   assert.equal(stats.length, 2, 'two statistics, no more');
   for (const s of stats) assert.match(s, /<p class="source">Source: <a href="https:\/\/[^"]+"/);
-  // Every mock-up with invented names or numbers: the hero answer, the solution cards, the approach screens
-  for (const id of ['top', 'solutions', 'approach']) {
-    const section = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
-    assert.ok(section.includes('Illustrative example'), id);
+  // The three results under the first screen and every client logo
+  for (const s of STATS) assert.ok(visible.includes(s.value) && visible.includes(s.label), s.value);
+  for (const c of CLIENTS) {
+    assert.ok(html.includes(`src="/assets/img/clients/${c.file}" alt="${c.name.replace(/&/g, '&amp;')}"`), c.id);
+    assert.ok(fs.existsSync(path.join(root, 'assets/img/clients', c.file)), `${c.file} is in assets/img/clients/`);
   }
-  const sprint = pageOf(SOLUTIONS[0]);
-  const sample = sprint.slice(sprint.indexOf('id="sample-report"'), sprint.indexOf('</section>', sprint.indexOf('id="sample-report"')));
-  assert.equal((sample.match(/Illustrative example/g) || []).length, (sample.match(/data-mock/g) || []).length, 'each sample panel is labelled');
-  assert.ok((sample.match(/data-mock/g) || []).length >= 2);
-  const anatomy = pageOf(SOLUTIONS[2]);
-  assert.ok(anatomy.slice(anatomy.indexOf('id="anatomy"')).includes('Illustrative example'));
+  // No testimonials: there are no client quotes to show
   for (const file of ['index.html', 'sprint/index.html', 'monthly/index.html', 'pages/index.html']) {
-    assert.ok(!/class="case|testimonial|client-logo/i.test(read(file)), `${file}: no case studies, testimonials or logos yet`);
+    assert.ok(!/class="(testimonial|quote)/i.test(read(file)), `${file}: no testimonials`);
   }
 });
 

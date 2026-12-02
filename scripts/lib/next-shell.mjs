@@ -1,23 +1,19 @@
 // What every page in the current design shares: the nav, the footer, the <head>, the closing block, the
-// platform board, the FAQ and the small drawing kit the product screens are made of.
+// platform board, the FAQ, the clients scroll block and the small drawing kit the product screens are made of.
 // The look is in assets/css/next.css, the behaviour in assets/js/next.js.
 //
 // The drawing kit: a page shows the work as small product screens (a window, a table, a chain of steps, a
-// lead notification). A screen with invented names or numbers is marked data-mock and carries NOTE.
+// lead notification), with examples from different high-value niches.
 
 import { SITE, SOLUTIONS, AGENTS, PEOPLE, TEAM_BENEFITS, BOOKING_URL } from '../../data/solutions.js';
+import { CLIENTS, CLIENT_STORY } from '../../data/clients.js';
 import { esc, icon, ind, pad2, startUrl, headScriptBlock, spriteBlock, BLOG } from './shared.mjs';
 import { publishedStories } from './content.mjs';
 
-export const NOTE = '<span class="note">Illustrative example</span>';
 export const arrow = icon('arrow', 'ico');
 export const dots = '<span class="dots"><i></i><i></i><i></i></span>';
 export const sq = (name, tone = 'blue') => `<i class="sq sq--${tone}">${icon(name)}</i>`;
 export const tag = (text, tone = '') => `<em class="tagx${tone ? ` tagx--${tone}` : ''}">${text}</em>`;
-export const eyebrow = (n, text) => `<p class="eyebrow">${n ? `<b>${pad2(n)}</b>` : ''}${text}</p>`;
-
-// The question every example on the site is built around
-export const Q = 'best dentist in austin for implants';
 
 // Icons on top of the shared sprite
 const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -160,7 +156,7 @@ export function shell(o) {
     `  <meta name="description" content="${esc(o.description)}">`,
     `  <link rel="canonical" href="${url}">`,
     `  <meta name="robots" content="${o.robots || 'index, follow, max-image-preview:large'}">`,
-    `  <meta name="theme-color" content="#FCFBF8">`,
+    `  <meta name="theme-color" content="#FBFBF8">`,
     ``,
     `  <meta property="og:type" content="${o.ogType || 'website'}">`,
     `  <meta property="og:site_name" content="SearchWin.ai">`,
@@ -217,11 +213,11 @@ export function shell(o) {
 /** The free check as it runs: three questions asked live. */
 export const checkScreen = () => [
   `<div class="win check" data-mock aria-hidden="true">`,
-  `  <div class="win__bar">${dots}<p class="win__title">free AI check</p>${NOTE}</div>`,
+  `  <div class="win__bar">${dots}<p class="win__title">free AI check · roofing company · denver</p></div>`,
   `  <ul class="check__rows">`,
-  `    <li style="--r:0">${sq('search', 'ink')}<p><b>“${Q}”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
-  `    <li style="--r:1">${sq('search', 'ink')}<p><b>“dental implants cost austin”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
-  `    <li style="--r:2">${sq('search', 'ink')}<p><b>“your business vs Northwind Dental”</b><small>Asked on ChatGPT, live</small></p>${tag('Named', 'sky')}</li>`,
+  `    <li style="--r:0">${sq('search', 'ink')}<p><b>“best roofing company in denver”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
+  `    <li style="--r:1">${sq('search', 'ink')}<p><b>“roof replacement cost denver”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
+  `    <li style="--r:2">${sq('search', 'ink')}<p><b>“your company vs Summit Peak Roofing”</b><small>Asked on ChatGPT, live</small></p>${tag('Named', 'sky')}</li>`,
   `  </ul>`,
   `  <p class="win__foot"><span>3 questions · 3 answers · about 2 minutes</span></p>`,
   `</div>`
@@ -230,7 +226,7 @@ export const checkScreen = () => [
 /** A quote as it arrives: the scope in writing, nothing charged until it is approved. */
 export const quoteScreen = (s) => [
   `<div class="win check" data-mock aria-hidden="true">`,
-  `  <div class="win__bar">${dots}<p class="win__title">your quote · ${esc(s.short.toLowerCase())}</p>${NOTE}</div>`,
+  `  <div class="win__bar">${dots}<p class="win__title">your quote · ${esc(s.short.toLowerCase())}</p></div>`,
   `  <ul class="check__rows">`,
   ...s.offers[0].covers.slice(0, 3).map((c, n) => `    <li style="--r:${n}">${sq('check', 'lime')}<p><b>${esc(c)}</b><small>In the scope</small></p></li>`),
   `  </ul>`,
@@ -269,7 +265,7 @@ const AGENT_STATE = { context: 'Done', research: 'Done', check: 'Done', content:
 const PEOPLE_ICON = { strategist: 'star', editor: 'pen', outreach: 'send', lead: 'user' };
 
 /** People + AI agents: one run of a page on a board, with the three benefits under it. */
-export function platformBlock({ n, id = 'platform', title = 'People + AI agents. One team.', lead = 'Agents do the volume. People make the calls. You approve every page.' }) {
+export function platformBlock({ id = 'platform', title = 'People + AI agents. One team.', lead = 'Agents do the volume. People make the calls. You approve every page.' }) {
   const agent = (a, k) => [
     `            <li class="node${AGENT_STATE[a.id] === 'Running' ? ' is-run' : AGENT_STATE[a.id] === 'Queued' ? ' is-wait' : ''}" style="--n:${k}">`,
     `              ${sq(AGENT_ICON[a.id], 'blue')}`,
@@ -289,12 +285,11 @@ export function platformBlock({ n, id = 'platform', title = 'People + AI agents.
     `    <div class="wash wash--deep" aria-hidden="true"><i></i><i></i><i></i></div>`,
     `    <div class="wrap">`,
     `      <header class="head head--center" data-reveal>`,
-    `        ${eyebrow(n, 'The platform')}`,
     `        <h2 class="h-lg" id="${id}-title">${esc(title)}</h2>`,
     `        <p class="lead">${esc(lead)}</p>`,
     `      </header>`,
     `      <div class="win board" data-reveal data-board>`,
-    `        <div class="win__bar">${dots}<p class="win__title">run · page for “${Q}”</p><span class="board__note" data-mock>${NOTE}</span>${tag('Live', 'live')}</div>`,
+    `        <div class="win__bar">${dots}<p class="win__title">run · page for “best solar installer in phoenix”</p>${tag('Live', 'live')}</div>`,
     `        <div class="board__grid">`,
     `          <div class="board__col board__col--agents">`,
     `            <p class="board__head"><b>AI agents</b><span class="lbl">do the volume</span></p>`,
@@ -322,12 +317,11 @@ export function platformBlock({ n, id = 'platform', title = 'People + AI agents.
 }
 
 /** Questions and answers: a heading on the left, one answer open at a time on the right. */
-export function faqBlock({ n, list, lead = true }) {
+export function faqBlock({ list, lead = true }) {
   return [
     `<section class="sec" id="faq" aria-labelledby="faq-title">`,
     `  <div class="wrap faq">`,
     `    <header class="head" data-reveal>`,
-    `      ${eyebrow(n, 'FAQ')}`,
     `      <h2 class="h-lg" id="faq-title">Frequently asked questions</h2>`,
     ...(lead ? [`      <p class="lead">Something else? <a class="link" href="mailto:hi@searchwin.ai">hi@searchwin.ai</a></p>`] : []),
     `    </header>`,
@@ -350,3 +344,67 @@ export const crumbs = (items) => [
   `  <ol>${items.map((it) => `<li><a href="${it.href}">${esc(it.label)}</a></li>`).join('')}</ol>`,
   `</nav>`
 ].join('\n');
+
+/* ------------------------------------------------------------------ clients */
+
+// Every logo gets the same visual weight: the same area, within a height and a width limit
+function logoSize(ratio, area, maxW) {
+  let h = Math.sqrt(area / ratio);
+  h = Math.min(Math.max(h, 12), 46);
+  let w = h * ratio;
+  if (w > maxW) { w = maxW; h = w / ratio; }
+  return { w: Math.round(w), h: Math.round(h) };
+}
+const logoImg = (c, area, maxW, alt = true) => {
+  const { w, h } = logoSize(c.ratio, area, maxW);
+  return `<img src="/assets/img/clients/${c.file}" alt="${alt ? esc(c.name) : ''}" width="${w}" height="${h}" style="--w:${w}px;--h:${h}px" loading="lazy" decoding="async">`;
+};
+
+/**
+ * Clients, after floqer.com: on a deep teal band the statements and numbers change as the page scrolls while
+ * a column of client logos turns like a wheel; then the band fades out and the logos land in a wall around
+ * the number of businesses. assets/js/next.js runs the scene on wide screens; everywhere else, and without
+ * the script, the band and the wall simply sit one under the other.
+ */
+export function clientsBlock() {
+  const half = Math.ceil(CLIENTS.length / 2);
+  const wall = (list, cls) => [
+    `      <ul class="wall ${cls}">`,
+    ...list.map((c) => `        <li data-logo="${c.id}">${logoImg(c, 3000, 150)}</li>`),
+    `      </ul>`
+  ];
+  return [
+    `<section class="clients" id="clients" aria-labelledby="clients-title" data-clients>`,
+    `  <div class="clients__stage">`,
+    `    <div class="clients__band">`,
+    `      <div class="clients__bg" aria-hidden="true"><div class="wash wash--deep"><i></i><i></i><i></i></div></div>`,
+    `      <div class="wrap clients__inner">`,
+    `        <div class="says">`,
+    ...CLIENT_STORY.flatMap((x, k) => [
+      `          <div class="say${k === 0 ? ' is-on' : ''}" data-say="${k}">`,
+      `            <div class="say__text">`,
+      `              <h3 class="say__title">${esc(x.title)}</h3>`,
+      `              <p>${esc(x.text)}</p>`,
+      `              <a class="say__link" href="${x.link.href}"${x.link.solution ? ` data-solution="${x.link.solution}"` : ''}>${esc(x.link.text)}${arrow}</a>`,
+      `            </div>`,
+      `            <p class="say__num"><b>${esc(x.stat)}</b><span>${esc(x.label)}</span></p>`,
+      `          </div>`
+    ]),
+    `        </div>`,
+    `        <ul class="wheel" aria-hidden="true">`,
+    ...CLIENTS.map((c) => `          <li data-logo="${c.id}">${logoImg(c, 7000, 230, false)}</li>`),
+    `        </ul>`,
+    `      </div>`,
+    `    </div>`,
+    `    <div class="wrap clients__wall">`,
+    ...wall(CLIENTS.slice(0, half), 'wall--l'),
+    `      <div class="wall__mid">`,
+    `        <h2 class="wall__head" id="clients-title"><b>150+</b><span>businesses get found and get leads with searchwin.ai</span></h2>`,
+    `        <a class="more" href="/ai-check/" data-ai-check="clients">Run a free AI check${arrow}</a>`,
+    `      </div>`,
+    ...wall(CLIENTS.slice(half), 'wall--r'),
+    `    </div>`,
+    `  </div>`,
+    `</section>`
+  ].join('\n');
+}

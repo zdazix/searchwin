@@ -1,20 +1,20 @@
 // The homepage (index.html), written whole from the same data as the rest of the site (data/solutions.js,
-// data/faq.js, the latest Insight), so the two never disagree. The shared pieces (nav, footer, <head>, the
-// platform board, the FAQ, the closing block and the drawing kit) are in next-shell.mjs.
+// data/faq.js, data/clients.js), so the two never disagree. The shared pieces (nav, footer, <head>, the
+// platform board, the FAQ, the closing block, the clients scene and the drawing kit) are in next-shell.mjs.
 //
-// How it is drawn: large gradient panels, big type and rounded cards hold the page together; inside them
-// every block shows the work itself as a small product screen. Every such screen is marked data-mock and
-// says "Illustrative example". The homepage shows no prices.
+// How it is drawn: large aqua panels, big type and rounded cards hold the page together; inside them every
+// block shows the work itself as a small product screen, with examples from different high-value niches
+// (law, solar, roofing, HVAC, dental, B2B software). The homepage shows no prices.
 
 import { SITE, SOLUTIONS, AUDIENCES } from '../../data/solutions.js';
 import { FAQ } from '../../data/faq.js';
+import { STATS } from '../../data/clients.js';
 import { esc, icon, ind, pad2, ld, ORG, WEBSITE, faqSchema } from './shared.mjs';
-import { publishedInsights } from './content.mjs';
-import { NOTE, arrow, dots, sq, tag, eyebrow, Q, shell, finalCta, platformBlock, faqBlock } from './next-shell.mjs';
+import { arrow, dots, sq, tag, shell, finalCta, platformBlock, faqBlock, clientsBlock } from './next-shell.mjs';
 
 export const HOME_FILE = 'index.html';
 export const HOME_TITLE = 'Organic Lead Generation for the AI Search Era | searchwin.ai';
-export const HOME_DESCRIPTION = 'A human + AI agents platform that gets your business found on high-intent questions in ChatGPT, Gemini and Google, and turns those visits into calls, forms and bookings.';
+export const HOME_DESCRIPTION = 'A human + AI agents platform that gets your business found on high-intent questions in ChatGPT, Gemini and Google, and turns those visits into calls, forms, bookings and sales.';
 
 const sol = (id) => SOLUTIONS.find((s) => s.id === id);
 const ENGINES = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['google', 'Google AI Overviews'], ['perplexity', 'Perplexity'], ['claude', 'Claude'], ['copilot', 'Copilot'], ['grok', 'Grok'], ['metaai', 'Meta AI']];
@@ -23,7 +23,6 @@ const ENGINES = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['google', 'Google
 
 // The headline reads as plain text for a screen reader; the three small pictures between its words are decoration.
 function hero() {
-  const latest = publishedInsights()[0];
   let i = 0;
   const w = (word) => `<span class="w" style="--i:${i++}">${word}</span>`;
   const slot = (name, inner) => `<span class="slot slot--${name}" style="--i:${i++}" aria-hidden="true">${inner}</span>`;
@@ -36,18 +35,19 @@ function hero() {
     `<span class="mini-page"><i></i><i></i><i></i><b></b></span>`,
     icon('cursor', 'mini-cursor')
   ].join('');
+  // What came in, and from where: a sale first, then the enquiries that lead to one
   const lead = [
-    `<span class="mini-lead__top"><span class="cyc cyc--word"><span>Booking</span><span>Call</span><span>Form</span></span><em>+1</em></span>`,
-    `<span class="mini-lead__via"><span class="cyc cyc--glyph">${['openai', 'gemini', 'google'].map((g) => icon(g)).join('')}</span><span class="cyc cyc--word"><span>ChatGPT</span><span>Gemini</span><span>Google</span></span></span>`
+    `<span class="mini-lead__top"><span class="cyc cyc--4 cyc--word"><span>Sale</span><span>Call</span><span>Booking</span><span>Form</span></span><em>+1</em></span>`,
+    `<span class="mini-lead__via"><span class="cyc cyc--4 cyc--glyph">${['openai', 'gemini', 'google', 'perplexity'].map((g) => icon(g)).join('')}</span><span class="cyc cyc--4 cyc--word"><span>ChatGPT</span><span>Gemini</span><span>Google</span><span>Perplexity</span></span></span>`
   ].join('');
 
   const title = [
     w('Get'), w('found'), slot('answer', answer), w('in'), w('AI'), w('search.'),
     `<br class="br-d">`,
-    w('Turn'), w('it'), slot('page', pageClick), w('into'), slot('lead', lead), w('leads.')
+    w('Turn'), w('it'), slot('page', pageClick), w('into'), slot('lead', lead), w('sales.')
   ].join(' ');
 
-  // The answer: three names and a reason for each. On day 45 your business is one of them.
+  // The answer: three names and a reason for each. On day 45 your firm is one of them.
   const row = (cls, p0, p45, name, why, extra = '') =>
     `                <li${cls ? ` class="${cls}"` : ''} style="--p0:${p0};--p45:${p45}"><b>${name}</b><span>${why}</span>${extra}</li>`;
   const step = (n, ico, title, d0, d45, st0, st45) => [
@@ -63,59 +63,60 @@ function hero() {
     `  <div class="hero__panel">`,
     `    <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>`,
     `    <div class="wrap hero__top">`,
-    ...(latest ? [`      <a class="pill" href="${latest.url}"><span class="pill__tag">New</span><span class="pill__text">${esc(latest.title)}</span>${arrow}</a>`] : []),
     `      <h1 class="hero__title" id="hero-title">${title}</h1>`,
-    `      <p class="hero__lead">Organic lead generation for the AI search era, run by people and AI agents.</p>`,
+    `      <p class="hero__lead">Organic lead generation for the AI search era, run by Humans and AI agents.</p>`,
     `      <div class="hero__ctas">`,
-    `        <a class="btn btn--lg btn--white" href="/ai-check/" data-ai-check="hero">${icon('search', 'ico')}Run a free AI check</a>`,
+    `        <a class="btn btn--lg" href="/ai-check/" data-ai-check="hero">${icon('search', 'ico')}Run a free AI check</a>`,
     `        <a class="btn btn--lg btn--glass" href="#solutions">See the solutions</a>`,
     `      </div>`,
+    `      <ul class="stats" aria-label="Results so far">`,
+    ...STATS.map((s) => `        <li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`),
+    `      </ul>`,
     `      <p class="hero__micro"><span><b>Free, 2 minutes.</b> No email needed.</span> <span>For AI agents: <button class="copy" type="button" data-copy="https://searchwin.ai/llms.txt" aria-label="Read searchwin.ai/llms.txt: copy the address"><span data-copy-label>Read searchwin.ai/llms.txt</span>${icon('copy')}</button></span></p>`,
     `    </div>`,
     ``,
     `    <!-- The same question on day 0 and on day 45, and what the answer led to -->`,
     `    <div class="wrap hero__demo">`,
-    `      <figure class="win console" data-answer data-day="0" data-mock>`,
+    `      <figure class="win console" data-answer data-day="0">`,
     `        <div class="win__bar">`,
     `          ${dots}`,
-    `          <p class="win__title">answer check</p>`,
-    `          ${NOTE}`,
+    `          <p class="win__title">answer check · personal injury law · austin</p>`,
     `          <span class="seg" role="group" aria-label="Show the AI answer on"><button type="button" data-answer-day="0">Day 0</button><button type="button" data-answer-day="45">Day 45</button></span>`,
     `        </div>`,
     `        <div class="console__grid" aria-hidden="true">`,
     `          <div class="chat">`,
-    `            <p class="chat__q">Who’s the best dentist in Austin for implants?</p>`,
+    `            <p class="chat__q">Who’s the best personal injury lawyer in Austin?</p>`,
     `            <div class="chat__a">`,
     `              <p class="chat__who">${icon('openai')}<b>ChatGPT</b><span class="lbl">answers</span></p>`,
-    `              <p class="chat__lead">For implants in Austin, three clinics stand out:</p>`,
+    `              <p class="chat__lead">For personal injury cases in Austin, three firms stand out:</p>`,
     `              <div class="rank">`,
     `                <ol class="rank__nums"><li>1</li><li>2</li><li>3</li><li>–</li></ol>`,
     `                <ul class="rank__rows">`,
-    row('', 0, 0, 'Northwind Dental', 'Implant-only practice, long track record'),
-    row('', 1, 2, 'Globex Dental Studio', 'Sedation options, weekend hours'),
-    row('rank__out45', 2, 3, 'Initech Dental', 'Financing plans, two locations', tag('Not mentioned', 'no')),
-    row('rank__you', 3, 1, 'Your business', 'Clear cost guide, strong reviews', tag('Not mentioned', 'no st--out') + tag('Recommended', 'ok st--in')),
+    row('', 0, 0, 'Northgate Injury Law', 'Trial-focused, 20+ years in Travis County'),
+    row('', 1, 2, 'Reyes &amp; Park Law', 'Free consultation, Spanish spoken'),
+    row('rank__out45', 2, 3, 'Barton Legal Group', 'No fee unless you win', tag('Not mentioned', 'no')),
+    row('rank__you', 3, 1, 'Your firm', 'Clear case guide, strong reviews', tag('Not mentioned', 'no st--out') + tag('Recommended', 'ok st--in')),
     `                </ul>`,
     `              </div>`,
-    `              <p class="chat__src"><span class="lbl">Sources</span><i>northwinddental.com</i><i class="src-you">yourbusiness.com/implants-austin</i><i class="src-out">initechdental.com</i><i>Google reviews</i></p>`,
+    `              <p class="chat__src"><span class="lbl">Sources</span><i>northgatelaw.com</i><i class="src-you">yourfirm.com/personal-injury-austin</i><i class="src-out">bartonlegal.com</i><i>Google reviews</i></p>`,
     `            </div>`,
     `          </div>`,
     `          <div class="trail">`,
     `            <p class="lbl">What this answer led to</p>`,
-    ...step(0, 'eye', 'Named in the answer', 'Three other clinics', 'Second of three', tag('No', 'no'), tag('Yes', 'ok')),
+    ...step(0, 'eye', 'Named in the answer', 'Three other firms', 'Second of three', tag('No', 'no'), tag('Yes', 'ok')),
     `            <i class="link-v" style="--n:0"></i>`,
-    ...step(1, 'cursor', 'Visit to your page', 'No page on this question', '/implants-austin', tag('0', 'no'), tag('via ChatGPT', 'blue')),
+    ...step(1, 'cursor', 'Visit to your page', 'No page on this question', '/personal-injury-austin', tag('0', 'no'), tag('via ChatGPT', 'blue')),
     `            <i class="link-v" style="--n:1"></i>`,
-    ...step(2, 'calendar', 'Enquiry', 'None yet', 'New booking request', tag('0', 'no'), tag('+1', 'ok')),
+    ...step(2, 'calendar', 'Case enquiry', 'None yet', 'Free consultation booked', tag('0', 'no'), tag('+1', 'ok')),
     `          </div>`,
     `        </div>`,
     `        <div class="ruler" aria-hidden="true"><span>Day 0</span><i class="ruler__track"><b></b></i><span>Day 45</span></div>`,
-    `        <figcaption class="sr-only">Illustrative example. Day 0: asked for the best dentist in Austin for implants, ChatGPT names three other clinics and not your business, so there is no visit and no enquiry. Day 45: it names your business second and recommends it, a visitor opens your implants page from ChatGPT, and a booking request arrives.</figcaption>`,
+    `        <figcaption class="sr-only">Day 0: asked for the best personal injury lawyer in Austin, ChatGPT names three other firms and not yours, so there is no visit and no enquiry. Day 45: it names your firm second and recommends it, a visitor opens your personal injury page from ChatGPT, and a free consultation is booked.</figcaption>`,
     `      </figure>`,
     `    </div>`,
     `  </div>`,
     ``,
-    `  <div class="wrap strip" data-reveal>`,
+    `  <div class="strip" data-reveal>`,
     `    <p class="strip__label">Where your buyers ask who to choose</p>`,
     `    <div class="strip__run">`,
     `      <ul>`,
@@ -138,7 +139,6 @@ function problem() {
     `<section class="sec" id="problem" aria-labelledby="problem-title">`,
     `  <div class="wrap">`,
     `    <header class="head head--center head--wide" data-reveal>`,
-    `      ${eyebrow(1, 'The shift')}`,
     `      <h2 class="h-xl" id="problem-title">Buyers ask AI who to choose.<br class="br-d"> AI names three.</h2>`,
     `      <p class="lead">Not ten links to compare. A short list and a reason for each. The rest are never considered.</p>`,
     `    </header>`,
@@ -146,24 +146,24 @@ function problem() {
     `      <figure class="cell cell--old" data-reveal aria-hidden="true">`,
     `        <p class="cell__cap"><span class="lbl">Before</span><b>Ten links to compare</b></p>`,
     `        <div class="serp">`,
-    `          <p class="serp__q">${icon('search')}<span>${Q}</span></p>`,
+    `          <p class="serp__q">${icon('search')}<span>best roofing company in denver</span></p>`,
     `          <ul>${hit()}${hit()}${hit()}${hit()}${hit()}${hit('is-cut')}</ul>`,
     `        </div>`,
     `        <p class="cell__foot"><span class="lbl">The buyer opens five tabs and compares</span></p>`,
     `      </figure>`,
-    `      <figure class="cell cell--new" data-reveal data-mock aria-hidden="true">`,
+    `      <figure class="cell cell--new" data-reveal aria-hidden="true">`,
     `        <p class="cell__cap"><span class="lbl">Now</span><b>One answer, three names</b></p>`,
     `        <div class="aio">`,
     `          <p class="aio__head">${icon('gemini')}<b>AI answer</b><span class="lbl">top of the page</span></p>`,
     `          <ol>`,
-    `            <li><b>Northwind Dental</b><span>Implant-only practice, long track record</span></li>`,
-    `            <li><b>Globex Dental Studio</b><span>Sedation options, weekend hours</span></li>`,
-    `            <li><b>Initech Dental</b><span>Financing plans, two locations</span></li>`,
+    `            <li><b>Summit Peak Roofing</b><span>Storm-damage specialists, 25-year warranty</span></li>`,
+    `            <li><b>Front Range Roof Co.</b><span>Handles the insurance claim for you</span></li>`,
+    `            <li><b>Mile High Exteriors</b><span>Free inspection within the week</span></li>`,
     `          </ol>`,
     `          <p class="aio__src"><span class="lbl">Read from</span><i>3 websites</i><i>2 review sites</i><i>1 directory</i></p>`,
     `        </div>`,
     `        <ul class="serp__under">${hit()}${hit('is-cut')}</ul>`,
-    `        <p class="cell__foot"><span class="lbl">The buyer calls one of the three</span>${NOTE}</p>`,
+    `        <p class="cell__foot"><span class="lbl">The buyer calls one of the three</span></p>`,
     `      </figure>`,
     `      <div class="cell cell--fact" data-reveal>`,
     `        <p class="fact__num">2B+</p>`,
@@ -195,19 +195,19 @@ const APPROACH = [
     points: ['Ranked by buying intent, not by search volume', 'Checked against what AI answers today'],
     tone: 'sky',
     shot: [
-      `<div class="win" data-mock>`,
-      `  <div class="win__bar">${dots}<p class="win__title">buyer questions · implants · austin</p>${tag('Research agent', 'run')}</div>`,
+      `<div class="win">`,
+      `  <div class="win__bar">${dots}<p class="win__title">buyer questions · by industry</p>${tag('Research agent', 'run')}</div>`,
       `  <div class="dtable dtable--q">`,
       `    <p class="dtable__head"><span>Question</span><span>Intent</span><span>AI names you</span><span>Plan</span></p>`,
       `    <ul>`,
-      `      <li style="--r:0"><span>${Q}</span>${tag('Ready to buy', 'ok')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
-      `      <li style="--r:1"><span>dental implants cost austin</span>${tag('Ready to buy', 'ok')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
-      `      <li style="--r:2"><span>implants vs bridges</span>${tag('Comparing', 'sky')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
-      `      <li style="--r:3"><span>all-on-4 dentist near me</span>${tag('Ready to buy', 'ok')}<i class="yn yn--yes">Yes</i>${tag('Refresh')}</li>`,
-      `      <li class="is-skip" style="--r:4"><span>what is a dental implant</span>${tag('Just reading')}<i class="yn">–</i>${tag('Skip', 'no')}</li>`,
+      `      <li style="--r:0"><span>best personal injury lawyer austin</span>${tag('Ready to buy', 'ok')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
+      `      <li style="--r:1"><span>solar panels cost per kw phoenix</span>${tag('Ready to buy', 'ok')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
+      `      <li style="--r:2"><span>invisalign vs braces cost</span>${tag('Comparing', 'sky')}<i class="yn">No</i>${tag('New page', 'blue')}</li>`,
+      `      <li style="--r:3"><span>hvac replacement near me</span>${tag('Ready to buy', 'ok')}<i class="yn yn--yes">Yes</i>${tag('Refresh')}</li>`,
+      `      <li class="is-skip" style="--r:4"><span>what is a fiduciary advisor</span>${tag('Just reading')}<i class="yn">–</i>${tag('Skip', 'no')}</li>`,
       `    </ul>`,
       `  </div>`,
-      `  <p class="win__foot"><span>4 of 5 go into the plan</span>${NOTE}</p>`,
+      `  <p class="win__foot"><span>4 of 5 go into the plan</span></p>`,
       `</div>`
     ]
   },
@@ -217,16 +217,16 @@ const APPROACH = [
     points: ['Drafted by an agent from your fact base', 'Edited by a person, approved by you'],
     tone: 'dusk',
     shot: [
-      `<div class="win" data-mock>`,
-      `  <div class="win__bar">${dots}<p class="win__url">${icon('lock')}yourbusiness.com/implants-austin</p>${tag('Live', 'live')}</div>`,
+      `<div class="win">`,
+      `  <div class="win__bar">${dots}<p class="win__url">${icon('lock')}yourbusiness.com/solar-installation-phoenix</p>${tag('Live', 'live')}</div>`,
       `  <div class="anat">`,
-      `    <div class="anat__row" style="--r:0"><p class="anat__h">Dental implants in Austin: cost and options</p></div>`,
-      `    <div class="anat__row anat__row--hl" style="--r:1"><p class="anat__p">Most patients choose between a single implant, a bridge and All-on-4. Here is what each one involves in Austin, and who it suits.</p><em class="callout"><b>1</b>Answer first</em></div>`,
-      `    <div class="anat__row" style="--r:2"><p class="anat__proof"><i>${icon('star')}214 reviews</i><i>Price range</i><i>Before and after</i></p><em class="callout"><b>2</b>Proof next to it</em></div>`,
-      `    <div class="anat__row" style="--r:3"><p class="anat__cta"><span class="fbtn">Book a consultation</span><span class="flink">${icon('phone')}Call</span></p><em class="callout"><b>3</b>One next step</em></div>`,
+      `    <div class="anat__row" style="--r:0"><p class="anat__h">Solar panels in Phoenix: cost and payback</p></div>`,
+      `    <div class="anat__row anat__row--hl" style="--r:1"><p class="anat__p">Most Phoenix homes need a 6 to 10 kW system. Here is what it costs after the federal tax credit, and how many years it takes to pay back.</p><em class="callout"><b>1</b>Answer first</em></div>`,
+      `    <div class="anat__row" style="--r:2"><p class="anat__proof"><i>${icon('star')}380 reviews</i><i>NABCEP certified</i><i>25-year warranty</i></p><em class="callout"><b>2</b>Proof next to it</em></div>`,
+      `    <div class="anat__row" style="--r:3"><p class="anat__cta"><span class="fbtn">Get a free quote</span><span class="flink">${icon('phone')}Call</span></p><em class="callout"><b>3</b>One next step</em></div>`,
       `  </div>`,
       `  <p class="chain" style="--r:4"><span>${sq('pen', 'blue')}Agent drafted</span><i class="link-h"></i><span>${sq('user', 'lav')}Editor checked</span><i class="link-h"></i><span>${sq('check', 'lime')}You approved</span></p>`,
-      `  <p class="win__foot"><span>Quotable by AI, clear for a buyer</span>${NOTE}</p>`,
+      `  <p class="win__foot"><span>Quotable by AI, clear for a buyer</span></p>`,
       `</div>`
     ]
   },
@@ -236,21 +236,21 @@ const APPROACH = [
     points: ['Click-to-call, a short form or a booking, in view on a phone', 'You see the page and the question behind each lead'],
     tone: 'mint',
     shot: [
-      `<div class="stack" data-mock>`,
-      `  <div class="toast" style="--r:0">${sq('phone', 'teal')}<p><b>Call · 2 min 14 s</b><small>/emergency-dentist-round-rock · via Google AI</small></p>${tag('+1', 'ok')}</div>`,
+      `<div class="stack">`,
+      `  <div class="toast" style="--r:0">${sq('phone', 'teal')}<p><b>Call · 3 min 02 s</b><small>/hvac-replacement-denver · via Google AI</small></p>${tag('+1', 'ok')}</div>`,
       `  <div class="win msg" style="--r:1">`,
       `    <p class="msg__head"><span class="msg__ava">s</span><b>searchwin</b><em class="app">App</em><small>10:32</small></p>`,
-      `    <p class="msg__title">${icon('calendar')}New booking request</p>`,
+      `    <p class="msg__title">${icon('calendar')}New consultation request</p>`,
       `    <dl class="kv">`,
-      `      <dt>Page</dt><dd class="mono">/implants-austin</dd>`,
+      `      <dt>Page</dt><dd class="mono">/dental-implants-cost</dd>`,
       `      <dt>Source</dt><dd>${icon('openai')}ChatGPT</dd>`,
-      `      <dt>Asked</dt><dd>“${Q}”</dd>`,
+      `      <dt>Asked</dt><dd>“how much do dental implants cost in austin”</dd>`,
       `      <dt>Read before</dt><dd>Cost guide<i>→</i>Reviews<i>→</i>Booking</dd>`,
       `    </dl>`,
-      `    <p class="msg__foot">${tag(`${icon('check')}Tracked to its page`, 'ok')}${NOTE}</p>`,
+      `    <p class="msg__foot">${tag(`${icon('check')}Tracked to its page`, 'ok')}</p>`,
       `  </div>`,
       `  <div class="win tally" style="--r:2">`,
-      `    <p class="tally__head"><span class="lbl">/implants-austin · this month</span><b>17 enquiries</b></p>`,
+      `    <p class="tally__head"><span class="lbl">/roof-replacement-denver · this month</span><b>17 enquiries</b></p>`,
       `    <ul class="conv">`,
       `      <li>${icon('phone')}<span>Calls</span><i style="--v:6"></i><b>6</b></li>`,
       `      <li>${icon('form')}<span>Forms</span><i style="--v:4"></i><b>4</b></li>`,
@@ -266,21 +266,21 @@ const APPROACH = [
     points: ['Every answer saved as it was given', 'Leads counted by page, calls and forms included'],
     tone: 'peach',
     shot: [
-      `<div class="win" data-mock>`,
+      `<div class="win">`,
       `  <div class="win__bar">${dots}<p class="win__title">re-check · 5 questions × 3 engines</p>${tag('Answer-check agent', 'run')}</div>`,
       `  <div class="matrix">`,
       `    <p class="matrix__head"><span></span><span class="lbl">Day 0</span><span class="lbl">Day 45</span></p>`,
       `    <p class="matrix__eng"><span class="lbl">Question</span><span>${icon('openai')}${icon('gemini')}${icon('google')}</span><span>${icon('openai')}${icon('gemini')}${icon('google')}</span></p>`,
       `    <ul>`,
-      `      <li style="--r:0"><span>${Q}</span>${engineCells('---')}${engineCells('rnn')}</li>`,
-      `      <li style="--r:1"><span>dental implants cost austin</span>${engineCells('---')}${engineCells('nr-')}</li>`,
-      `      <li style="--r:2"><span>implants vs bridges</span>${engineCells('-n-')}${engineCells('nnn')}</li>`,
-      `      <li style="--r:3"><span>all-on-4 dentist near me</span>${engineCells('n--')}${engineCells('rn-')}</li>`,
-      `      <li style="--r:4"><span>emergency dentist round rock</span>${engineCells('---')}${engineCells('-n-')}</li>`,
+      `      <li style="--r:0"><span>best personal injury lawyer austin</span>${engineCells('---')}${engineCells('rnn')}</li>`,
+      `      <li style="--r:1"><span>best solar installer phoenix</span>${engineCells('---')}${engineCells('nr-')}</li>`,
+      `      <li style="--r:2"><span>invisalign cost chicago</span>${engineCells('-n-')}${engineCells('nnn')}</li>`,
+      `      <li style="--r:3"><span>best crm for a 20-person team</span>${engineCells('n--')}${engineCells('rn-')}</li>`,
+      `      <li style="--r:4"><span>emergency hvac repair denver</span>${engineCells('---')}${engineCells('-n-')}</li>`,
       `    </ul>`,
       `    <p class="matrix__key"><span><i></i>Not mentioned</span><span><i class="on"></i>Named</span><span><i class="on rec"></i>Recommended first</span></p>`,
       `  </div>`,
-      `  <p class="win__foot"><span>Named in <b>2</b> of 15 answers, then <b>11</b> of 15</span>${NOTE}</p>`,
+      `  <p class="win__foot"><span>Named in <b>2</b> of 15 answers, then <b>11</b> of 15</span></p>`,
       `</div>`
     ]
   }
@@ -292,7 +292,6 @@ function approach() {
     `  <div class="wrap split" data-tabs>`,
     `    <div class="split__text">`,
     `      <header class="head" data-reveal>`,
-    `        ${eyebrow(2, 'The approach')}`,
     `        <h2 class="h-lg" id="approach-title">Built for leads, not traffic</h2>`,
     `        <p class="lead">We put you on that short list. Then we turn the visit into a lead.</p>`,
     `      </header>`,
@@ -325,19 +324,19 @@ function approach() {
 const SOLUTION_VIZ = {
   sprint: [
     `<div class="vcard">`,
-    `  <p class="vcard__bar"><span class="lbl">Day-45 report</span>${NOTE}</p>`,
+    `  <p class="vcard__bar"><span class="lbl">Day-45 report · law firm</span></p>`,
     `  <ul class="ba">`,
-    `    <li><span>${Q}</span>${tag('Recommended', 'ok')}</li>`,
-    `    <li><span>dental implants cost austin</span>${tag('Recommended', 'ok')}</li>`,
-    `    <li><span>implants vs bridges</span>${tag('Named', 'sky')}</li>`,
-    `    <li class="is-wait"><span>emergency dentist round rock</span>${tag('Not yet', 'no')}</li>`,
+    `    <li><span>best personal injury lawyer austin</span>${tag('Recommended', 'ok')}</li>`,
+    `    <li><span>car accident lawyer austin</span>${tag('Recommended', 'ok')}</li>`,
+    `    <li><span>injury lawyer free consultation</span>${tag('Named', 'sky')}</li>`,
+    `    <li class="is-wait"><span>truck accident attorney austin</span>${tag('Not yet', 'no')}</li>`,
     `  </ul>`,
     `  <p class="mini-ruler"><span>Day 0</span><i><b></b></i><span>Day 45</span></p>`,
     `</div>`
   ],
   monthly: [
     `<div class="vcard">`,
-    `  <p class="vcard__bar"><span class="lbl">This month</span>${NOTE}</p>`,
+    `  <p class="vcard__bar"><span class="lbl">This month · HVAC company</span></p>`,
     `  <ol class="loop">${sol('monthly').model.steps.map((s) => `<li>${esc(s.name)}</li>`).join('')}</ol>`,
     `  <ul class="log">`,
     `    <li>${icon('check')}<span>Questions re-checked</span><small>Week 1</small></li>`,
@@ -348,12 +347,12 @@ const SOLUTION_VIZ = {
   ],
   pages: [
     `<div class="vcard">`,
-    `  <p class="vcard__bar"><span class="lbl">yourbusiness.com/guides/</span>${NOTE}</p>`,
+    `  <p class="vcard__bar"><span class="lbl">yoursolar.com/guides/</span></p>`,
     `  <ul class="hub">`,
-    `    <li>${tag('Cost')}<span>Dental implants in Austin: cost and options</span><b>7</b></li>`,
-    `    <li>${tag('Location')}<span>Emergency dentist in Round Rock</span><b>5</b></li>`,
-    `    <li>${tag('Versus')}<span>Implants vs bridges: which one fits you</span><b>4</b></li>`,
-    `    <li>${tag('Service')}<span>Teeth whitening for sensitive teeth</span><b>2</b></li>`,
+    `    <li>${tag('Cost')}<span>Solar panels in Phoenix: cost and payback</span><b>7</b></li>`,
+    `    <li>${tag('Location')}<span>Solar installer in Scottsdale</span><b>5</b></li>`,
+    `    <li>${tag('Versus')}<span>Solar lease vs buy: which one pays more</span><b>4</b></li>`,
+    `    <li>${tag('Service')}<span>Battery storage for solar homes</span><b>2</b></li>`,
     `  </ul>`,
     `  <p class="vcard__foot"><span>112 pages live</span><span>Enquiries this month</span></p>`,
     `</div>`
@@ -374,7 +373,7 @@ function solutions() {
     `          <ul class="sol__points">${s.card.points.map((p, k) => `<li>${sq(POINT_ICON[s.id][k], SOLUTION_TONE[s.id])}${esc(p)}</li>`).join('')}</ul>`,
     `          <span class="more">${esc(s.card.cta)}${arrow}</span>`,
     `        </div>`,
-    `        <div class="viz" data-mock aria-hidden="true">`,
+    `        <div class="viz" aria-hidden="true">`,
     ind(SOLUTION_VIZ[s.id].join('\n'), 10),
     `        </div>`,
     `      </a>`
@@ -384,7 +383,6 @@ function solutions() {
     `  <div class="block">`,
     `    <div class="wrap">`,
     `      <header class="head head--center" data-reveal>`,
-    `        ${eyebrow(3, 'Solutions')}`,
     `        <h2 class="h-lg" id="solutions-title">Three solutions. One goal: leads.</h2>`,
     `        <p class="lead">Two for your website and the outside sources AI reads. One for a hub of new pages.</p>`,
     `      </header>`,
@@ -434,7 +432,6 @@ function how() {
     `<section class="sec" id="how" aria-labelledby="how-title">`,
     `  <div class="wrap">`,
     `    <header class="head head--center" data-reveal>`,
-    `      ${eyebrow(4, 'How it works')}`,
     `      <h2 class="h-lg" id="how-title">Five steps. The first two are free.</h2>`,
     `      <p class="lead">You see what AI says about your business before you pay for anything.</p>`,
     `    </header>`,
@@ -462,7 +459,7 @@ const COMPARE = [
   ['Content', 'Blog posts written for traffic', 'Pages that answer a buying question'],
   ['Reporting', 'A report the agency chooses', 'The same AI questions, before and after'],
   ['Contract', 'A 6–12 month contract', 'Cancel any month. You own everything'],
-  ['You count', 'Rankings, traffic, “visibility”', 'Calls, forms and bookings']
+  ['You count', 'Rankings, traffic, “visibility”', 'Calls, forms, bookings and sales']
 ];
 
 function service() {
@@ -470,7 +467,6 @@ function service() {
     `<section class="sec" id="service" aria-labelledby="service-title">`,
     `  <div class="wrap wrap--narrow">`,
     `    <header class="head head--center" data-reveal>`,
-    `      ${eyebrow(6, 'The deal')}`,
     `      <h2 class="h-lg" id="service-title">A service, not an agency</h2>`,
     `      <p class="lead">You buy defined work and count leads. Not hours.</p>`,
     `    </header>`,
@@ -511,7 +507,6 @@ function who() {
     `  <div class="block">`,
     `    <div class="wrap">`,
     `      <header class="head head--center" data-reveal>`,
-    `        ${eyebrow(7, 'Who it’s for')}`,
     `        <h2 class="h-lg" id="who-title">For businesses buyers research before they call.</h2>`,
     `      </header>`,
     `      <div class="auds">`,
@@ -557,16 +552,18 @@ export function homePage() {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: '/',
-    og: 'Get found in AI search. Turn it into leads.',
+    og: 'Get found in AI search. Turn it into sales.',
     page: 'home',
     nav: null,
-    source: 'scripts/lib/home-next.mjs, data/solutions.js and data/faq.js',
+    source: 'scripts/lib/home-next.mjs, data/solutions.js, data/faq.js and data/clients.js',
     schema: schema(),
     main: [
-      hero(), problem(), approach(), solutions(), how(),
-      platformBlock({ n: 5 }),
+      hero(), problem(), approach(), solutions(),
+      clientsBlock(),
+      how(),
+      platformBlock({}),
       service(), who(),
-      faqBlock({ n: 8, list: FAQ }),
+      faqBlock({ list: FAQ }),
       finalCta({ title: 'See what AI says about your business.', location: 'final' })
     ].join('\n\n')
   });

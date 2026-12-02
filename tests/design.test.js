@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOLUTIONS, AGENTS, PEOPLE, TEAM_BENEFITS, AUDIENCES } from '../data/solutions.js';
 import { FAQ } from '../data/faq.js';
+import { CLIENTS, CLIENT_STORY } from '../data/clients.js';
 import { render } from '../scripts/build-site.mjs';
 
 // The design every page shares (assets/css/next.css, assets/js/next.js, scripts/lib/next-shell.mjs) and the
@@ -17,7 +18,6 @@ const html = read('index.html');
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 const visible = text(html);
 const generated = () => Object.entries(render()).filter(([f]) => f.endsWith('.html') && f !== 'start/index.html');
-const NOTE = '<span class="note">Illustrative example</span>';
 
 test('every generated page uses the one design system, with self-hosted fonts', () => {
   const css = read('assets/css/next.css');
@@ -69,7 +69,7 @@ test('the headline is plain text for a screen reader; the pictures between its w
     }
     words = words.slice(0, start) + words.slice(i);
   }
-  assert.equal(text(words).trim(), 'Get found in AI search. Turn it into leads.');
+  assert.equal(text(words).trim(), 'Get found in AI search. Turn it into sales.');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
 });
 
@@ -92,22 +92,32 @@ test('the homepage carries the whole offer: three solutions, the team, the audie
   assert.ok(html.includes('data-ai-check="final"') && html.includes('data-booking="final"'), 'the page ends in the two next steps');
 });
 
-test('every drawn screen with invented names or numbers says it is an example, on every page', () => {
-  // Each such screen is marked data-mock. Its "Illustrative example" note sits inside it, so the text between
-  // one data-mock and the next always holds a note.
-  let total = 0;
+test('no kickers above headlines and no example notes on any page; the sale is in the headline picture', () => {
   for (const [file, page] of generated()) {
-    const screens = page.split('data-mock').slice(1);
-    screens.forEach((chunk, n) => assert.ok(chunk.includes(NOTE), `${file}: mock screen ${n + 1} has no "Illustrative example" note`));
-    assert.equal((page.match(/<span class="note">Illustrative example<\/span>/g) || []).length, screens.length, `${file}: a note outside a marked screen`);
-    total += screens.length;
+    assert.ok(!page.includes('class="eyebrow'), `${file}: a kicker above a headline`);
+    assert.ok(!page.includes('class="pill'), `${file}: a kicker pill`);
+    assert.ok(!page.includes('Illustrative example'), `${file}: an example note`);
   }
-  assert.ok(total >= 25, `the drawn screens are marked (${total})`);
-  assert.match(html, /<figcaption class="sr-only">Illustrative example\./);
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+  assert.ok(/<span>Sale<\/span>/.test(h1), 'the lead picture turns through a sale');
+  // the examples come from several high-value niches, not one
+  for (const niche of ['personal injury lawyer', 'roofing', 'solar', 'hvac', 'invisalign']) assert.ok(visible.toLowerCase().includes(niche) || html.toLowerCase().includes(niche), niche);
   // The two real figures on the homepage name their source
   assert.match(html, /href="https:\/\/abc\.xyz\/2025-q2-earnings-call"/);
   assert.match(html, /href="https:\/\/www\.pewresearch\.org\/short-reads\/2025\/07\/22\//);
   assert.equal((html.match(/class="source"/g) || []).length, 2);
+});
+
+test('the clients block: statements with their numbers, a column of logos for the scene and a wall of logos', () => {
+  const block = html.slice(html.indexOf('<section class="clients"'), html.indexOf('</section>', html.indexOf('<section class="clients"')));
+  for (const x of CLIENT_STORY) assert.ok(text(block).includes(x.title) && text(block).includes(x.stat), x.stat);
+  assert.equal((block.match(/<li data-logo="/g) || []).length, CLIENTS.length * 2, 'every logo in the column and in the wall');
+  // the column is decoration for the scene; the wall carries the names
+  assert.match(block, /<ul class="wheel" aria-hidden="true">/);
+  for (const c of CLIENTS) assert.ok(block.includes(`alt="${c.name.replace(/&/g, '&amp;')}"`), c.name);
+  assert.ok(block.includes('<h2 class="wall__head" id="clients-title">'));
+  const js = read('assets/js/next.js');
+  assert.ok(js.includes("matchMedia('(min-width: 1000px) and (min-height: 620px)')") && js.includes('is-scene'), 'the scene runs only on wide screens');
 });
 
 test('sections are labelled and in-page links have targets, on every page', () => {
