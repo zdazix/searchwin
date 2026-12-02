@@ -47,7 +47,7 @@ test('every generated page uses the one design system, with self-hosted fonts', 
 
 test('the old preview address sends visitors to the homepage', () => {
   const redirects = JSON.parse(read('vercel.json')).redirects;
-  for (const source of ['/preview', '/preview/:path*']) assert.ok(redirects.some((r) => r.source === source && r.destination === '/'), source);
+  for (const source of ['/preview', '/preview/', '/preview/:path*']) assert.ok(redirects.some((r) => r.source === source && r.destination === '/'), source);
   for (const [file, page] of Object.entries(render())) assert.ok(!/href="\/?preview\//.test(page), `${file} links to the preview`);
 });
 
