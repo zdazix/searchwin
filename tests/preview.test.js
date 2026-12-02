@@ -77,21 +77,31 @@ test('the homepage rules hold on the preview: no prices, three solutions, the te
   assert.ok(!MONEY.test(visible), 'no prices on the homepage');
   for (const s of SOLUTIONS) {
     assert.ok(html.includes(`href="${s.url}" data-solution="${s.id}"`), s.id);
+    assert.ok(visible.includes(s.name) && visible.includes(s.kind), `${s.id}: name and kind`);
     assert.ok(visible.includes(s.card.text), `${s.id}: card text`);
     assert.ok(visible.includes(s.card.cta), `${s.id}: link text`);
+    for (const p of s.card.points) assert.ok(visible.includes(p), p);
   }
-  for (const p of SOLUTIONS.find((s) => s.id === 'pages').card.points) assert.ok(visible.includes(p), p);
   for (const x of [...AGENTS, ...PEOPLE]) assert.ok(visible.includes(x.name) && visible.includes(x.text), x.name);
   for (const b of TEAM_BENEFITS) assert.ok(visible.includes(b.title) && visible.includes(b.text), b.title);
-  for (const a of Object.values(AUDIENCES)) for (const e of a.examples) assert.ok(visible.includes(e), e);
+  for (const a of Object.values(AUDIENCES)) {
+    assert.ok(visible.includes(a.title) && visible.includes(a.who), a.id);
+    for (const e of [...a.examples, ...a.questions]) assert.ok(visible.includes(e), e);
+  }
   assert.equal((html.match(/<details data-faq="/g) || []).length, FAQ.length);
   for (const f of FAQ) assert.ok(visible.includes(f.q) && visible.includes(f.a), f.q);
   assert.ok(html.includes('href="/ai-check/" data-ai-check="hero"'));
+  assert.ok(html.includes('data-ai-check="final"') && html.includes('data-booking="final"'), 'the page ends in the two next steps');
 });
 
-test('every mock figure says it is an example, and the two real figures name their source', () => {
-  // the answer check, three "approach" pictures, two solution cards, the pages hub
-  assert.equal((html.match(/<span class="note">Illustrative example<\/span>/g) || []).length, 7);
+test('every mock screen says it is an example, and the two real figures name their source', () => {
+  // Each product screen drawn on the page is marked data-mock. Its "Illustrative example" note sits inside it,
+  // so the text between one data-mock and the next always holds a note.
+  const NOTE = '<span class="note">Illustrative example</span>';
+  const screens = html.split('data-mock').slice(1);
+  assert.ok(screens.length >= 10, `expected the drawn screens to be marked, found ${screens.length}`);
+  screens.forEach((chunk, n) => assert.ok(chunk.includes(NOTE), `mock screen ${n + 1} has no "Illustrative example" note`));
+  assert.equal((html.match(/<span class="note">Illustrative example<\/span>/g) || []).length, screens.length);
   assert.match(html, /<figcaption class="sr-only">Illustrative example\./);
   assert.match(html, /href="https:\/\/abc\.xyz\/2025-q2-earnings-call"/);
   assert.match(html, /href="https:\/\/www\.pewresearch\.org\/short-reads\/2025\/07\/22\//);

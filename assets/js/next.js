@@ -1,4 +1,4 @@
-/* The new homepage (preview): the menu, blocks that come in on scroll, the three-part "approach" block,
+/* The new homepage (preview): the menu, blocks that come in on scroll, the "approach" block with its stage,
    the day 0 / day 45 answer, the FAQ, the copy button and the analytics events.
    The page reads fine without this script: every block is visible and the FAQ is native <details>. */
 (function () {
@@ -54,7 +54,15 @@
     $$('[data-reveal], [data-rail]').forEach(function (el) {
       // Neighbours in a row arrive one after another
       var row = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      if (el.hasAttribute('data-reveal')) el.style.transitionDelay = Math.min(row, 4) * 80 + 'ms';
+      if (el.hasAttribute('data-reveal')) {
+        el.style.transitionDelay = Math.min(row, 4) * 80 + 'ms';
+        // Once it has arrived, hover and other transitions on the block answer at once
+        el.addEventListener('transitionend', function done(e) {
+          if (e.target !== el || !el.classList.contains('is-in')) return;
+          el.style.transitionDelay = '';
+          el.removeEventListener('transitionend', done);
+        });
+      }
       io.observe(el);
     });
   } else {
@@ -68,14 +76,15 @@
     var rest = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('is-paused', !en.isIntersecting); });
     });
-    $$('.hero__title, .stage, .roster--agents').forEach(function (el) { rest.observe(el); });
+    $$('.hero__title, .wash, .strip__run, .stage, .board, .loop').forEach(function (el) { rest.observe(el); });
   }
 
-  /* ---------- The approach: three points, one open, with its picture ---------- */
+  /* ---------- The approach: four points, one open, with its screen on the stage ---------- */
   $$('[data-tabs]').forEach(function (group) {
     var tabs = $$('[data-tab]', group);
     var shots = $$('[data-shot]', group);
-    var TIME = 6500;
+    var stage = $('[data-stage]', group);
+    var TIME = 7000;
     var timer = null, current = 0, auto = !reduceMotion, visible = false;
     function show(n, timed) {
       current = n;
@@ -85,6 +94,7 @@
         $('.tab__head', t).setAttribute('aria-expanded', String(i === n));
       });
       shots.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
+      if (stage && shots[n]) stage.setAttribute('data-tone', shots[n].getAttribute('data-tone'));
     }
     function stop() { if (timer) { clearTimeout(timer); timer = null; } }
     function run() {
