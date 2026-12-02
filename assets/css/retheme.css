@@ -1,61 +1,133 @@
 /* ==========================================================================
-   The current look for the pages still built on styles.css: the free AI check, its thank-you page,
-   Privacy and Terms. Loaded after their own stylesheets. It swaps the typeface for the one in
-   site.css (Onest), tightens the tracking, rounds the buttons into pills and drops the uppercase
-   labels and dashed rules, so these pages read as part of the same site. Layout is untouched.
+   The current look for the pages still built on styles.css: the free AI check (English and Spanish) and
+   its thank-you pages, Privacy, Terms and the old industry pages (/saas/, /b2b/). Loaded after their own
+   stylesheets. It brings them onto the design of the rest of the site (assets/css/next.css): the same
+   three typefaces, navy text on an off-white page, navy buttons, the blue-to-peach gradient behind the
+   check's first screen, white cards. Layout is untouched.
    ========================================================================== */
 
-@font-face {
-  font-family: "Onest";
-  src: url("../fonts/onest-latin-wght-normal.woff2") format("woff2-variations"), url("../fonts/onest-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Onest Fallback";
-  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
-  size-adjust: 105%;
-}
+@font-face { font-family: "Outfit"; src: url("/assets/fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit Fallback"; src: local("Arial"), local("Roboto"); size-adjust: 99%; ascent-override: 101%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Fallback"; src: local("Arial"), local("Roboto"); size-adjust: 102%; ascent-override: 98.5%; descent-override: 28.9%; line-gap-override: 0%; }
 
 :root {
-  --font-sans: "Onest", "Onest Fallback", Arial, sans-serif;
-  --font-serif: var(--font-sans);
-  --font-code: var(--font-sans);
+  --font-serif: "Outfit", "Outfit Fallback", system-ui, sans-serif;
+  --font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-code: var(--font-mono);
+
+  --cream: #FCFBF8;
+  --cream-2: #F5F3EE;
+  --beige: #ECE9E1;
+  --paper: #FFFFFF;
+  --chip: #EEF0F3;
+  --ink: #071A31;
+  --ink-2: #26384C;
+  --muted: #5F6D77;
+
+  /* The dark bands of the old pages become the deep navy of the platform block */
+  --brown: #0F2C66;
+  --brown-2: #143576;
+  --brown-3: #1D4290;
+  --sand: #DCE6FA;
+  --sand-2: #A9BCE3;
+
+  /* Lime marks what went well, as on the rest of the site; the bright old lime is retired */
+  --lime: #E4F4A3;
+  --lime-2: #D6EC85;
+  --lime-tint: #F3FAD6;
+  --olive: #4A6800;
+  --vis: #1A66F2;
+  --vis-d: #6C9CF5;
+
+  --line: rgba(7, 26, 49, .1);
+  --line-2: rgba(7, 26, 49, .2);
+  --dash: rgba(7, 26, 49, .2);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --shadow-card: 0 1px 2px rgba(7, 26, 49, .05), 0 22px 44px -24px rgba(7, 26, 49, .34);
+  --shadow-float: 0 2px 4px rgba(7, 26, 49, .06), 0 30px 60px -24px rgba(7, 26, 49, .4);
 }
 
-body { letter-spacing: -.02em; }
+body { background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline-color: #1A66F2; }
 
-/* Headlines: the sans at medium weight, pulled tight */
-.h1, .h2, .ac-hero__title, .ac-dialog__title, .ac-fields__title, .ac-score, .ac-state__title, .ac-thanks__h, .legal h2 {
-  font-weight: 500;
+/* Headlines: Outfit, tight */
+h1, h2, h3, .h1, .h2, .h3, .ac-hero__title, .ac-dialog__title, .ac-fields__title, .ac-score, .ac-state__title, .ac-thanks__h, .legal h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
   letter-spacing: -.04em;
 }
 .h1, .ac-hero__title { line-height: 1.04; }
 .legal h2 { letter-spacing: -.03em; }
 
-.logo__word { font-size: 1.75rem; font-weight: 600; letter-spacing: -.05em; }
+/* The logo, as in the nav of every other page */
+.logo__word { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; letter-spacing: -.04em; }
+.logo__word span { color: #1A66F2; }
+.nav { background: rgba(252, 251, 248, .94); }
 
-/* Pill buttons */
-.btn { border-radius: 999px; padding-inline: 26px; letter-spacing: -.02em; }
-.btn--sm { padding-inline: 18px; }
+/* Buttons: navy, softly rounded */
+.btn { border-radius: 12px; letter-spacing: 0; }
+.btn--lg { border-radius: 16px; }
+.btn--primary, .btn--dark { background: var(--ink); color: #fff; }
+.btn--primary:hover, .btn--dark:hover { background: #12305A; }
+.textlink { text-decoration-color: rgba(7, 26, 49, .3); }
 
-/* Plain labels in place of spaced capitals */
-.eyebrow, .ac-hero__badge, .ac-example__tag, .ac-preview__label, .ui__src, .ui__pill {
-  font-family: var(--font-sans);
+/* Labels: small mono capitals, as in the product screens elsewhere */
+.eyebrow, .ac-example__tag, .ac-preview__label, .ui__src, .ui__pill {
+  font-family: var(--font-mono);
   font-weight: 500;
-  letter-spacing: -.01em;
-  text-transform: none;
+  letter-spacing: .06em;
 }
-.eyebrow { font-size: .875rem; }
-.ac-hero__badge { font-size: .8125rem; }
 
 /* Solid hairlines in place of dashed rules */
 .ac-example, .ac-footer { border-top: 1px solid var(--line); }
 
-/* Softer corners on fields and cards */
-.ac-form { border-radius: 20px; }
-.ac-form .field input { border-radius: 14px; }
+/* ---------- The free check: its first screen sits on the gradient, the form on a white card ---------- */
+.ac-hero {
+  position: relative;
+  margin: calc(var(--nav-h) + 4px) clamp(8px, 1.7vw, 24px) 0;
+  padding: clamp(40px, 6vw, 84px) 0 clamp(44px, 6vw, 84px);
+  border-radius: clamp(22px, 3.2vw, 44px);
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(62% 44% at 4% 0%, #17408F 0%, rgba(23, 64, 143, 0) 100%),
+    radial-gradient(52% 38% at 96% 6%, #3B7FE0 0%, rgba(59, 127, 224, 0) 100%),
+    radial-gradient(42% 30% at 100% 78%, #D48CEB 0%, rgba(212, 140, 235, 0) 100%),
+    radial-gradient(44% 30% at 0% 88%, #F5A8C6 0%, rgba(245, 168, 198, 0) 100%),
+    linear-gradient(180deg, #2B5CC8 0%, #3A6ED9 34%, #5A82E2 56%, #9A99EC 72%, #D6A8EC 86%, #FFC9A6 100%);
+}
+.ac-hero__title, .ac-hero__lead, .ac-hero .lead { color: #fff; }
+.ac-hero__title { text-shadow: 0 1px 30px rgba(20, 50, 120, .18); }
+.ac-hero__lead { opacity: .94; }
+.ac-hero__badge { padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .16); color: #fff; font-family: var(--font-mono); font-weight: 500; letter-spacing: .06em; }
+.ac-form { border-radius: 20px; box-shadow: 0 1px 2px rgba(7, 26, 49, .05), 0 22px 44px -24px rgba(7, 26, 49, .4), 0 0 0 6px rgba(255, 255, 255, .34); }
+.ac-form .field input { border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 0 0 4px #DCEBFF; }
+.ac-form .field input:hover { box-shadow: 0 0 0 4px #CFE3FF, 0 14px 26px -12px rgba(7, 26, 49, .4); }
+.ac-form .field input:focus { box-shadow: 0 0 0 4px #B9D2FF; }
+.ac-form__note svg { color: #0B8F63; }
+.ac-form__online, .ac-form__online .ac-linkbtn { color: #fff; }
+.ac-hero .ac-form__online { opacity: .94; }
+.ac-fields .field select:focus { border-color: var(--ink); box-shadow: 0 0 0 4px #DCEBFF; }
+.card { border-radius: var(--r-lg); }
 
-/* A lone link in the top bar sits on the right, as on the order form */
+/* A lone link in the top bar sits on the right */
 .ac-nav .nav__bar > .textlink { margin-left: auto; }
+
+/* ---------- The old industry pages: their dark bands take the deep gradient of the platform block ---------- */
+.band--dark {
+  --dash-d: rgba(220, 230, 250, .22);
+  background:
+    radial-gradient(60% 46% at 4% 0%, #0B2456 0%, rgba(11, 36, 86, 0) 100%),
+    radial-gradient(46% 36% at 100% 100%, #9C97EE 0%, rgba(156, 151, 238, 0) 100%),
+    linear-gradient(170deg, #0F2C66 0%, #1D4290 52%, #2E5BC4 100%);
+}
+.band--dark .band__bg { display: none; }
+.ui__pill { background: var(--ink); }

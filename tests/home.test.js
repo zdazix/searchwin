@@ -71,17 +71,17 @@ test('homepage: the concept, three solutions that link to their pages, the team 
     assert.ok(visible.includes(s.card.text), `${s.id} card text`);
     assert.ok(html.includes(`href="${s.url}" data-solution="${s.id}"`), `${s.id} link`);
   }
-  // Pages has its own section, apart from the two solutions for the website and outside sources
+  // The three solutions side by side, each with its points and a small screen of the work
   const solutions = html.slice(html.indexOf('id="solutions"'), html.indexOf('</section>', html.indexOf('id="solutions"')));
-  assert.ok(solutions.includes('AI Search Sprint') && solutions.includes('AI Search Monthly') && !solutions.includes('data-solution="pages"'));
-  const pages = html.slice(html.indexOf('id="pages"'), html.indexOf('</section>', html.indexOf('id="pages"')));
-  assert.ok(pages.includes('data-solution="pages"') && pages.includes('Illustrative example'));
-  // The two tiles stay short (a picture, a name, two lines); Pages has room for its three points
-  for (const point of SOLUTIONS[2].card.points) assert.ok(text(pages).includes(point), `pages: ${point}`);
+  for (const s of SOLUTIONS) {
+    assert.ok(solutions.includes(`data-solution="${s.id}"`), `${s.id} card`);
+    for (const point of s.card.points) assert.ok(text(solutions).includes(point), `${s.id}: ${point}`);
+  }
+  assert.ok(solutions.includes('Illustrative example'));
   // People + AI agents
   for (const a of AGENTS) assert.ok(visible.includes(a.name) && visible.includes(a.text), a.name);
   for (const p of PEOPLE) assert.ok(visible.includes(p.name) && visible.includes(p.text), p.name);
-  assert.equal((html.match(/<details class="acc" data-faq=/g) || []).length, FAQ.length);
+  assert.equal((html.match(/<details data-faq=/g) || []).length, FAQ.length);
   for (const f of FAQ) assert.ok(visible.includes(f.q), f.q);
 });
 
@@ -107,7 +107,7 @@ test('solution pages: one H1, only the starting price, in all three currencies, 
     assert.ok(page.includes(`<link rel="canonical" href="https://searchwin.ai${s.url}">`), s.id);
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, s.id);
     assert.ok(t.includes(s.hero.title) && t.includes(s.hero.lead), s.id);
-    assert.ok(page.includes('class="nav__links"') && page.includes(`<a href="${s.url}" aria-current="page">`), `${s.id} nav`);
+    assert.ok(page.includes('class="nav__links"') && page.includes(`<a href="${s.url}" data-solution="${s.id}" aria-current="page">`), `${s.id} nav`);
     for (const o of s.offers) {
       // Every currency is in the HTML; CSS shows one
       const spans = CURRENCIES.map((c) => `<span data-c="${c.id}">${money(c.id, o.from[c.id])}</span>`).join('<i class="price__sep"> · </i>');
@@ -139,18 +139,18 @@ test('solution pages: one H1, only the starting price, in all three currencies, 
 });
 
 test('every statistic carries a linked source; made-up numbers say "Illustrative example"', () => {
-  const stats = html.match(/<div class="stat"[\s\S]*?<\/div>/g) || [];
-  assert.ok(stats.length >= 1 && stats.length <= 2, 'at most two statistics');
+  const stats = html.match(/<div class="cell cell--fact"[\s\S]*?<p class="source">[\s\S]*?<\/p>/g) || [];
+  assert.equal(stats.length, 2, 'two statistics, no more');
   for (const s of stats) assert.match(s, /<p class="source">Source: <a href="https:\/\/[^"]+"/);
-  // Every mock-up with invented names or numbers: the hero answer, the solution tiles, the hub of pages
-  for (const id of ['top', 'solutions', 'pages']) {
+  // Every mock-up with invented names or numbers: the hero answer, the solution cards, the approach screens
+  for (const id of ['top', 'solutions', 'approach']) {
     const section = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</section>', html.indexOf(`id="${id}"`)));
     assert.ok(section.includes('Illustrative example'), id);
   }
   const sprint = pageOf(SOLUTIONS[0]);
   const sample = sprint.slice(sprint.indexOf('id="sample-report"'), sprint.indexOf('</section>', sprint.indexOf('id="sample-report"')));
-  assert.equal((sample.match(/Illustrative example/g) || []).length, (sample.match(/class="report__card"/g) || []).length, 'each sample panel is labelled');
-  assert.ok((sample.match(/class="report__card"/g) || []).length >= 2);
+  assert.equal((sample.match(/Illustrative example/g) || []).length, (sample.match(/data-mock/g) || []).length, 'each sample panel is labelled');
+  assert.ok((sample.match(/data-mock/g) || []).length >= 2);
   const anatomy = pageOf(SOLUTIONS[2]);
   assert.ok(anatomy.slice(anatomy.indexOf('id="anatomy"')).includes('Illustrative example'));
   for (const file of ['index.html', 'sprint/index.html', 'monthly/index.html', 'pages/index.html']) {
@@ -176,8 +176,8 @@ test('first steps go to the free AI check; the nav and footer are the same on ev
     const page = read(file);
     for (const s of SOLUTIONS) assert.ok(page.includes(`<a href="${s.url}"`), `${file} links to ${s.url}`);
     assert.ok(page.includes('<footer class="footer">') && page.includes('href="/llms.txt"'), file);
-    assert.ok(/href="\/?assets\/css\/site\.css"/.test(page) && /src="\/?assets\/js\/site\.js"/.test(page), `${file} uses the shared design system`);
-    assert.ok(!/(styles|home|blog)\.css|(home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
+    assert.ok(page.includes('<link rel="stylesheet" href="/assets/css/next.css">') && page.includes('<script src="/assets/js/next.js" defer></script>'), `${file} uses the shared design system`);
+    assert.ok(!/(styles|site|home|blog|retheme)\.css|(site|home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
     assert.ok(page.includes('id="i-check"') && page.includes('id="i-user"'), `${file} has the icon sprite`);
   }
   // Solution pages link back to the homepage sections with a root-relative address

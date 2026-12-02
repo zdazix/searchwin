@@ -8,50 +8,59 @@
 //   /blog/feed.xml                      RSS of the articles
 //
 // Drafts are written as pages, so they can be read at their address, but they are not listed, not in the
-// sitemap or the feed, and they carry noindex.
+// sitemap or the feed, and they carry noindex. The look is the one of the whole site (next-shell.mjs).
 
 import { SITE, AUDIENCES, BOOKING_URL, findSolution } from '../../data/solutions.js';
 import { allInsights, publishedInsights, allStories, publishedStories, formatDate, prose } from './content.mjs';
-import { esc, icon, ind, pad2, price, lower, offersOf, startUrl, ld, ORG, WEBSITE, pageShell, ctaBlock, BLOG } from './shared.mjs';
+import { esc, icon, ind, pad2, price, lower, offersOf, startUrl, ld, ORG, WEBSITE, BLOG } from './shared.mjs';
+import { arrow, dots, sq, tag, shell, finalCta, crumbs } from './next-shell.mjs';
 
 const FEED_LINK = `<link rel="alternate" type="application/rss+xml" href="${BLOG.feed}" title="searchwin.ai Insights">`;
 const DISCLAIMER = 'These are this client’s results. Yours depend on your market, your competition and where you start. We don’t promise a number.';
 
 /* ---------------------------------------------------------------- pieces */
 
-const crumbs = (items) => [
-  `<nav class="crumbs" aria-label="Breadcrumb">`,
-  `  <ol>${items.map((it) => `<li><a href="${it.href}">${esc(it.label)}</a></li>`).join('')}</ol>`,
-  `</nav>`
-].join('\n');
-
 const crumbSchema = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [{ label: 'searchwin.ai', href: '/' }, ...items].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: `${SITE}${it.href}` }))
 });
 
-function postCard(p, level = 3) {
+// Each card gets a tone of the one gradient, in turn, and a small window with the article's tag on it
+const TONES = ['sky', 'dusk', 'mint', 'peach'];
+const TAG_ICON = { 'AI search': 'eye', 'High-intent search': 'search', 'Conversion pages': 'doc' };
+
+function postCard(p, level = 3, k = 0) {
   return [
-    `<article class="postcard" data-reveal>`,
-    `  <p class="postcard__meta"><span class="tagchip">${esc(p.tag)}</span><span><time datetime="${p.date}">${formatDate(p.date)}</time> · ${p.minutes} min read</span></p>`,
-    `  <h${level} class="postcard__title t-h6"><a href="${p.url}">${esc(p.title)}</a></h${level}>`,
-    `  <p class="postcard__text">${esc(p.description)}</p>`,
-    `  <p class="postcard__more" aria-hidden="true">Read the article${icon('arrow')}</p>`,
+    `<article class="post post--${TONES[k % TONES.length]}" data-reveal>`,
+    `  <div class="post__cover" aria-hidden="true">`,
+    `    <div class="post__win">${dots}<span class="post__tag">${sq(TAG_ICON[p.tag] || 'doc', 'ink')}${esc(p.tag)}</span><i></i><i></i><i></i></div>`,
+    `  </div>`,
+    `  <div class="post__body">`,
+    `    <p class="post__meta"><time datetime="${p.date}">${formatDate(p.date)}</time><span>${p.minutes} min read</span></p>`,
+    `    <h${level} class="post__title"><a href="${p.url}">${esc(p.title)}</a></h${level}>`,
+    `    <p class="post__text">${esc(p.description)}</p>`,
+    `    <p class="more" aria-hidden="true">Read the article${arrow}</p>`,
+    `  </div>`,
     `</article>`
   ].join('\n');
 }
 
 const solutionNames = (s) => s.solutions.map((id) => findSolution(id).name).join(' + ');
 
-function storyCard(s, level = 3) {
+function storyCard(s, level = 3, k = 0) {
   return [
-    `<article class="storycard" data-reveal>`,
-    `  <p class="storycard__meta">${esc(s.client.industry)} · ${esc(s.client.location)}</p>`,
-    `  <h${level} class="storycard__title t-h6"><a href="${s.url}">${esc(s.title)}</a></h${level}>`,
-    `  <ul class="storycard__metrics">`,
-    ...s.metrics.slice(0, 2).map((m) => `    <li><b>${esc(m.value)}</b><span>${esc([m.unit, m.label].filter(Boolean).join(' '))}</span></li>`),
-    `  </ul>`,
-    `  <p class="storycard__foot"><span class="tagchip">${esc(solutionNames(s))}</span><span class="postcard__more" aria-hidden="true">Read the story${icon('arrow')}</span></p>`,
+    `<article class="post post--story post--${TONES[k % TONES.length]}" data-reveal>`,
+    `  <div class="post__cover">`,
+    `    <ul class="post__metrics">`,
+    ...s.metrics.slice(0, 2).map((m) => `      <li><b>${esc(m.value)}</b><span>${esc([m.unit, m.label].filter(Boolean).join(' '))}</span></li>`),
+    `    </ul>`,
+    `  </div>`,
+    `  <div class="post__body">`,
+    `    <p class="post__meta"><span>${esc(s.client.industry)}</span><span>${esc(s.client.location)}</span></p>`,
+    `    <h${level} class="post__title"><a href="${s.url}">${esc(s.title)}</a></h${level}>`,
+    `    <p class="post__text">${esc(solutionNames(s))}</p>`,
+    `    <p class="more" aria-hidden="true">Read the story${arrow}</p>`,
+    `  </div>`,
     `</article>`
   ].join('\n');
 }
@@ -60,11 +69,12 @@ function storyCard(s, level = 3) {
 function ctaBox(title, text, location) {
   return [
     `<aside class="ctabox" aria-label="Free AI check">`,
+    `  <div class="wash wash--side" aria-hidden="true"><i></i><i></i><i></i></div>`,
     `  <div>`,
-    `    <p class="ctabox__title t-h6">${esc(title)}</p>`,
+    `    <p class="ctabox__title">${esc(title)}</p>`,
     `    <p class="ctabox__text">${esc(text)}</p>`,
     `  </div>`,
-    `  <a class="btn btn--primary" href="/ai-check/" data-ai-check="${location}">Run a free AI check</a>`,
+    `  <a class="btn btn--white" href="/ai-check/" data-ai-check="${location}">${icon('search', 'ico')}Run a free AI check</a>`,
     `</aside>`
   ].join('\n');
 }
@@ -73,10 +83,10 @@ function ctaBox(title, text, location) {
 function sideCta(title, text, location, offerId) {
   return [
     `<div class="sidecta">`,
-    `  <p class="sidecta__title t-h6">${esc(title)}</p>`,
+    `  <p class="sidecta__title">${esc(title)}</p>`,
     `  <p>${esc(text)}</p>`,
-    `  <a class="btn btn--dark btn--block" href="/ai-check/" data-ai-check="${location}">Run a free AI check</a>`,
-    ...(offerId ? [`  <a class="btn btn--outline btn--block" href="${startUrl(offerId)}" data-plan-cta="${offerId}">Get a fixed quote</a>`] : []),
+    `  <a class="btn btn--block" href="/ai-check/" data-ai-check="${location}">${icon('search', 'ico')}Run a free AI check</a>`,
+    ...(offerId ? [`  <a class="btn btn--ghost btn--block" href="${startUrl(offerId)}" data-plan-cta="${offerId}">Get a fixed quote</a>`] : []),
     `  <p class="sidecta__note">Free, 2 minutes, no email needed.</p>`,
     `</div>`
   ].join('\n');
@@ -85,23 +95,26 @@ function sideCta(title, text, location, offerId) {
 /** The solution behind a story or next to an article, with its starting price and both next steps. */
 function solutionRef(solution, offer, label) {
   return [
-    `<section class="sec sec--dark" aria-labelledby="solref-title">`,
+    `<section class="sec sec--ref" aria-labelledby="solref-title">`,
     `  <div class="wrap">`,
     `    <div class="solref" data-reveal>`,
     `      <div class="solref__main">`,
-    `        <p class="t-label muted">${esc(label)}</p>`,
-    `        <h2 class="t-h3" id="solref-title">${esc(solution.name)}</h2>`,
-    `        <p>${esc(solution.card.text)}</p>`,
-    `        <ul class="checks">`,
-    ...solution.card.points.map((x) => `          <li>${icon('check')}${esc(x)}</li>`),
+    `        <p class="eyebrow">${esc(label)}</p>`,
+    `        <h2 class="h-lg" id="solref-title">${esc(solution.name)}</h2>`,
+    `        <p class="lead">${esc(solution.card.text)}</p>`,
+    `        <ul class="sol__points">`,
+    ...solution.card.points.map((x) => `          <li>${sq('check', 'sky')}${esc(x)}</li>`),
     `        </ul>`,
     `      </div>`,
     `      <div class="solref__side">`,
-    `        <p class="t-b3">${esc(offer.audience ? AUDIENCES[offer.audience].label : lower(solution.kind))}</p>`,
-    `        <p class="plan__price"><span class="plan__from">from</span>${price(offer.from)}<span class="plan__unit">${esc(solution.unit)}</span></p>`,
-    `        <a class="btn btn--dark btn--block" href="${startUrl(offer.id)}" data-plan-cta="${offer.id}">Get a fixed quote</a>`,
-    `        <a class="btn btn--outline btn--block" href="${solution.url}" data-solution="${solution.id}">See ${esc(solution.name)}</a>`,
-    `        <p class="plan__note">${esc(solution.billing)}</p>`,
+    `        <div class="wash wash--side" aria-hidden="true"><i></i><i></i><i></i></div>`,
+    `        <div class="plan">`,
+    `          <p class="lbl">${esc(offer.audience ? AUDIENCES[offer.audience].label : lower(solution.kind))}</p>`,
+    `          <p class="plan__price"><span class="plan__from">from</span>${price(offer.from)}<span class="plan__unit">${esc(solution.unit)}</span></p>`,
+    `          <a class="btn btn--block" href="${startUrl(offer.id)}" data-plan-cta="${offer.id}">Get a fixed quote${arrow}</a>`,
+    `          <a class="btn btn--ghost btn--block" href="${solution.url}" data-solution="${solution.id}">See ${esc(solution.name)}</a>`,
+    `          <p class="plan__note">${esc(solution.billing)}</p>`,
+    `        </div>`,
     `      </div>`,
     `    </div>`,
     `  </div>`,
@@ -109,36 +122,39 @@ function solutionRef(solution, offer, label) {
   ].join('\n');
 }
 
-const closing = (location, title, quote) => ctaBlock({ title: title || 'See what AI says about your business.', text: 'Free, 2 minutes, no email needed.', location, quote });
+const closing = (location, title, quote) => finalCta({ title: title || 'See what AI says about your business.', location, quote });
 
 /** A story on a phone: a bar that stays at the bottom once the reader is past the top of the page.
     The nav already carries the free check, so the bar offers the other step: a quote. */
 const stickyBar = (text, offerId) => [
   `<div class="stickybar" data-stickybar hidden>`,
   `  <p>${esc(text)}</p>`,
-  `  <a class="btn btn--primary btn--sm" href="${startUrl(offerId)}" data-plan-cta="${offerId}">Get a quote</a>`,
+  `  <a class="btn btn--white btn--sm" href="${startUrl(offerId)}" data-plan-cta="${offerId}">Get a quote</a>`,
   `</div>`
 ].join('\n');
 
 function listHero(title, lead, trail) {
   return [
     `<section class="bhero" id="top" aria-labelledby="hero-title">`,
-    `  <div class="wrap bhero__inner">`,
-    ...(trail.length ? [ind(crumbs(trail), 4)] : []),
-    `    <h1 class="t-h1" id="hero-title">${esc(title)}</h1>`,
-    `    <p class="t-b1">${esc(lead)}</p>`,
+    `  <div class="bhero__panel">`,
+    `    <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>`,
+    `    <div class="wrap bhero__inner">`,
+    ...(trail.length ? [ind(crumbs(trail), 6)] : []),
+    `      <h1 class="bhero__title" id="hero-title">${esc(title)}</h1>`,
+    `      <p class="hero__lead">${esc(lead)}</p>`,
+    `    </div>`,
     `  </div>`,
     `</section>`
   ].join('\n');
 }
 
-function listSection(id, title, more, cards, theme = '') {
+function listSection(id, title, more, cards) {
   return [
-    `<section class="sec sec--tight${theme}" aria-labelledby="${id}-title">`,
+    `<section class="sec sec--list" aria-labelledby="${id}-title">`,
     `  <div class="wrap">`,
-    `    <header class="listhead">`,
-    `      <h2 class="t-h2" id="${id}-title" data-reveal>${esc(title)}</h2>`,
-    ...(more ? [`      <a class="textlink" href="${more.href}" data-reveal>${esc(more.label)}</a>`] : []),
+    `    <header class="listhead" data-reveal>`,
+    `      <h2 class="h-lg" id="${id}-title">${esc(title)}</h2>`,
+    ...(more ? [`      <a class="more" href="${more.href}">${esc(more.label)}${arrow}</a>`] : []),
     `    </header>`,
     `    <div class="postgrid">`,
     ind(cards, 6),
@@ -177,13 +193,13 @@ function hubPage() {
   const main = [
     listHero(stories.length ? 'Insights and success stories.' : 'Leads from AI search and Google.', 'How buyers ask AI who to choose, and how to be the answer.', []),
     ``,
-    listSection('insights', 'Insights', { href: BLOG.insights, label: 'All insights' }, posts.slice(0, 6).map((p) => postCard(p)).join('\n')),
-    ...(stories.length ? [``, listSection('stories', 'Success stories', { href: BLOG.stories, label: 'All success stories' }, stories.slice(0, 3).map((s) => storyCard(s)).join('\n'))] : []),
+    listSection('insights', 'Insights', { href: BLOG.insights, label: 'All insights' }, posts.slice(0, 6).map((p, k) => postCard(p, 3, k)).join('\n')),
+    ...(stories.length ? [``, listSection('stories', 'Success stories', { href: BLOG.stories, label: 'All success stories' }, stories.slice(0, 3).map((s, k) => storyCard(s, 3, k)).join('\n'))] : []),
     ``,
     closing('blog-final')
   ].join('\n');
-  return pageShell({
-    title, description, url: BLOG.hub, og: 'Insights and success stories', page: 'blog', nav: 'blog', top: 'light', head: FEED_LINK,
+  return shell({
+    title, description, url: BLOG.hub, og: 'Insights and success stories', page: 'blog', nav: 'blog', head: FEED_LINK,
     source: 'content/insights/ and data/stories.js',
     schema: ld([ORG, WEBSITE, { '@type': 'Blog', '@id': `${SITE}${BLOG.hub}#blog`, url: `${SITE}${BLOG.hub}`, name: 'searchwin.ai blog', description, publisher: { '@id': `${SITE}/#org` } }, crumbSchema([HUB])]),
     main
@@ -197,18 +213,18 @@ function insightsIndex() {
   const main = [
     listHero('Insights', 'Practical articles on high-intent questions, pages that convert and counting enquiries.', [HUB]),
     ``,
-    `<section class="sec sec--tight" aria-label="Articles">`,
+    `<section class="sec sec--list" aria-label="Articles">`,
     `  <div class="wrap">`,
     `    <div class="postgrid">`,
-    ind(posts.map((p) => postCard(p, 2)).join('\n'), 6),
+    ind(posts.map((p, k) => postCard(p, 2, k)).join('\n'), 6),
     `    </div>`,
     `  </div>`,
     `</section>`,
     ``,
     closing('insights-final')
   ].join('\n');
-  return pageShell({
-    title, description, url: BLOG.insights, og: 'Insights: leads from AI search and Google', page: 'insights', nav: 'insights', top: 'light', head: FEED_LINK,
+  return shell({
+    title, description, url: BLOG.insights, og: 'Insights: leads from AI search and Google', page: 'insights', nav: 'insights', head: FEED_LINK,
     source: 'content/insights/',
     schema: ld([ORG, WEBSITE,
       { '@type': 'CollectionPage', '@id': `${SITE}${BLOG.insights}#page`, url: `${SITE}${BLOG.insights}`, name: title, description, isPartOf: { '@id': `${SITE}/#website` } },
@@ -224,24 +240,36 @@ function storiesIndex() {
   const description = 'Client stories with their numbers: where AI named them before and after, what we shipped, and the enquiries that followed.';
   const list = stories.length
     ? [
-      `<section class="sec sec--tight" aria-label="Stories">`,
+      `<section class="sec sec--list" aria-label="Stories">`,
       `  <div class="wrap">`,
       `    <div class="postgrid">`,
-      ind(stories.map((s) => storyCard(s, 2)).join('\n'), 6),
+      ind(stories.map((s, k) => storyCard(s, 2, k)).join('\n'), 6),
       `    </div>`,
-      `    <p class="listnote" data-reveal>${esc(DISCLAIMER.replace('this client’s results', 'each client’s own results'))}</p>`,
+      `    <p class="excluded" data-reveal>${esc(DISCLAIMER.replace('this client’s results', 'each client’s own results'))}</p>`,
       `  </div>`,
       `</section>`
     ]
     : [
-      `<section class="sec sec--tight" aria-label="Stories">`,
+      `<section class="sec sec--list" aria-label="Stories">`,
       `  <div class="wrap">`,
-      `    <div class="blogempty">`,
-      `      <h2 class="t-h5">The first client stories are on their way.</h2>`,
-      `      <p>We publish a story only when the client has approved its name, its words and every number in it.</p>`,
-      `      <div class="blogempty__actions">`,
-      `        <a class="btn btn--dark" href="/ai-check/" data-ai-check="stories-empty">Run a free AI check</a>`,
-      `        <a class="textlink" href="${BLOG.insights}">Read the insights</a>`,
+      `    <div class="blogempty" data-reveal>`,
+      `      <div class="blogempty__text">`,
+      `        <h2 class="h-md">The first client stories are on their way.</h2>`,
+      `        <p>We publish a story only when the client has approved its name, its words and every number in it.</p>`,
+      `        <div class="blogempty__actions">`,
+      `          <a class="btn" href="/ai-check/" data-ai-check="stories-empty">${icon('search', 'ico')}Run a free AI check</a>`,
+      `          <a class="more" href="${BLOG.insights}">Read the insights${arrow}</a>`,
+      `        </div>`,
+      `      </div>`,
+      `      <div class="blogempty__pic" aria-hidden="true">`,
+      `        <div class="win">`,
+      `          <div class="win__bar">${dots}<p class="win__title">story · before it is published</p></div>`,
+      `          <ul class="check__rows">`,
+      `            <li>${sq('user', 'lav')}<p><b>The client’s name</b><small>Approved by the client</small></p>${tag('Required', 'no')}</li>`,
+      `            <li>${sq('pen', 'lav')}<p><b>Their words</b><small>Approved by the client</small></p>${tag('Required', 'no')}</li>`,
+      `            <li>${sq('chart', 'lav')}<p><b>Every number</b><small>With its source and period</small></p>${tag('Required', 'no')}</li>`,
+      `          </ul>`,
+      `        </div>`,
       `      </div>`,
       `    </div>`,
       `  </div>`,
@@ -254,8 +282,8 @@ function storiesIndex() {
     ``,
     closing('stories-final')
   ].join('\n');
-  return pageShell({
-    title, description, url: BLOG.stories, og: 'Success stories', page: 'stories', nav: 'stories', top: 'light',
+  return shell({
+    title, description, url: BLOG.stories, og: 'Success stories', page: 'stories', nav: 'stories',
     // Nothing to index until the first story is published
     robots: stories.length ? undefined : 'noindex, follow',
     source: 'data/stories.js',
@@ -282,21 +310,21 @@ function insightPage(p) {
     `  <div class="wrap article-hero__inner">`,
     ...(p.draft ? [`    <p class="draftnote">Draft. This article is not listed on the site and search engines are asked not to index it.</p>`] : []),
     ind(crumbs([HUB, INSIGHTS]), 4),
-    `    <p class="article-hero__meta"><span class="tagchip">${esc(p.tag)}</span><time datetime="${p.date}">${formatDate(p.date)}</time><span>${p.minutes} min read</span></p>`,
-    `    <h1 class="t-h1" id="hero-title">${esc(p.title)}</h1>`,
-    `    <p class="t-b1">${esc(p.description)}</p>`,
-    `    <p class="article-hero__by">By the searchwin.ai team${p.updated ? ` · Updated <time datetime="${p.updated}">${formatDate(p.updated)}</time>` : ''}</p>`,
+    `    <p class="article-hero__meta">${tag(esc(p.tag), 'sky')}<time datetime="${p.date}">${formatDate(p.date)}</time><span>${p.minutes} min read</span></p>`,
+    `    <h1 class="article-hero__title" id="hero-title">${esc(p.title)}</h1>`,
+    `    <p class="lead">${esc(p.description)}</p>`,
+    `    <p class="article-hero__by"><span class="msg__ava">s</span>By the searchwin.ai team${p.updated ? ` · Updated <time datetime="${p.updated}">${formatDate(p.updated)}</time>` : ''}</p>`,
     `  </div>`,
     `</header>`,
     ``,
-    `<div class="sec article__body">`,
+    `<div class="article__body">`,
     `  <div class="wrap article__grid">`,
     `    <div class="article__main">`,
     ...(p.takeaways.length ? [
       `      <aside class="takeaways" aria-labelledby="takeaways-title">`,
-      `        <p class="takeaways__title" id="takeaways-title">Key takeaways</p>`,
+      `        <p class="takeaways__title" id="takeaways-title">${sq('check', 'lime')}Key takeaways</p>`,
       `        <ul>`,
-      ...p.takeaways.map((t) => `          <li>${icon('check')}${esc(t)}</li>`),
+      ...p.takeaways.map((t) => `          <li>${esc(t)}</li>`),
       `        </ul>`,
       `      </aside>`
     ] : []),
@@ -308,7 +336,7 @@ function insightPage(p) {
     `    <aside class="article__aside">`,
     ...(p.toc.length > 1 ? [
       `      <nav class="toc" aria-label="On this page">`,
-      `        <p class="toc__title">On this page</p>`,
+      `        <p class="toc__title lbl">On this page</p>`,
       `        <ol>`,
       ...p.toc.map((t) => `          <li><a href="#${t.id}">${t.text}</a></li>`),
       `        </ol>`,
@@ -320,13 +348,13 @@ function insightPage(p) {
     `</div>`,
     `</article>`,
     ...(solution ? [``, solutionRef(solution, offer, 'The solution for this')] : []),
-    ...(related.length ? [``, listSection('related', 'Keep reading', { href: BLOG.insights, label: 'All insights' }, related.map((x) => postCard(x)).join('\n'), solution ? ' sec--dark' : '')] : []),
+    ...(related.length ? [``, listSection('related', 'Keep reading', { href: BLOG.insights, label: 'All insights' }, related.map((x, k) => postCard(x, 3, k)).join('\n'))] : []),
     ``,
     closing('insight-final')
   ].join('\n');
-  return pageShell({
+  return shell({
     title: `${p.title} | searchwin.ai`, description: p.description, url: p.url, og: p.title, ogType: 'article',
-    page: 'insight', nav: 'insights', top: 'light', head: FEED_LINK,
+    page: 'insight', nav: 'insights', head: FEED_LINK,
     robots: p.draft ? 'noindex, follow' : undefined,
     source: `content/insights/${p.slug}.md`,
     schema: ld([ORG, WEBSITE, articleSchema('BlogPosting', p, url, 'Insights'), crumbSchema([HUB, INSIGHTS, { label: p.title, href: p.url }])]),
@@ -342,7 +370,7 @@ function storyPage(s) {
   const offer = offersOf(solution).find((o) => o.audience === s.audience) || offersOf(solution)[0];
   const others = publishedStories().filter((x) => x.slug !== s.slug).slice(0, 3);
   const posts = publishedInsights().slice(0, 3);
-  const state = (v) => (/^not /i.test(v) ? 'ba ba--out' : 'ba ba--in');
+  const state = (v) => (/^not /i.test(v) ? tag(esc(v), 'no') : tag(esc(v), 'ok'));
   const glance = [
     ['Client', esc(s.client.name)],
     ['Industry', esc(s.client.industry)],
@@ -353,37 +381,40 @@ function storyPage(s) {
     ['Engines checked', esc(s.engines)]
   ];
   const more = others.length
-    ? listSection('more', 'More success stories', { href: BLOG.stories, label: 'All success stories' }, others.map((x) => storyCard(x)).join('\n'), ' sec--dark')
-    : posts.length ? listSection('more', 'How the work is done', { href: BLOG.insights, label: 'All insights' }, posts.map((x) => postCard(x)).join('\n'), ' sec--dark') : '';
+    ? listSection('more', 'More success stories', { href: BLOG.stories, label: 'All success stories' }, others.map((x, k) => storyCard(x, 3, k)).join('\n'))
+    : posts.length ? listSection('more', 'How the work is done', { href: BLOG.insights, label: 'All insights' }, posts.map((x, k) => postCard(x, 3, k)).join('\n')) : '';
   const main = [
     `<article class="story" data-story="${s.slug}">`,
     `<header class="story-hero" id="top">`,
-    `  <div class="wrap story-hero__inner">`,
-    ...(s.sample ? [`    <p class="draftnote"><b>Sample story.</b> The business and every number on this page are illustrative. It shows the layout of a client story and is not a real client.</p>`]
-      : s.draft ? [`    <p class="draftnote"><b>Draft.</b> This story is not listed on the site and search engines are asked not to index it.</p>`] : []),
-    ind(crumbs([HUB, STORIES]), 4),
-    `    <ul class="story-hero__chips">`,
-    `      <li>${esc(s.client.industry)}</li><li>${esc(s.client.location)}</li><li>${esc(solutionNames(s))}</li>`,
-    `    </ul>`,
-    `    <h1 class="t-h1" id="hero-title">${esc(s.title)}</h1>`,
-    `    <p class="t-b1">${esc(s.description)}</p>`,
-    `    <ul class="story-metrics" aria-label="Results">`,
-    ...s.metrics.map((m) => `      <li><p class="story-metrics__value">${esc(m.value)}${m.unit ? `<span>${esc(m.unit)}</span>` : ''}</p><p class="story-metrics__label">${esc(m.label)}</p></li>`),
-    `    </ul>`,
-    `    <div class="story-hero__ctas">`,
-    `      <a class="btn btn--primary" href="/ai-check/" data-ai-check="story-hero">Run a free AI check</a>`,
-    `      <a class="btn btn--dark" href="${startUrl(offer.id)}" data-plan-cta="${offer.id}">Get a fixed quote</a>`,
+    `  <div class="story-hero__panel">`,
+    `    <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>`,
+    `    <div class="wrap story-hero__inner">`,
+    ...(s.sample ? [`      <p class="draftnote"><b>Sample story.</b> The business and every number on this page are illustrative. It shows the layout of a client story and is not a real client.</p>`]
+      : s.draft ? [`      <p class="draftnote"><b>Draft.</b> This story is not listed on the site and search engines are asked not to index it.</p>`] : []),
+    ind(crumbs([HUB, STORIES]), 6),
+    `      <ul class="story-hero__chips">`,
+    `        <li>${esc(s.client.industry)}</li><li>${esc(s.client.location)}</li><li>${esc(solutionNames(s))}</li>`,
+    `      </ul>`,
+    `      <h1 class="story-hero__title" id="hero-title">${esc(s.title)}</h1>`,
+    `      <p class="hero__lead">${esc(s.description)}</p>`,
+    `      <ul class="story-metrics" aria-label="Results">`,
+    ...s.metrics.map((m) => `        <li><p class="story-metrics__value">${esc(m.value)}${m.unit ? `<span>${esc(m.unit)}</span>` : ''}</p><p class="story-metrics__label">${esc(m.label)}</p></li>`),
+    `      </ul>`,
+    `      <div class="story-hero__ctas">`,
+    `        <a class="btn btn--lg btn--white" href="/ai-check/" data-ai-check="story-hero">${icon('search', 'ico')}Run a free AI check</a>`,
+    `        <a class="btn btn--lg btn--glass" href="${startUrl(offer.id)}" data-plan-cta="${offer.id}">Get a fixed quote</a>`,
+    `      </div>`,
+    `      <p class="story-hero__note">The check is free, takes 2 minutes and needs no email.</p>`,
     `    </div>`,
-    `    <p class="story-hero__note">The check is free, takes 2 minutes and needs no email.</p>`,
     `  </div>`,
     `</header>`,
     ``,
-    `<div class="sec story__body">`,
+    `<div class="story__body">`,
     `  <div class="wrap story__grid">`,
     `    <div class="story__main">`,
     `      <figure class="story-quote">`,
     `        <blockquote><p>“${esc(s.quote.text)}”</p></blockquote>`,
-    `        <figcaption><b>${esc(s.quote.name)}</b>${s.quote.role ? `, ${esc(s.quote.role)}` : ''}</figcaption>`,
+    `        <figcaption><span class="msg__ava">${esc(s.quote.name.charAt(0).toLowerCase())}</span><span><b>${esc(s.quote.name)}</b>${s.quote.role ? `${esc(s.quote.role)}` : ''}</span></figcaption>`,
     `      </figure>`,
     ``,
     `      <section class="prose" aria-labelledby="challenge">`,
@@ -394,9 +425,9 @@ function storyPage(s) {
     `      <section class="prose" aria-labelledby="work">`,
     `        <h2 id="work">What we did</h2>`,
     ...(s.workIntro ? [ind(prose(s.workIntro), 8)] : []),
-    `        <ul class="checks story__work">`,
-    ...s.work.map((x) => `          <li>${icon('check')}${esc(x)}</li>`),
-    `        </ul>`,
+    `        <ol class="worklist">`,
+    ...s.work.map((x, k) => `          <li><span class="worklist__n">${pad2(k + 1)}</span>${esc(x)}</li>`),
+    `        </ol>`,
     `      </section>`,
     ``,
     ind(ctaBox('Where does AI put your business today?', 'We started here by asking AI the buyers’ questions. Run the same check in 2 minutes.', 'story-mid'), 6),
@@ -404,20 +435,21 @@ function storyPage(s) {
     `      <section class="prose" aria-labelledby="results">`,
     `        <h2 id="results">The results</h2>`,
     ind(prose(s.results.intro), 8),
-    `        <div class="story-table">`,
-    `          <table>`,
+    `        <div class="win story-table">`,
+    `          <div class="win__bar">${dots}<p class="win__title">the same questions, before and after</p></div>`,
+    `          <table class="rtable">`,
     `            <caption class="sr-only">The same AI questions before and after</caption>`,
     `            <thead><tr><th scope="col">Question</th><th scope="col">Engine</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>`,
     `            <tbody>`,
-    ...s.results.rows.map((r) => `              <tr><td>${esc(r.question)}</td><td>${esc(r.engine)}</td><td><span class="${/^not /i.test(r.before) ? 'ba ba--out' : 'ba'}">${esc(r.before)}</span></td><td><span class="${state(r.after)}">${esc(r.after)}</span></td></tr>`),
+    ...s.results.rows.map((r) => `              <tr><td>${esc(r.question)}</td><td>${esc(r.engine)}</td><td>${/^not /i.test(r.before) ? tag(esc(r.before), 'no') : tag(esc(r.before))}</td><td>${state(r.after)}</td></tr>`),
     `            </tbody>`,
     `          </table>`,
-    `        </div>`,
     ...(s.results.leads && s.results.leads.length ? [
-      `        <ul class="story-leads">`,
-      ...s.results.leads.map((l) => `          <li><b>${esc(l.n)}</b><span>${esc(l.label)}</span></li>`),
-      `        </ul>`
+      `          <ul class="story-leads">`,
+      ...s.results.leads.map((l) => `            <li><b>${esc(l.n)}</b><span>${esc(l.label)}</span></li>`),
+      `          </ul>`
     ] : []),
+    `        </div>`,
     `        <p class="story__source">${esc(s.results.source)}</p>`,
     `        <p class="story__disclaimer">${esc(DISCLAIMER)}</p>`,
     `      </section>`,
@@ -430,23 +462,23 @@ function storyPage(s) {
     `      </section>`,
     ``,
     `      <section class="story-fit" aria-labelledby="fit">`,
-    `        <h2 class="t-h5" id="fit">Is this close to your business?</h2>`,
+    `        <h2 class="h-md" id="fit">Is this close to your business?</h2>`,
     `        <p>The same approach is likely to fit if:</p>`,
-    `        <ul class="checks">`,
-    ...s.fit.map((x) => `          <li>${icon('check')}${esc(x)}</li>`),
+    `        <ul class="sol__points">`,
+    ...s.fit.map((x) => `          <li>${sq('check', 'lime')}${esc(x)}</li>`),
     `        </ul>`,
     `        <div class="story-fit__actions">`,
-    `          <a class="btn btn--dark" href="/ai-check/" data-ai-check="story-fit">Run a free AI check</a>`,
-    `          <a class="textlink" href="${BOOKING_URL}" target="_blank" rel="noopener" data-booking="story-fit">Or book a 15-minute call</a>`,
+    `          <a class="btn" href="/ai-check/" data-ai-check="story-fit">${icon('search', 'ico')}Run a free AI check</a>`,
+    `          <a class="more" href="${BOOKING_URL}" target="_blank" rel="noopener" data-booking="story-fit">Or book a 15-minute call${arrow}</a>`,
     `        </div>`,
     `      </section>`,
     `    </div>`,
     ``,
     `    <aside class="story__aside">`,
-    `      <div class="glance">`,
-    `        <p class="glance__title">At a glance</p>`,
-    `        <dl>`,
-    ...glance.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`),
+    `      <div class="win glance">`,
+    `        <div class="win__bar">${dots}<p class="win__title">at a glance</p></div>`,
+    `        <dl class="kv">`,
+    ...glance.map(([k, v]) => `          <dt>${k}</dt><dd>${v}</dd>`),
     `        </dl>`,
     `      </div>`,
     ind(sideCta('Want a result like this?', 'Start by seeing what AI says about your business today.', 'story-aside', offer.id), 6),
@@ -460,9 +492,9 @@ function storyPage(s) {
     ``,
     closing('story-final', 'Want a result like this for your business?', offer.id)
   ].join('\n');
-  return pageShell({
+  return shell({
     title: `${s.title} | searchwin.ai`, description: s.description, url: s.url, og: s.title, ogType: 'article',
-    page: 'story', nav: 'stories', top: 'light',
+    page: 'story', nav: 'stories',
     robots: s.draft ? 'noindex, follow' : undefined,
     source: 'data/stories.js',
     schema: ld([ORG, WEBSITE, articleSchema('Article', s, url, 'Success stories'), crumbSchema([HUB, STORIES, { label: s.title, href: s.url }])]),

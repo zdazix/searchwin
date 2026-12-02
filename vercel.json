@@ -10,6 +10,16 @@
       "source": "/api/_lib/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/preview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/preview/:path*",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

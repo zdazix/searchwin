@@ -203,8 +203,8 @@ test('blog pages: one H1, the shared nav and footer, working inner links, no age
   for (const file of pages) {
     const page = out[file];
     assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, file);
-    assert.ok(page.includes('class="nav__links"') && page.includes('<footer class="footer">') && page.includes('href="/assets/css/site.css"'), file);
-    assert.ok(!/(styles|home|blog)\.css|(home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
+    assert.ok(page.includes('class="nav__links"') && page.includes('<footer class="footer">') && page.includes('href="/assets/css/next.css"'), file);
+    assert.ok(!/(styles|site|home|blog|retheme)\.css|(site|home|main)\.js/.test(page), `${file} loads no stylesheet or script of the old design`);
     assert.ok(page.includes('<p class="footer__label">Blog</p>'), `${file} footer`);
     for (const m of page.matchAll(/href="(\/[^"]*)"/g)) assert.ok(exists(m[1]), `${file}: ${m[1]} leads nowhere`);
     const t = text(page);

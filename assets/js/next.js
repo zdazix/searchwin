@@ -1,5 +1,6 @@
-/* The new homepage (preview): the menu, blocks that come in on scroll, the "approach" block with its stage,
-   the day 0 / day 45 answer, the FAQ, the copy button and the analytics events.
+/* Every page in the current design: the menu, blocks that come in on scroll, the homepage "approach" block,
+   the day 0 / day 45 answer, the FAQ, the copy button, the currency next to prices, the story bar on phones
+   and the analytics events.
    The page reads fine without this script: every block is visible and the FAQ is native <details>. */
 (function () {
   'use strict';
@@ -173,10 +174,60 @@
     });
   });
 
+  /* ---------- Currency, next to the starting prices (solution pages and the blog) ----------
+     Every currency is in the HTML; <html data-cur> picks the one shown. The <head> script has already
+     settled it from the link, this visit or the time zone. */
+  var CURRENCIES = { usd: 1, eur: 1, gbp: 1 };
+  function cur() { var c = doc.getAttribute('data-cur'); return CURRENCIES[c] ? c : 'usd'; }
+  var curButtons = $$('[data-cur-btn]');
+  function syncCur() {
+    curButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cur-btn') === cur())); });
+    // Quote buttons carry the plan and the currency to the order form
+    $$('[data-plan-cta]').forEach(function (a) { a.setAttribute('href', '/start/?plan=' + a.getAttribute('data-plan-cta') + '&cur=' + cur()); });
+  }
+  function setCur(c) {
+    if (!CURRENCIES[c] || c === cur()) return;
+    doc.setAttribute('data-cur', c);
+    try { sessionStorage.setItem('sw_cur', c); } catch (e) { /* private mode: the address still carries it */ }
+    syncCur();
+    // The choice lives in the address too (?cur=gbp), so a shared link opens with the same prices
+    try { var u = new URL(location.href); u.searchParams.set('cur', c); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* old browsers */ }
+    track('currency_switch', { currency: c, page: page });
+  }
+  curButtons.forEach(function (b) { b.addEventListener('click', function () { setCur(b.getAttribute('data-cur-btn')); }); });
+  $$('.curswitch').forEach(function (group) {
+    group.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var btns = $$('button', group);
+      var i = btns.indexOf(document.activeElement);
+      if (i === -1) return;
+      var next = btns[(i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length];
+      next.focus();
+      next.click();
+      e.preventDefault();
+    });
+  });
+  syncCur();
+
+  /* ---------- A story on a phone: a bar with the next step, once the reader is past the top ---------- */
+  (function () {
+    var bar = $('[data-stickybar]');
+    if (!bar || !hasIO) return;
+    var top = document.getElementById('top');
+    var end = document.getElementById('start');
+    var pastTop = false, atEnd = false;
+    function sync() { var on = pastTop && !atEnd; bar.hidden = !on; bar.classList.toggle('is-on', on); }
+    if (top) new IntersectionObserver(function (en) { pastTop = !en[0].isIntersecting; sync(); }).observe(top);
+    // The closing section has its own buttons, so the bar steps aside there
+    if (end) new IntersectionObserver(function (en) { atEnd = en[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -80px 0px' }).observe(end);
+  })();
+
   /* ---------- Analytics on links ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null;
     if (!t) return;
+    var cta = t.closest('[data-plan-cta]');
+    if (cta) track('plan_cta_click', { plan_id: cta.getAttribute('data-plan-cta'), currency: cur(), page: page });
     var sol = t.closest('[data-solution]');
     if (sol) track('solution_click', { solution: sol.getAttribute('data-solution'), page: page });
     var check = t.closest('[data-ai-check]');

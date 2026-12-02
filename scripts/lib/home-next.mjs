@@ -1,123 +1,23 @@
-// The new homepage, as a design preview at /preview/ (not linked, not indexed, not in the sitemap).
-// One design system: assets/css/next.css and assets/js/next.js. The page is written whole from the
-// same data as the live site (data/solutions.js, data/faq.js, the latest Insight), so the two never disagree.
+// The homepage (index.html), written whole from the same data as the rest of the site (data/solutions.js,
+// data/faq.js, the latest Insight), so the two never disagree. The shared pieces (nav, footer, <head>, the
+// platform board, the FAQ, the closing block and the drawing kit) are in next-shell.mjs.
 //
 // How it is drawn: large gradient panels, big type and rounded cards hold the page together; inside them
-// every block shows the work itself as a small product screen (a window, a table, a chain of steps, a lead
-// notification). Every such screen is marked data-mock and says "Illustrative example".
+// every block shows the work itself as a small product screen. Every such screen is marked data-mock and
+// says "Illustrative example". The homepage shows no prices.
 
-import { SOLUTIONS, AGENTS, PEOPLE, TEAM_BENEFITS, AUDIENCES, BOOKING_URL } from '../../data/solutions.js';
+import { SITE, SOLUTIONS, AUDIENCES } from '../../data/solutions.js';
 import { FAQ } from '../../data/faq.js';
-import { esc, icon, ind, pad2, headScriptBlock, spriteBlock } from './shared.mjs';
+import { esc, icon, ind, pad2, ld, ORG, WEBSITE, faqSchema } from './shared.mjs';
 import { publishedInsights } from './content.mjs';
+import { NOTE, arrow, dots, sq, tag, eyebrow, Q, shell, finalCta, platformBlock, faqBlock } from './next-shell.mjs';
 
-export const PREVIEW_FILE = 'preview/index.html';
-
-const TITLE = 'Organic Lead Generation for the AI Search Era | searchwin.ai';
-const DESCRIPTION = 'A human + AI agents platform that gets your business found on high-intent questions in ChatGPT, Gemini and Google, and turns those visits into calls, forms and bookings.';
+export const HOME_FILE = 'index.html';
+export const HOME_TITLE = 'Organic Lead Generation for the AI Search Era | searchwin.ai';
+export const HOME_DESCRIPTION = 'A human + AI agents platform that gets your business found on high-intent questions in ChatGPT, Gemini and Google, and turns those visits into calls, forms and bookings.';
 
 const sol = (id) => SOLUTIONS.find((s) => s.id === id);
-const NOTE = '<span class="note">Illustrative example</span>';
-const arrow = icon('arrow', 'ico');
-const dots = '<span class="dots"><i></i><i></i><i></i></span>';
-const sq = (name, tone = 'blue') => `<i class="sq sq--${tone}">${icon(name)}</i>`;
-const tag = (text, tone = '') => `<em class="tagx${tone ? ` tagx--${tone}` : ''}">${text}</em>`;
-const eyebrow = (n, text) => `<p class="eyebrow"><b>${pad2(n)}</b>${text}</p>`;
-
-// The question every example on the page is built around
-const Q = 'best dentist in austin for implants';
 const ENGINES = [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['google', 'Google AI Overviews'], ['perplexity', 'Perplexity'], ['claude', 'Claude'], ['copilot', 'Copilot'], ['grok', 'Grok'], ['metaai', 'Meta AI']];
-
-// Icons this page needs on top of the shared sprite
-const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-const EXTRA_SPRITE = [
-  `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">`,
-  `<symbol id="i-copy" viewBox="0 0 24 24"><g ${S}><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></g></symbol>`,
-  `<symbol id="i-phone" viewBox="0 0 24 24"><path ${S} d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></symbol>`,
-  `<symbol id="i-form" viewBox="0 0 24 24"><g ${S}><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></g></symbol>`,
-  `<symbol id="i-bolt" viewBox="0 0 24 24"><path ${S} d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></symbol>`,
-  `<symbol id="i-doc" viewBox="0 0 24 24"><g ${S}><path d="M7.5 3.5H14l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h4"/></g></symbol>`,
-  `<symbol id="i-pen" viewBox="0 0 24 24"><g ${S}><path d="m4 20 1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="m14.5 6 3 3"/></g></symbol>`,
-  `<symbol id="i-chart" viewBox="0 0 24 24"><path ${S} d="M5 20v-8M12 20V4M19 20v-5"/></symbol>`,
-  `<symbol id="i-loop" viewBox="0 0 24 24"><g ${S}><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3.5v4h-4M5.5 20.5v-4h4"/></g></symbol>`,
-  `<symbol id="i-link" viewBox="0 0 24 24"><g ${S}><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>`,
-  `<symbol id="i-layers" viewBox="0 0 24 24"><g ${S}><path d="M12 3.5 3.5 8l8.5 4.5L20.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></g></symbol>`,
-  `<symbol id="i-lock" viewBox="0 0 24 24"><g ${S}><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>`,
-  `<symbol id="i-eye" viewBox="0 0 24 24"><g ${S}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>`,
-  `<symbol id="i-send" viewBox="0 0 24 24"><path ${S} d="M20.5 3.5 10 14m10.5-10.5L14 20.5l-4-6.5-6.5-4 17-6.5Z"/></symbol>`,
-  `</svg>`
-].join('\n');
-
-/* ------------------------------------------------------------------ nav and footer */
-
-function nav() {
-  const links = [
-    ...SOLUTIONS.map((s) => `<a href="${s.url}" data-solution="${s.id}">${esc(s.short)}</a>`),
-    `<a href="#platform">Platform</a>`,
-    `<a href="#how">How it works</a>`,
-    `<a href="/blog/insights/">Insights</a>`
-  ];
-  return [
-    `<header class="nav" data-nav>`,
-    `  <div class="wrap nav__bar">`,
-    `    <a class="logo" href="#top" aria-label="SearchWin.ai, back to top">searchwin<span>.ai</span></a>`,
-    `    <nav class="nav__links" aria-label="Main">`,
-    ...links.map((l) => `      ${l}`),
-    `    </nav>`,
-    `    <a class="nav__book" href="${BOOKING_URL}" target="_blank" rel="noopener" data-booking="nav">Book a call</a>`,
-    `    <a class="btn btn--sm nav__cta" href="/ai-check/" data-ai-check="nav">Free AI check</a>`,
-    `    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>`,
-    `  </div>`,
-    `  <div class="nav__menu" id="mobile-menu" hidden>`,
-    ...links.map((l) => `    ${l}`),
-    `    <a class="btn" href="/ai-check/" data-ai-check="menu">Run a free AI check</a>`,
-    `  </div>`,
-    `</header>`
-  ].join('\n');
-}
-
-function footer() {
-  const col = (title, items) => [
-    `      <div>`,
-    `        <p class="footer__label">${title}</p>`,
-    `        <ul>`,
-    ...items.map((i) => `          <li>${i}</li>`),
-    `        </ul>`,
-    `      </div>`
-  ];
-  return [
-    `<footer class="footer">`,
-    `  <div class="wrap">`,
-    `    <div class="footer__top">`,
-    `      <div class="footer__brand">`,
-    `        <a class="logo" href="#top" aria-label="SearchWin.ai, back to top">searchwin<span>.ai</span></a>`,
-    `        <p>Organic lead generation for the AI search era.</p>`,
-    `        <a class="btn btn--sm" href="/ai-check/" data-ai-check="footer-brand">Free AI check</a>`,
-    `      </div>`,
-    ...col('Solutions', SOLUTIONS.map((s) => `<a href="${s.url}" data-solution="${s.id}">${esc(s.name)}</a>`)),
-    ...col('Platform', [
-      `<a href="#platform">People + AI agents</a>`,
-      `<a href="#approach">Built for leads</a>`,
-      `<a href="#how">How it works</a>`,
-      `<a href="#who">Who it’s for</a>`,
-      `<a href="#faq">FAQ</a>`
-    ]),
-    ...col('Blog', [`<a href="/blog/insights/">Insights</a>`, `<a href="/blog/">All posts</a>`]),
-    ...col('Start', [
-      `<a href="/ai-check/" data-ai-check="footer">Free AI check</a>`,
-      `<a href="${BOOKING_URL}" target="_blank" rel="noopener" data-booking="footer">Book a call</a>`,
-      `<a href="mailto:hi@searchwin.ai">hi@searchwin.ai</a>`
-    ]),
-    `    </div>`,
-    `    <div class="footer__bottom">`,
-    `      <p>© 2026 SearchWin.ai</p>`,
-    `      <p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/llms.txt">llms.txt</a></p>`,
-    `    </div>`,
-    `  </div>`,
-    `  <p class="footer__mark" aria-hidden="true">searchwin.ai</p>`,
-    `</footer>`
-  ].join('\n');
-}
 
 /* ------------------------------------------------------------------ 1 · hero */
 
@@ -459,6 +359,8 @@ const SOLUTION_VIZ = {
     `</div>`
   ]
 };
+/** The small screen drawn for a solution: also used on the solution pages. */
+export const solutionViz = (id) => SOLUTION_VIZ[id].join('\n');
 const SOLUTION_TONE = { sprint: 'sky', monthly: 'dusk', pages: 'peach' };
 const POINT_ICON = { sprint: ['bolt', 'page', 'chart'], monthly: ['loop', 'pen', 'phone'], pages: ['layers', 'calendar', 'link'] };
 
@@ -553,64 +455,6 @@ function how() {
   ].join('\n');
 }
 
-/* ------------------------------------------------------------------ 6 · the platform */
-
-const AGENT_ICON = { context: 'layers', research: 'search', check: 'eye', content: 'pen', authority: 'link', conversion: 'bolt' };
-const AGENT_STATE = { context: 'Done', research: 'Done', check: 'Done', content: 'Running', authority: 'Queued', conversion: 'Queued' };
-const PEOPLE_ICON = { strategist: 'star', editor: 'pen', outreach: 'send', lead: 'user' };
-
-function platform() {
-  const agent = (a, n) => [
-    `            <li class="node${AGENT_STATE[a.id] === 'Running' ? ' is-run' : AGENT_STATE[a.id] === 'Queued' ? ' is-wait' : ''}" style="--n:${n}">`,
-    `              ${sq(AGENT_ICON[a.id], 'blue')}`,
-    `              <p class="node__t"><b>${esc(a.name)}</b><small>${esc(a.text)}</small></p>`,
-    `              <span class="node__st" aria-hidden="true">${tag(AGENT_STATE[a.id], AGENT_STATE[a.id] === 'Done' ? 'ok' : AGENT_STATE[a.id] === 'Running' ? 'run' : 'no')}</span>`,
-    `            </li>`
-  ];
-  const person = (p, n) => [
-    `            <li class="node" style="--n:${n}">`,
-    `              ${sq(PEOPLE_ICON[p.id], 'lav')}`,
-    `              <p class="node__t"><b>${esc(p.name)}</b><small>${esc(p.text)}</small></p>`,
-    `            </li>`
-  ];
-  return [
-    `<section class="sec sec--block" id="platform" aria-labelledby="platform-title">`,
-    `  <div class="block block--deep">`,
-    `    <div class="wash wash--deep" aria-hidden="true"><i></i><i></i><i></i></div>`,
-    `    <div class="wrap">`,
-    `      <header class="head head--center" data-reveal>`,
-    `        ${eyebrow(5, 'The platform')}`,
-    `        <h2 class="h-lg" id="platform-title">People + AI agents. One team.</h2>`,
-    `        <p class="lead">Agents do the volume. People make the calls. You approve every page.</p>`,
-    `      </header>`,
-    `      <div class="win board" data-reveal data-board>`,
-    `        <div class="win__bar">${dots}<p class="win__title">run · page for “${Q}”</p><span class="board__note" data-mock>${NOTE}</span>${tag('Live', 'live')}</div>`,
-    `        <div class="board__grid">`,
-    `          <div class="board__col board__col--agents">`,
-    `            <p class="board__head"><b>AI agents</b><span class="lbl">do the volume</span></p>`,
-    `            <ul>`,
-    ...AGENTS.flatMap(agent),
-    `            </ul>`,
-    `          </div>`,
-    `          <p class="board__link" aria-hidden="true"><i></i><span>hand off</span><i></i></p>`,
-    `          <div class="board__col board__col--people">`,
-    `            <p class="board__head"><b>People</b><span class="lbl">make the calls</span></p>`,
-    `            <ul>`,
-    ...PEOPLE.flatMap(person),
-    `            </ul>`,
-    `            <p class="board__you">${icon('check')}You approve every page before it goes live</p>`,
-    `          </div>`,
-    `        </div>`,
-    `      </div>`,
-    `      <ul class="trio" data-reveal>`,
-    ...TEAM_BENEFITS.map((b, n) => `        <li>${sq(['bolt', 'pen', 'chart'][n], ['blue', 'lav', 'lime'][n])}<h3 class="h-sm">${esc(b.title)}</h3><p>${esc(b.text)}</p></li>`),
-    `      </ul>`,
-    `    </div>`,
-    `  </div>`,
-    `</section>`
-  ].join('\n');
-}
-
 /* ------------------------------------------------------------------ 7 · a service, not an agency */
 
 const COMPARE = [
@@ -686,103 +530,44 @@ function who() {
   ].join('\n');
 }
 
-/* ------------------------------------------------------------------ 9 · FAQ, 10 · the last step */
-
-function faq() {
-  return [
-    `<section class="sec" id="faq" aria-labelledby="faq-title">`,
-    `  <div class="wrap faq">`,
-    `    <header class="head" data-reveal>`,
-    `      ${eyebrow(8, 'FAQ')}`,
-    `      <h2 class="h-lg" id="faq-title">Frequently asked questions</h2>`,
-    `      <p class="lead">Something else? <a class="link" href="mailto:hi@searchwin.ai">hi@searchwin.ai</a></p>`,
-    `    </header>`,
-    `    <div class="qa" data-acc-group data-reveal>`,
-    ...FAQ.flatMap((f, n) => [
-      `      <details data-faq="${n + 1}"${n === 0 ? ' open' : ''}>`,
-      `        <summary>${esc(f.q)}${icon('plus')}</summary>`,
-      `        <p>${esc(f.a)}</p>`,
-      `      </details>`
-    ]),
-    `    </div>`,
-    `  </div>`,
-    `</section>`
-  ].join('\n');
-}
-
-function cta() {
-  return [
-    `<section class="sec sec--last" id="start" aria-labelledby="cta-title">`,
-    `  <div class="final" data-reveal>`,
-    `    <div class="wash wash--side" aria-hidden="true"><i></i><i></i><i></i></div>`,
-    `    <div class="wrap final__grid">`,
-    `      <div class="final__text">`,
-    `        <h2 class="h-xl" id="cta-title">See what AI says about your business.</h2>`,
-    `        <p class="lead">Free, 2 minutes, no email needed.</p>`,
-    `        <div class="final__actions">`,
-    `          <a class="btn btn--lg btn--white" href="/ai-check/" data-ai-check="final">${icon('search', 'ico')}Run a free AI check</a>`,
-    `          <a class="btn btn--lg btn--glass" href="${BOOKING_URL}" target="_blank" rel="noopener" data-booking="final">Book a call</a>`,
-    `        </div>`,
-    `      </div>`,
-    `      <div class="win check" data-mock aria-hidden="true">`,
-    `        <div class="win__bar">${dots}<p class="win__title">free AI check</p>${NOTE}</div>`,
-    `        <ul class="check__rows">`,
-    `          <li style="--r:0">${sq('search', 'ink')}<p><b>“${Q}”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
-    `          <li style="--r:1">${sq('search', 'ink')}<p><b>“dental implants cost austin”</b><small>Asked on ChatGPT, live</small></p>${tag('Not mentioned', 'no')}</li>`,
-    `          <li style="--r:2">${sq('search', 'ink')}<p><b>“your business vs Northwind Dental”</b><small>Asked on ChatGPT, live</small></p>${tag('Named', 'sky')}</li>`,
-    `        </ul>`,
-    `        <p class="win__foot"><span>3 questions · 3 answers · about 2 minutes</span></p>`,
-    `      </div>`,
-    `    </div>`,
-    `  </div>`,
-    `</section>`
-  ].join('\n');
-}
-
 /* ------------------------------------------------------------------ the page */
 
-export function homeNextPage() {
-  const fonts = ['outfit', 'geist', 'geist-mono'];
-  return [
-    `<!doctype html>`,
-    `<html lang="en">`,
-    `<head>`,
-    `  <!-- Written by scripts/build-site.mjs from scripts/lib/home-next.mjs. A design preview of the new homepage: not linked, not indexed. -->`,
-    `  <meta charset="utf-8">`,
-    `  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`,
-    `  <title>${esc(TITLE)}</title>`,
-    `  <meta name="description" content="${esc(DESCRIPTION)}">`,
-    `  <meta name="robots" content="noindex, nofollow">`,
-    `  <meta name="theme-color" content="#FCFBF8">`,
-    `  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">`,
-    `  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">`,
-    ``,
-    ...fonts.map((f) => `  <link rel="preload" href="/assets/fonts/${f}-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`),
-    `  <link rel="stylesheet" href="/assets/css/next.css">`,
-    ``,
-    ind(headScriptBlock(), 2),
-    `</head>`,
-    ``,
-    `<body data-page="home-preview">`,
-    spriteBlock(),
-    EXTRA_SPRITE,
-    ``,
-    `<a class="skip-link" href="#main">Skip to content</a>`,
-    ``,
-    nav(),
-    ``,
-    `<main id="main">`,
-    ``,
-    [hero(), problem(), approach(), solutions(), how(), platform(), service(), who(), faq(), cta()].join('\n\n'),
-    ``,
-    `</main>`,
-    ``,
-    footer(),
-    ``,
-    `<script src="/assets/js/ai-check-tracking.js" defer></script>`,
-    `<script src="/assets/js/next.js" defer></script>`,
-    `</body>`,
-    `</html>`,
-    ``
-  ].join('\n');
+function schema() {
+  return ld([
+    ORG,
+    WEBSITE,
+    { '@type': 'WebPage', '@id': `${SITE}/#page`, url: `${SITE}/`, name: HOME_TITLE, description: HOME_DESCRIPTION, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#org` } },
+    // No prices here: the homepage shows none. Each solution page carries its starting price.
+    ...SOLUTIONS.map((s) => ({
+      '@type': 'Service',
+      '@id': `${SITE}${s.url}#service`,
+      name: s.longName ? `${s.name}: ${s.longName.toLowerCase()}` : s.name,
+      serviceType: 'Organic lead generation from AI search and Google',
+      url: `${SITE}${s.url}`,
+      provider: { '@id': `${SITE}/#org` },
+      areaServed: ['US', 'GB', 'EU'],
+      description: `${s.kind}. ${s.scope}. ${s.card.text}`
+    })),
+    faqSchema(FAQ, `${SITE}/#faq`)
+  ]);
+}
+
+export function homePage() {
+  return shell({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: '/',
+    og: 'Get found in AI search. Turn it into leads.',
+    page: 'home',
+    nav: null,
+    source: 'scripts/lib/home-next.mjs, data/solutions.js and data/faq.js',
+    schema: schema(),
+    main: [
+      hero(), problem(), approach(), solutions(), how(),
+      platformBlock({ n: 5 }),
+      service(), who(),
+      faqBlock({ n: 8, list: FAQ }),
+      finalCta({ title: 'See what AI says about your business.', location: 'final' })
+    ].join('\n\n')
+  });
 }
